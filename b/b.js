@@ -8,7 +8,11 @@ function setMenu(open) {
   header.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', String(open));
 }
-menu.onclick = () => setMenu(!header.classList.contains('open'));
+menu.onclick = () => {
+  const open = !header.classList.contains('open');
+  setMenu(open);
+  if (open) $('#menu a').focus({preventScroll:true});
+};
 document.addEventListener('click', event => {
   if (!menu.contains(event.target)) setMenu(false);
 });
@@ -58,7 +62,10 @@ function openQuote(selected) {
   showForm(true);
   quote.showModal();
 }
-$$('[data-quote]').forEach(button => button.onclick = () => openQuote());
+$$('[data-quote]').forEach(button => button.onclick = () => {
+  openQuote();
+  if (button.closest('.hero-actions')) $('#symptom').focus();
+});
 form.onsubmit = event => {
   event.preventDefault();
   const car = $('#auto').value.trim();
@@ -208,19 +215,21 @@ const scene=$('.scene'), night=$('#night'), lab=$('.lab'), screenBox=$('.screen'
 function select(group,index){
  $$(group+' button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(index===i)));
 }
+let ignition;
 $$('.modes button').forEach((btn,i)=>btn.onclick=()=>{
+ clearTimeout(ignition);
  scene.dataset.mode=i;
  select('.modes',i);
 });
 if(!reduced.matches){
  scene.dataset.mode=0;
- setTimeout(()=>{scene.dataset.mode=$$('.modes button').findIndex(btn=>btn.ariaPressed==='true')},650);
+ ignition=setTimeout(()=>{scene.dataset.mode=1},550);
 }
 let model, part=0;
 const detailsText=[
  'Выберите деталь, чтобы разобрать модуль.',
  'Трёхдюймовая линза проецирует свет на дорогу. Механическая шторка задаёт границу ближнего света.',
- 'На плате 11 светодиодов и датчик температуры. Первичная оптика направляет свет вперёд без отражателя.',
+ 'Все 11 светодиодов работают вместе. Первичная оптика направляет свет вперёд без отражателя.',
  'Рёбра радиатора увеличивают площадь теплоотдачи. Вентилятор прогоняет воздух между ними.'
 ];
 select('.parts',0);
@@ -235,7 +244,7 @@ const clamp=x=>Math.min(1,Math.max(0,x));
 const title=$('.title'), dock=$('.dock'), moduleBox=$('.model');
 const compact=matchMedia('(pointer:coarse), (max-width: 800px)');
 const smooth=x=>{const v=clamp(x); return v*v*(3-2*v)};
-let distance, rise, position, target, frame=0, lastTime=0, active, solid;
+let distance, shift, rise, end, position, target, frame=0, lastTime=0, active, solid;
 function draw(p){
  const enter=reduced.matches?Number(p>.5):smooth((p-.37)/.30);
  const showLab=enter>.55;
@@ -255,7 +264,7 @@ function draw(p){
  if(enter<1){
   const zoom=reduced.matches?0:smooth(p/.70);
   const scale=1+(compact.matches?2.1:3.8)*zoom*zoom;
-  scene.style.transform='translate3d('+(-17.58*zoom)+'%,'+(-rise*zoom)+'px,0) scale('+scale+')';
+  scene.style.transform='translate3d('+(-shift*zoom)+'px,'+(-rise*zoom)+'px,0) scale('+scale+')';
   title.style.opacity=dock.style.opacity=reduced.matches?1:1-smooth(p/.32);
  }
  night.style.opacity=1-enter;
@@ -267,7 +276,7 @@ function tick(now){
  lastTime=now;
  const delta=target-position;
  // Time-based smoothing behaves consistently on 60 Hz and 120 Hz displays.
- if(reduced.matches || Math.abs(delta)<.0006 || scrollY>distance+rise*8.55){
+ if(reduced.matches || Math.abs(delta)<.0006 || scrollY>end){
   position=target;
  }else{
   position+=delta*(1-Math.exp(-elapsed/(compact.matches?52:78)));
@@ -290,7 +299,10 @@ function track(){
 function measure(){
  const height=screenBox.offsetHeight;
  distance=Math.max(1,$('#top').offsetHeight-height);
- rise=.117*height;
+ end=distance+height;
+ // Pan to the right headlight from either crop.
+ shift=scene.offsetLeft+.1773*scene.offsetWidth-screenBox.offsetWidth/2;
+ rise=scene.offsetTop-height/2;
  if(frame)cancelAnimationFrame(frame);
  frame=0;
  position=clamp(scrollY/distance);
@@ -301,15 +313,29 @@ addEventListener('scroll',track,{passive:true});
 new ResizeObserver(measure).observe(screenBox);
 reduced.addEventListener('change',measure);
 measure();
-import('./optics.js?v=2').then(({build})=>{
+function loadOptics(){
+ import('./optics.js?v=4').then(({build})=>{
  model=build($('.model'),reduced);
  model.choose(part);
 
 }).catch(()=>{
  const img=$('.model img');
- const renderView=()=>{ img.src=part?'open.webp':'closed.webp'; img.alt=part?'Схема деталей модуля':'Модуль в сборе' };
+ const renderView=()=>{
+  img.src=part?'matrix-open.webp':'matrix-closed.webp';
+  img.alt=part?'Схема деталей модуля':'Модуль в сборе';
+ };
  model={choose:renderView};
  renderView();
- $('.lab small').textContent='Упрощённая схема модуля';
- $('.description').textContent='Выберите деталь, чтобы узнать её назначение.';
+ $('.lab small').firstChild.textContent='Схема модуля · ';
+ $('.description').textContent=detailsText[part];
 });
+
+}
+if ('IntersectionObserver' in window) {
+ const preload = new IntersectionObserver(entries=>{
+  if(!entries.some(entry=>entry.isIntersecting))return;
+  preload.disconnect();
+  loadOptics();
+ },{rootMargin:'0px 0px 28% 0px'});
+ preload.observe($('#matrix'));
+} else loadOptics();
