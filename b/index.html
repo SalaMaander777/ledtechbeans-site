@@ -11,11 +11,13 @@
   <link rel="preload" href="../assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="audi.webp" as="image">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="b.css?v=6">
-  <script src="b.js?v=6" defer></script>
+  <link rel="stylesheet" href="b.css?v=8">
+  <script src="b.js?v=8" defer></script>
   <noscript><style>
-    .hero-actions button,.dock,.burger,.lab,.screen .model{display:none}
+    .hero-actions button,.dock,.burger,.lab,.service-actions button{display:none}
     #top{height:auto}
+    .service-entry h3{display:none}
+    .service-panel{min-height:330px}
     @media(max-width:940px){
       header{position:relative}
       .bar{height:auto;flex-wrap:wrap;padding-top:12px}
@@ -83,6 +85,123 @@
  </div>
  <div id="matrix"></div>
 </section>
+<section class="wrap block services" id="services" aria-labelledby="services-title">
+  <h2 id="services-title">Что мы умеем</h2>
+  <div class="service-list">
+    <div class="service-entry">
+      <h3><button type="button" aria-controls="panel-ystanovka-linz" aria-expanded="true"><span>Установка линзованных модулей в рефлекторную фару</span><svg aria-hidden="true"><use href="#ne"/></svg></button></h3>
+      <article id="panel-ystanovka-linz" class="service-panel" aria-label="Установка линзованных модулей в рефлекторную фару">
+        <img loading="lazy" src="../assets/niva.webp" style="object-position:68% 53%" alt="">
+        <div class="service-copy">
+          <h4>Установка линзованных модулей в рефлекторную фару</h4>
+          <p>Подбираем линзы и способ крепления под конструкцию вашей фары.</p>
+          <div class="service-actions">
+            <a class="cta" href="https://ledtechbeams.ru/ystanovka-linz">Об услуге <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <button type="button" class="text-link" data-quote>Узнать стоимость</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="service-entry">
+      <h3><button type="button" aria-controls="panel-bronirovanie" aria-expanded="false"><span>Защита фар полиуретановой пленкой</span><svg aria-hidden="true"><use href="#ne"/></svg></button></h3>
+      <article id="panel-bronirovanie" class="service-panel" aria-label="Защита фар полиуретановой пленкой">
+        <img loading="lazy" src="../assets/lexus.webp" style="object-position:68% 44%" alt="">
+        <div class="service-copy">
+          <h4>Защита фар полиуретановой пленкой</h4>
+          <p>Оклеиваем стёкла фар, чтобы защитить их от песка и мелких камней.</p>
+          <div class="service-actions">
+            <a class="cta" href="https://ledtechbeams.ru/bronirovanie">Об услуге <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <button type="button" class="text-link" data-quote>Узнать стоимость</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="service-entry">
+      <h3><button type="button" aria-controls="panel-pokraska" aria-expanded="false"><span>Покраска масок фар</span><svg aria-hidden="true"><use href="#ne"/></svg></button></h3>
+      <article id="panel-pokraska" class="service-panel" aria-label="Покраска масок фар">
+        <img loading="lazy" src="../assets/assembly.webp" style="object-position:56% 53%" alt="">
+        <div class="service-copy">
+          <h4>Покраска масок фар</h4>
+          <p>Меняем цвет декоративных масок внутри фары или восстанавливаем повреждённое покрытие.</p>
+          <div class="service-actions">
+            <a class="cta" href="https://ledtechbeams.ru/pokraska">Об услуге <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <button type="button" class="text-link" data-quote>Узнать стоимость</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="service-entry">
+      <h3><button type="button" aria-controls="panel-zapotevanie" aria-expanded="false"><span>Восстановление герметичности фар</span><svg aria-hidden="true"><use href="#ne"/></svg></button></h3>
+      <article id="panel-zapotevanie" class="service-panel" aria-label="Восстановление герметичности фар">
+        <img loading="lazy" src="../assets/lens.webp" style="object-position:52% 50%" alt="">
+        <div class="service-copy">
+          <h4>Восстановление герметичности фар</h4>
+          <p>Проверяем, откуда в фару попадает влага, и устраняем причину протечки.</p>
+          <div class="service-actions">
+            <a class="cta" href="https://ledtechbeams.ru/zapotevanie">Об услуге <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <button type="button" class="text-link" data-quote>Узнать стоимость</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="service-entry">
+      <h3><button type="button" aria-controls="panel-zamena-linz" aria-expanded="false"><span>Замена штатных линзованных модулей в фарах</span><svg aria-hidden="true"><use href="#ne"/></svg></button></h3>
+      <article id="panel-zamena-linz" class="service-panel" aria-label="Замена штатных линзованных модулей в фарах">
+        <img loading="lazy" src="../assets/vw.webp" style="object-position:68% 50%" alt="">
+        <div class="service-copy">
+          <h4>Замена штатных линзованных модулей в фарах</h4>
+          <p>Меняем штатные линзы. Для адаптивных фар учитываем заводские режимы освещения.</p>
+          <div class="service-actions">
+            <a class="cta" href="https://ledtechbeams.ru/zamena-linz">Об услуге <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <button type="button" class="text-link" data-quote>Узнать стоимость</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="service-entry">
+      <h3><button type="button" aria-controls="panel-led" aria-expanded="false"><span>Установка светодиодных ходовых огней</span><svg aria-hidden="true"><use href="#ne"/></svg></button></h3>
+      <article id="panel-led" class="service-panel" aria-label="Установка светодиодных ходовых огней">
+        <img loading="lazy" src="../assets/bmw.webp" style="object-position:58% 50%" alt="">
+        <div class="service-copy">
+          <h4>Установка светодиодных ходовых огней</h4>
+          <p>Подбираем ходовые огни и схему подключения под электрику автомобиля.</p>
+          <div class="service-actions">
+            <a class="cta" href="https://ledtechbeams.ru/led">Об услуге <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <button type="button" class="text-link" data-quote>Узнать стоимость</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="service-entry">
+      <h3><button type="button" aria-controls="panel-remont" aria-expanded="false"><span>Ремонт фар и ходовых огней</span><svg aria-hidden="true"><use href="#ne"/></svg></button></h3>
+      <article id="panel-remont" class="service-panel" aria-label="Ремонт фар и ходовых огней">
+        <img loading="lazy" src="../assets/repair.webp" style="object-position:47% 54%" alt="">
+        <div class="service-copy">
+          <h4>Ремонт фар и ходовых огней</h4>
+          <p>Восстанавливаем корпуса и крепления, меняем повреждённые стёкла и перегоревшие светодиоды.</p>
+          <div class="service-actions">
+            <a class="cta" href="https://ledtechbeams.ru/remont">Об услуге <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <button type="button" class="text-link" data-quote>Узнать стоимость</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="service-entry">
+      <h3><button type="button" aria-controls="panel-polirovka" aria-expanded="false"><span>Восстановление прозрачности стекол фар</span><svg aria-hidden="true"><use href="#ne"/></svg></button></h3>
+      <article id="panel-polirovka" class="service-panel" aria-label="Восстановление прозрачности стекол фар">
+        <img loading="lazy" src="../assets/light.webp" style="object-position:56% 50%" alt="">
+        <div class="service-copy">
+          <h4>Восстановление прозрачности стекол фар</h4>
+          <p>Подбираем способ шлифовки и полировки по состоянию наружной поверхности фары.</p>
+          <div class="service-actions">
+            <a class="cta" href="https://ledtechbeams.ru/polirovka">Об услуге <svg aria-hidden="true"><use href="#ne"/></svg></a>
+            <button type="button" class="text-link" data-quote>Узнать стоимость</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 <section id="road" aria-labelledby="road-title">
  <div class="road-heading">
   <h2 id="road-title">Какой свет вам ближе?</h2>
@@ -116,23 +235,6 @@
       <button class="shot"><span class="frame"><img loading="lazy" src="../assets/gmc.webp" alt="Белый GMC в установочном центре"></span>GMC</button>
     </div>
   </section>
-  <section class="wrap block services" id="services">
-    <h2>Услуги студии</h2>
-    <div class="split">
-      <div class="service-photo frame" data-reveal><img src="../assets/repair.webp" loading="lazy" alt="Мастера студии работают с оптикой автомобиля"></div>
-      <div class="rows">
-        <details data-img="lens"><summary>Установка линз</summary><p>Подбираем и устанавливаем светодиодные, ксеноновые или галогенные модули в рефлекторные фары.</p></details>
-        <details data-img="modules"><summary>Замена штатной оптики</summary><p>Меняем выгоревшие линзы. Для адаптивных фар подбираем модули с учётом штатных режимов света.</p></details>
-        <details data-img="light"><summary>Защита фар плёнкой</summary><p>Оклеиваем стёкла фар прозрачной полиуретановой плёнкой для защиты от песка и мелких камней.</p></details>
-        <details data-img="repair"><summary>Ремонт фар</summary><p>Восстанавливаем корпуса и крепления, меняем повреждённые стёкла и ремонтируем ходовые огни.</p></details>
-        <details data-img="meter"><summary>Устранение запотевания</summary><p>Находим причину попадания влаги, разбираем фару и восстанавливаем герметичность.</p></details>
-        <details data-img="bmw"><summary>Полировка</summary><p>Полируем кузов, фары и фонари. Восстанавливаем прозрачность помутневших стёкол оптики.</p></details>
-        <details data-img="assembly"><summary>Тюнинг фар</summary><p>Меняем внешний вид оптики, красим маски фар и проектируем детали под конкретный автомобиль.</p></details>
-        <details data-img="lamp"><summary>Ходовые огни</summary><p>Устанавливаем светодиодные дневные ходовые огни и восстанавливаем штатные.</p></details>
-      </div>
-    </div>
-  </section>
-
   <section id="about" class="wrap split block">
     <div class="frame" data-reveal><img loading="lazy" src="../assets/team.webp" alt="Команда LEDTECHBEAMS в мастерской"></div>
     <div class="copy"><h2>Наша студия</h2>
@@ -178,14 +280,12 @@
 
 <dialog id="quote" aria-labelledby="quote-title">
   <button class="close circle" aria-label="Закрыть"><svg><use href="#plus"/></svg></button>
-  <h2 id="quote-title">Подбор решения</h2>
-  <p>Выберите задачу, чтобы получить рекомендацию и подготовить запрос мастеру.</p>
+  <h2 id="quote-title">Запрос мастеру</h2>
+  <p>Выберите услугу или оставьте «Нужна консультация».</p>
   <form>
     <label>Марка, модель и год<input id="auto" required maxlength="90" placeholder="Например, BMW X5, 2019" pattern=".*\S.*"></label>
-    <label>Что вас беспокоит?<select id="symptom"><option>Хочу улучшить свет</option><option>Фара запотевает</option><option>Стекло помутнело</option><option>Нужна защита от сколов</option><option>Повреждение после ДТП</option><option>Другая задача</option></select></label>
-    <p id="advice"></p>
     <label>Услуга<select id="service"><option>Нужна консультация</option></select></label>
-    <label>Комментарий<textarea id="note" maxlength="500" rows="2" placeholder="Например, стал тусклым ближний свет"></textarea></label>
+    <label>Комментарий (необязательно)<textarea id="note" maxlength="500" rows="2" placeholder="Что хотите уточнить у мастера?"></textarea></label>
     <button class="cta">Подготовить запрос<svg><use href="#ne"/></svg></button>
   </form>
   <div id="draft" hidden>

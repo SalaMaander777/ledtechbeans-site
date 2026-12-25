@@ -53,24 +53,22 @@ function showForm(show) {
   quote.scrollTop = 0;
 }
 function openQuote(selected) {
-  if (selected) {
-    service.value = selected;
-    $('#symptom').selectedIndex = 5;
-    $('#advice').textContent = '';
-  }
-  if (!service.selectedIndex) recommend();
+  clearTimeout(previewTimer);
+  service.value = selected;
   showForm(true);
   quote.showModal();
 }
-$$('[data-quote]').forEach(button => button.onclick = () => {
-  openQuote();
-  if (button.closest('.hero-actions')) $('#symptom').focus();
+$$('[data-quote]').forEach(button => {
+  button.onclick = () => {
+    const entry = button.closest('.service-entry');
+    openQuote(entry ? $('h3 span', entry).textContent : 'Нужна консультация');
+  };
 });
 form.onsubmit = event => {
   event.preventDefault();
   const car = $('#auto').value.trim();
   const note = $('#note').value.trim();
-  const text = ['Здравствуйте! Хочу узнать стоимость работ.', car, symptom.selectedIndex===5 ? "" : symptom.value, service.value, note].filter(Boolean).join('\n');
+  const text = ['Здравствуйте! Хочу узнать стоимость работ.', car, service.value, note].filter(Boolean).join('\n');
   $('.message').textContent = text;
   $('.telegram').href = 'https://t.me/ledtechbeams?text=' + encodeURIComponent(text);
   $('.email').href = 'mailto:ledtechbeams@yandex.ru?subject=' + encodeURIComponent('Расчёт стоимости — ' + car) + '&body=' + encodeURIComponent(text);
@@ -94,35 +92,41 @@ copy.onclick = async () => {
   }
 };
 
-const photo = $('.service-photo');
-const items = $$('.services details');
-let photoVersion = 0;
-items.forEach(item => {
-  const label = $('summary', item).textContent;
-  service.add(new Option(label, label));
-  const action = document.createElement('button');
-  action.className = 'text-link';
-  action.textContent = 'Узнать стоимость';
-  action.onclick = () => openQuote(label);
-  item.append(action);
-  item.ontoggle = async () => {
-    if (!item.open) return;
-    items.forEach(other => { if (other !== item) other.open = false });
-    if (!photo.offsetWidth) return;
-    const version = ++photoVersion;
-    const image = new Image();
-    image.alt = 'Фотография из студии LEDTECHBEAMS';
-    image.src = '../assets/' + item.dataset.img + '.webp';
-    try { await image.decode() } catch { return }
-    if (photoVersion !== version) return;
-    const old = photo.lastElementChild;
-    photo.append(image);
-    if (!reduced.matches) {
-      await image.animate([{opacity:0},{opacity:1}], {duration:430,easing:'ease-out'}).finished;
-    }
-    old.remove();
+const entries = $$('.service-entry');
+const mobileServices = matchMedia('(max-width: 760px)');
+let previewTimer;
+let pinned = false;
+
+function selectService(entry) {
+  for (const item of entries) {
+    const selected = item === entry;
+    $('h3 button', item).setAttribute('aria-expanded', String(selected));
+    $('.service-panel', item).hidden = !selected;
+  }
+}
+
+for (const entry of entries) {
+  const button = $('h3 button', entry);
+  service.add(new Option($('span', button).textContent));
+  button.onpointerenter = event => {
+    if (pinned || quote.open || mobileServices.matches || event.pointerType !== 'mouse') return;
+    previewTimer = setTimeout(() => selectService(entry), 150);
   };
-});
+  button.onpointerleave = () => clearTimeout(previewTimer);
+  button.onclick = () => {
+    clearTimeout(previewTimer);
+    pinned = true;
+    const collapse = mobileServices.matches && button.getAttribute('aria-expanded') === 'true';
+    selectService(collapse ? null : entry);
+  };
+}
+function layoutServices() {
+  clearTimeout(previewTimer);
+  pinned = false;
+  selectService(mobileServices.matches ? null : entries[0]);
+}
+layoutServices();
+mobileServices.addEventListener('change', layoutServices);
 
 const rail = $('.rail');
 const shots = $$('.shot');
@@ -169,21 +173,6 @@ $$('dialog').forEach(dialog => {
     if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
   });
 });
-
-const symptom = $('#symptom');
-function recommend(){
- const [choice, text] = [
- [0,'Сначала стоит проверить тип штатной оптики. Для рефлекторных фар можно подобрать линзы, для линзованных — замену модуля.'],
- [5,'Начните с проверки герметичности корпуса и состояния швов.'],
- [6,'Если помутнение снаружи, обсудите полировку. Если внутри, потребуется осмотр фары.'],
- [3,'Для защиты прозрачных стёкол подойдёт полиуретановая плёнка.'],
- [4,'Приложите к сообщению фотографии корпуса, стёкол и креплений.'],
- [0,'Опишите задачу в комментарии.']
- ][symptom.selectedIndex];
- service.selectedIndex=choice;
- $('#advice').textContent=text;
-}
-symptom.onchange=recommend;
 
 const compare=$('.compare'), slider=$('input',compare), grip=$('.divider span',compare);
 const choices=$$('.choices button');
