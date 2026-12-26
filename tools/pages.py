@@ -200,3 +200,12 @@ page('shop.html', 'Магазин', '@page')
 page('training.html', 'Обучение', '@page')
 
 assert all((site / url).is_file() for url in destinations)
+
+# Отдельный вариант для обсуждения. Сохраняем шапку, форму и пути полной страницы.
+installation = (site / 'ystanovka-linz.html').read_text()
+start = installation.index('<section id="mounting"')
+end = installation.index('<section id="estimate"')
+preview = installation[:start] + (site / 'installation/mounting.html').read_text() + installation[end:]
+(site / 'mounting-preview.html').write_text(preview.replace(
+    '</head>', '  <link rel="stylesheet" href="installation/mounting.css">\n</head>'
+))

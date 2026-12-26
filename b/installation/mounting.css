@@ -1,0 +1,18 @@
+.fasteners { background:radial-gradient(ellipse at center,#152536,#0a131e 78%); border:1px solid var(--line); border-radius:16px; padding:16px }
+.fasteners [role=group] { display:flex; justify-content:center }
+.fasteners label { position:relative; display:grid; place-items:center; width:42%; max-width:160px; min-height:44px; cursor:pointer; border:1px solid #475566; font-weight:700 }
+.fasteners label:first-child { border-radius:24px 0 0 24px }
+.fasteners label:last-child { border-radius:0 24px 24px 0 }
+.fasteners input { position:absolute; inset:0; opacity:0; width:100%; height:100%; margin:0; cursor:pointer }
+.fasteners label:has(:checked) { color:#10151a; background:var(--accent); border-color:var(--accent) }
+.fasteners label:has(:focus-visible) { outline:2px solid white; outline-offset:3px }
+.fasteners svg { display:block; width:100%; height:auto; stroke:none; margin:10px auto 16px }
+.fasteners:has(label:first-child :checked) .adapter,
+.fasteners:has(label:last-child :checked) .studs { display:none }
+.fasteners figcaption { font-size:16px; line-height:1.5; min-height:3lh; text-align:center; text-wrap:balance }
+.process .alternate { padding:10px 0 0; margin-top:12px; border-top:1px solid var(--line) }
+@media(max-width:540px) {
+  .fasteners { padding:14px 8px }
+  .fasteners figcaption { min-height:4lh }
+  .fasteners text { font-size:25px }
+}
