@@ -1,0 +1,59 @@
+<section id="feature" class="feature workshop optical-bench">
+  <div class="bench-intro">
+    <small>Модуль ближнего и дальнего света</small>
+    <h1>MATRIX BI-LED</h1>
+    <p>Разберите модуль на схеме. Проследите, как свет проходит через линзу и куда уходит тепло от светодиодов.</p>
+    <a href="#road">Сравнить свет на дороге ↓</a>
+  </div>
+  <figure>
+    <div class="bench-model">
+      <img src="matrix-open.webp" width="1400" height="650" alt="Слева направо — радиатор, плата со светодиодами, оптика, корпус и линза">
+      <img src="matrix-closed.webp" alt="Собранный модуль MATRIX BI-LED">
+      <svg viewBox="0 0 480 223" aria-hidden="true">
+        <defs>
+          <radialGradient id="glow">
+            <stop stop-color="white"/><stop offset=".24" stop-color="#9ad7ff" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#61a7ff" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="rays">
+            <stop stop-color="#cfeeff" stop-opacity=".54"/><stop offset="1" stop-color="#96ceff" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="hot">
+            <stop stop-color="#ffb942" stop-opacity=".7"/><stop offset="1" stop-color="#ff5b10" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g class="bench-light">
+          <ellipse cx="176" cy="101" rx="38" ry="43" fill="url(#glow)"/>
+          <path d="M177 94L412 98L410 176L174 111Z M417 97L519 84L519 211L410 177Z" fill="url(#rays)"/>
+          <ellipse cx="418" cy="141" rx="62" ry="72" fill="url(#glow)"/>
+          <path d="M177 94L412 98L518 84M174 111L410 176L519 211M176 102L519 152" stroke="#c4edff" stroke-width=".9" class="energy"/>
+        </g>
+        <g class="bench-heat">
+          <ellipse cx="151" cy="96" rx="92" ry="62" fill="url(#hot)"/>
+          <path d="M170 85L96 74Q67 71 52 54T6 31M170 100L5 77M170 115L92 104Q71 102 48 118T6 131" stroke="#ffb052" stroke-width="1.5" class="energy"/>
+        </g>
+      </svg>
+    </div>
+    <fieldset aria-label="Режим схемы">
+      <label><input type="radio" name="bench" value="unit">В сборе</label>
+      <label><input type="radio" name="bench" value="light" checked>Путь света</label>
+      <label><input type="radio" name="bench" value="heat">Отвод тепла</label>
+    </fieldset>
+    <figcaption>
+      <span class="bench-unit">В одном корпусе собраны светодиоды, оптика и подвижная шторка. Она переключает ближний и дальний свет.</span>
+      <span class="bench-light">Светодиоды на плате дают свет. Он проходит через оптику, а передняя линза формирует пучок.</span>
+      <span class="bench-heat">Плата нагревается во время работы. Тепло переходит к радиатору слева и рассеивается через его рёбра.</span>
+    </figcaption>
+  </figure>
+</section>
+@road
+<section class="wrap process">
+  <div><h2>Какой вариант подойдёт к вашим фарам?</h2>
+    <a href="works.html">Посмотреть работы студии ↗</a>
+  </div>
+  <ol>
+    <li><h3>Фара с отражателем</h3><a href="ystanovka-linz.html">Установка линзы и подбор крепления ↗</a></li>
+    <li><h3>Линза уже стоит</h3><a href="zamena-linz.html">Замена модуля на примере Volvo XC60 ↗</a></li>
+    <li><h3>Нужны только модули</h3><a href="shop.html">Перейти к комплектам ↗</a></li>
+  </ol>
+</section>
