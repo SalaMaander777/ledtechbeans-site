@@ -61,3 +61,12 @@
  .inner .mask-colors { grid-template-columns:1.3fr 1fr }
  .mask-colors .lamp-sketch { grid-area:1/1 }
 }
+.seal details p { margin:0 0 12px }
+.seal .cta { margin-top:22px }
+@media(max-width:800px){
+ .seal .lamp-sketch { grid-row:2 }
+ .seal>div:first-child { display:contents }
+ .seal .return { display:none }
+ .inner .seal { gap:6px }
+ .seal>div>p { grid-row:3 }
+}
