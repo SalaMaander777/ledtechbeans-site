@@ -189,7 +189,7 @@ function initGallery() {
   const detailButton = $('[data-detail]', viewer);
   let currentProject;
 
-  function showProject(project, detail = false) {
+  function showProject(project, detail = project.classList.contains('show-detail')) {
     currentProject = project;
     const photo = $('.project-photo', project);
     const name = $('h3', project).textContent.trim();
@@ -199,7 +199,7 @@ function initGallery() {
     before.alt = caption + ' до работы';
     after.alt = caption + ' после работы';
     $('#project-title').textContent = name;
-    detailButton.textContent = detail ? 'К сравнению фар' : photo.dataset.caption;
+    detailButton.textContent = detail ? 'К исходной паре' : photo.dataset.caption;
     detailButton.onclick = () => showProject(project, !detail);
     if (!viewer.open) viewer.showModal();
   }

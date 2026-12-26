@@ -1,0 +1,114 @@
+.adaptive-demo {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  column-gap: 5vw;
+  margin-top: clamp(28px, 4vw, 68px);
+}
+.adaptive-copy { align-self: end }
+.adaptive-copy h2 { font-size: clamp(32px, 3.4vw, 66px); margin: 16px 0 }
+.vehicle { color: var(--accent); font-weight: 650 }
+.adaptive-copy p:last-child, .solutions p {
+  color: #c3ccd6;
+  font-size: clamp(16px, 1.22vw, 21px);
+  line-height: 1.6;
+}
+.adaptive-actions { display: flex; flex-wrap: wrap; align-content: start; gap: 22px; margin-top: 28px }
+.adaptive-actions .cta { min-height: 52px; font-size: 16px }
+.simulator { grid-area: 1/2/3; align-self: center; min-width: 0 }
+.simulator figcaption { font-size: 14px; margin: 10px 0 18px; color: var(--dim) }
+.road {
+  position: relative;
+  aspect-ratio: 1.85;
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 44% 60%, #203650, #050a11 75%);
+}
+.asphalt {
+  position: absolute;
+  inset: 17% 0;
+  background: #101823;
+  border-block: 2px solid #607181;
+  box-shadow: 0 0 0 8px #151e29;
+}
+.asphalt::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #8293a7 0 5%, transparent 5% 9%);
+}
+.high-beam {
+  position: absolute;
+  left: 23%;
+  top: 0;
+  width: 77%;
+  height: 100%;
+  background: radial-gradient(ellipse at 0% 66%, #f8ffff, #a3d3ff99 40%, #68acff36 72%, transparent);
+  mask-image: conic-gradient(from 0deg at 0% 66%, transparent 26deg, black 54deg 106deg, transparent 127deg);
+  mix-blend-mode: screen;
+  overflow: hidden;
+}
+.beam-shadow {
+  position: absolute;
+  top: 66%;
+  width: 150%;
+  height: 100%;
+  background: conic-gradient(from 0deg at 0 50%, transparent 73deg, #000 79deg 101deg, transparent 107deg);
+  transform-origin: left center;
+  transform: translateY(-50%) rotate(-21deg);
+}
+.traffic { position: absolute; inset: 0; transform: translateX(61%) }
+.road-car {
+  position: absolute;
+  width: 16%;
+  height: 14%;
+  border-radius: 19% 28% 28% 19%;
+  box-shadow: inset 0 0 0 1px #c4d8ed80, 0 5px 14px #000b;
+  background: linear-gradient(#39506b, #a6bdd0 12%, #44576d 24%, #52667d 76%, #acbfd8 88%, #34475c);
+}
+.road-car::before {
+  content: '';
+  position: absolute;
+  inset: 9% 22% 9% 14%;
+  border-radius: 24% 36% 36% 24%;
+  background: linear-gradient(90deg, #102031, #06101c 18%, #7991a8 20%, #465972 65%, #0b1726 68%, #172a42);
+  border-block: 3px solid #0c1726;
+}
+.road-car::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 9% 20% at 96% 24%, white 32%, transparent 80%),
+    radial-gradient(ellipse 9% 20% at 96% 76%, white 32%, transparent 80%),
+    radial-gradient(ellipse 8% 18% at 3% 20%, #ff443a 30%, transparent 78%),
+    radial-gradient(ellipse 8% 18% at 3% 80%, #ff443a 30%, transparent 78%);
+}
+.source { top: 59%; left: 7% }
+.target { top: 27%; transform: rotate(180deg) }
+.following .target { top: 59%; transform: none }
+.traffic-mode, .timeline { display: flex; align-items: center; gap: 12px }
+.traffic-mode button, .play-drive {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  padding: 0 16px;
+  border-radius: 24px;
+}
+.traffic-mode button[aria-pressed=true] { color: #09121b; background: #e3f0ff }
+.timeline { margin-top: 12px }
+.timeline input { flex: 1; min-width: 0; padding: 0; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer }
+.play-drive { color: var(--accent); min-width: 128px }
+.solutions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vw; padding-block: 5vw; border-top: 1px solid var(--line) }
+.solutions img { width: 100%; aspect-ratio: 1.78; object-fit: cover; border-radius: 12px }
+.solutions h2 { font-size: clamp(23px, 2vw, 38px); margin: 20px 0 12px }
+.solutions a { display: block; color: var(--accent); padding-top: 16px }
+@media (max-width: 900px) {
+  .adaptive-demo, .solutions { display: block }
+  .adaptive-copy h2 { font-size: clamp(26px, 5vw, 38px); margin: 10px 0 }
+  .simulator { margin-top: 22px }
+  .solutions article { margin-block: 30px }
+  .adaptive-actions .cta { justify-content: center; width: 100% }
+  .traffic-mode button, .play-drive { font-size: 14px; padding-inline: 10px }
+  .traffic-mode button { flex: auto }
+  .play-drive { min-width: 108px }
+}

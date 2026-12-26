@@ -42,6 +42,11 @@ def page(path, title, content, parent=None):
 </head>''')
     if path == 'services.html':
         start = start.replace('</head>', '<link rel="stylesheet" href="services/catalog.css">\n  <script defer src="services/catalog.js"></script>\n</head>')
+    if path == 'unique_projects.html':
+        start = start.replace('</head>', '''  <meta name="description" content="Как LEDTECHBEAMS сохраняет адаптивный дальний свет на Volkswagen Touareg NF и Volvo XC60 и проектирует оптику Mitsubishi Delica D5.">
+  <link rel="stylesheet" href="unique/adaptive.css">
+  <script defer src="unique/adaptive.js"></script>
+</head>''')
     if path == 'zamena-linz.html':
         start = start.replace('</head>', '<link rel="stylesheet" href="zamena-linz/lens.css">\n  <script defer src="zamena-linz/lens.js"></script>\n</head>')
     end = footer.replace('href="#top"', 'href="#page-start"').replace('</select>', options + '</select>')
@@ -88,11 +93,7 @@ for i, (path, (name, _, _)) in enumerate(services.items()):
     catalog = catalog.replace(f'@url{i}', path).replace(f'@name{i}', name)
 page('services.html', 'Услуги студии', catalog)
 
-page('unique_projects.html', 'Уникальные решения', intro('Уникальные решения',
-    '<p>Для Mitsubishi Delica D5 мы спроектировали маску под два модуля MATRIX BI-LED. Когда готовых креплений нет, мы сканируем фару, моделируем детали и печатаем их на 3D-принтере.</p>',
-    '<img src="delica-design.webp" width="1680" height="945" alt="Маска, два модуля и крепление для Mitsubishi Delica D5 в разобранном виде">',
-    link('https://ledtechbeams.ru/unique_projects', 'Проекты студии') + link('contacts.html', 'Обсудить свою задачу')
-) + sections['smart-optics'])
+page('unique_projects.html', 'Уникальные решения', (site / 'unique/projects.html').read_text())
 
 # В каталоге обе фотографии видны сразу. Диалог и расчёт используют
 # те же данные проекта, что и подборка на главной.
@@ -128,7 +129,7 @@ def project_card(match):
         for kind in types
     )
     return f'''<article class="project" data-aliases="{aliases}">
-      {photo}
+      <div class="work-pair">{photo}</div>
       <div class="work-info">
         {summary}
         <div class="work-services">{links}</div>

@@ -10,6 +10,50 @@
     types: Array.from(project.querySelectorAll('[data-service]'), link => link.dataset.service)
   }))
 
+  const entrance = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio < 0.55) continue
+      entry.target.classList.add('illuminated')
+      entrance.unobserve(entry.target)
+    }
+  }, { threshold: 0.55 })
+  for (const { project } of cards) {
+    const photo = project.querySelector('.project-photo')
+    entrance.observe(photo)
+    const toggle = document.createElement('button')
+    toggle.className = 'beam-toggle'
+    toggle.textContent = photo.dataset.caption
+    photo.after(toggle)
+    const originalLabel = photo.getAttribute('aria-label')
+    const images = Array.from(photo.querySelectorAll('figure'), (figure, index) => {
+      const image = new Image()
+      image.alt = ''
+      image.className = 'beam-image'
+      figure.querySelector('figcaption').before(image)
+      return image
+    })
+    toggle.onclick = async () => {
+      if (!images[0].src) {
+        toggle.disabled = true
+        toggle.textContent = 'Загружаем снимки…'
+        images[0].src = photo.dataset.detail + '-before.jpg'
+        images[1].src = photo.dataset.detail + '-after.jpg'
+        try {
+          await Promise.all(images.map(image => image.decode()))
+        } catch {
+          images.forEach(image => image.removeAttribute('src'))
+          toggle.textContent = 'Загрузить ещё раз'
+          return
+        } finally {
+          toggle.disabled = false
+        }
+      }
+      const detail = project.classList.toggle('show-detail')
+      toggle.textContent = detail ? 'К исходной паре' : photo.dataset.caption
+      photo.setAttribute('aria-label', detail ? photo.dataset.caption + ' — до и после' : originalLabel)
+    }
+  }
+
   function update() {
     const terms = car.value.trim().split(/\s+/).map(normalize)
     const selected = service.selectedOptions[0].dataset.name || ''
