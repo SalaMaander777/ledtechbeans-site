@@ -111,6 +111,12 @@ def page(path, title, content, parent=None):
     assert document.count('<h1') == 1, path
     assert 'noindex,nofollow' in document, path
     (site / path).write_text(document)
+    if path == 'pokraska.html':
+        hero = (site / 'paint/hero.html').read_text().strip()
+        hero = hero.replace('@service', name).replace('@quote', button)
+        preview = document.replace(content.split('</section>', 1)[0] + '</section>', hero)
+        preview = preview.replace('</head>', '  <link rel="stylesheet" href="paint/hero.css">\n</head>')
+        (site / 'paint-preview.html').write_text(preview)
 
 
 def link(path, label):

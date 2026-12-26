@@ -1,0 +1,27 @@
+.inner .paint-preview { grid-template-columns: 1.3fr 1fr }
+.paint-sample { grid-area: 1/1; text-align: center; min-width: 0 }
+.paint-sample svg { display: block; width: 100%; height: auto; border-radius: 16px; color: #cbd3dc }
+.paint-sample:has([value=graphite]:checked) svg { color: #566373 }
+.paint-sample:has([value=black]:checked) svg { color: #070a0e }
+.paint-sample .swatches { justify-content: center; gap: 2vw }
+.paint-sample legend { position: absolute; clip-path: inset(50%) }
+.paint-sample label { gap: 10px }
+.paint-sample input[type=radio] { appearance: none; border-radius: 50%; width: 26px; height: 26px; border: 1px solid #8595a6; background: linear-gradient(155deg,#fff,#9ba6b3) }
+.paint-sample input[value=graphite] { background: linear-gradient(155deg,#8191a5,#364250) }
+.paint-sample input[value=black] { background: linear-gradient(155deg,#252931,#000) }
+.paint-sample input:checked { outline: 2px solid var(--accent); outline-offset: 3px }
+.paint-sample label:has(:focus-visible) { outline: 2px solid #94cbff; outline-offset: 6px }
+.paint-sample p { margin: 8px 0 0; color: #abbaca; font-size: 14px }
+@media(prefers-reduced-motion:no-preference) {
+  .paint-sample svg { transition: color .32s ease-out }
+}
+@media(max-width:800px) {
+  .inner .paint-preview { grid-template-columns: minmax(0,1fr); gap: 16px }
+  .paint-copy { display: contents }
+  .paint-copy .return { margin: 0 0 -14px; justify-self: start }
+  .paint-copy p { margin: 0 }
+  .paint-sample { grid-area: 3/1 }
+  .paint-sample .swatches { justify-content: space-around; margin-top: 12px; font-size: clamp(13px,4vw,16px) }
+  .paint-sample label { gap: 7px }
+  .paint-sample input[type=radio] { width: 22px; height: 22px }
+}
