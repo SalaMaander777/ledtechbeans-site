@@ -1,0 +1,52 @@
+.inner main > .film-demo:first-child {
+  display:grid; grid-template-columns:40% 60%; align-items:center;
+  padding:clamp(32px,4vw,86px) var(--pad); min-height:clamp(600px,80svh,980px);
+  background:radial-gradient(ellipse at 74% 38%,#102339,transparent 50%),linear-gradient(#04080d,#020407 74%,var(--bg));
+  overflow:hidden;
+}
+.film-copy a {display:inline-flex; align-items:center; min-height:44px; color:var(--accent); margin-bottom:14px}
+.inner .film-demo h1 {font-size:clamp(34px,3.95vw,80px); line-height:1.06; letter-spacing:-.052em}
+.film-copy p {font-size:clamp(16px,1.34vw,24px); line-height:1.55; max-width:36ch; margin:24px 0 30px; color:#c4cfd9}
+.film-scene {position:relative; aspect-ratio:1000/620; mix-blend-mode:screen}
+.film-scene img {position:absolute; width:100%; height:auto; top:4.84%; mask-image:linear-gradient(black 84%,transparent)}
+.film-scene svg {position:relative; width:100%; height:auto; display:block; stroke:none}
+.film-note {position:absolute; right:41%; top:77%; text-align:right; color:#ffbf68; font-weight:650; font-size:clamp(16px,1.5vw,28px); line-height:1.25}
+.film-demo figcaption {display:grid; justify-items:center; gap:14px; margin-top:12px}
+.film-demo small {font-size:clamp(12px,1vw,16px); color:#a0b4c8; text-align:center}
+.film-choice {display:flex; border:1px solid #374351; padding:5px; background:#111c29; border-radius:44px}
+.film-choice label {display:grid; place-items:center; margin:0; width:clamp(140px,11vw,210px); position:relative; min-height:46px; font-weight:650; color:#cfdbed; border-radius:40px; cursor:pointer}
+.film-choice input {position:absolute; inset:0; opacity:0; width:100%; height:100%; margin:0; cursor:pointer}
+.film-choice label:has(:checked) {background:#edf6ff; color:#0b1929}
+.film-choice label:has(:focus-visible) {outline:2px solid var(--accent); outline-offset:3px}
+.film-impact {transform:translateY(-27px)}
+.film-lift {transform-origin:755px 372px}
+.film-demo .exposed,.film-demo:has(label:last-child :checked) .protected {display:none}
+.film-demo:has(label:last-child :checked) .exposed {display:inline}
+.film-demo:has(label:last-child :checked) .film-sheet {transform:translateX(-920px)}
+.film-demo:has(label:last-child :checked) .film-lift {transform:translate(-920px,-15px) rotate(-26deg); opacity:0}
+.film-demo:has(label:last-child :checked) .film-impact {transform:none}
+.film-demo:has(label:last-child :checked) .film-coat {opacity:0}
+@media(prefers-reduced-motion:no-preference) {
+  .film-sheet {transition:transform 1.15s cubic-bezier(.42,0,.3,1)}
+  .film-lift {transition:transform 1.15s cubic-bezier(.42,0,.3,1),opacity .3s}
+  .film-demo:has(label:last-child :checked) .film-lift {transition-delay:0s,.7s}
+  .film-coat {transition:opacity .22s ease-in-out .39s}
+  .film-note span {animation:show-film-note .16s .53s backwards}
+  @keyframes show-film-note {from {opacity:0} to {opacity:1}}
+  .film-impact {transition:transform .22s ease-in-out .39s}
+}
+@media(max-width:900px) {
+  .inner main > .film-demo:first-child {grid-template-columns:minmax(0,1fr); min-height:0; padding-block:12px 38px}
+  .film-copy {display:contents}
+  .film-copy a {margin-bottom:6px; width:fit-content}
+  .inner .film-demo h1 {font-size:clamp(24px,7.8vw,54px); text-wrap:balance}
+  .film-demo figure {grid-row:3; width:min(100%,620px); margin:12px auto 0}
+  .film-scene {width:108%; margin-left:-4%}
+  .film-choice {width:min(100%,380px)}
+  .film-choice label {width:50%; font-size:15px}
+  .film-note {font-size:clamp(14px,3.9vw,20px)}
+  .film-demo figcaption {gap:10px}
+  .film-copy p {margin:20px 0; max-width:56ch}
+  .film-copy .cta {width:100%; justify-content:center}
+}
+@media(scripting:none){.film-copy .cta {display:none}}

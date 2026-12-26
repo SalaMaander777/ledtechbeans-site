@@ -27,7 +27,7 @@ for path, (name, _) in services.items():
     options += f'<option{attribute}>{name}</option>'
 
 
-def page(path, title, content, parent=None):
+def page(path, title, content, parent=None, *, film_preview=False):
     active = parent or path
     current = 'location' if parent else 'page'
     start = head.replace(f'href="{active}"', f'href="{active}" aria-current="{current}"')
@@ -37,6 +37,9 @@ def page(path, title, content, parent=None):
     feature = site / 'features' / path
     if content == '@page':
         content = feature.read_text().strip()
+        if film_preview:
+            hero = (site / 'film/hero.html').read_text().rstrip()
+            content = hero + content[content.index('</section>') + len('</section>'):]
         if path == 'contacts.html':
             contacts = sections['contacts']
             route = re.search(r'<a [^>]*rtext=.*?</a>', contacts, re.S)[0]
@@ -101,6 +104,9 @@ def page(path, title, content, parent=None):
     assert len(ids) == len(set(ids)), f'Повтор идентификатора на {path}'
     assert document.count('<h1') == 1, path
     assert 'noindex,nofollow' in document, path
+    if film_preview:
+        path = 'film-preview.html'
+        document = document.replace('</head>', '  <link rel="stylesheet" href="film/hero.css">\n</head>')
     (site / path).write_text(document)
 
 
@@ -120,6 +126,8 @@ for path, (name, _) in services.items():
         page(path, name, template.replace('@service', name).rstrip(), 'services.html')
         continue
     page(path, name, '@page', 'services.html')
+
+page('bronirovanie.html', services['bronirovanie.html'][0], '@page', 'services.html', film_preview=True)
 
 catalog = (site / 'services/scene.html').read_text()
 for i, (path, (name, _)) in enumerate(services.items()):
