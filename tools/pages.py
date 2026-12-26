@@ -27,7 +27,7 @@ for path, (name, _) in services.items():
     options += f'<option{attribute}>{name}</option>'
 
 
-def page(path, title, content, parent=None, *, film_review=False):
+def page(path, title, content, parent=None):
     active = parent or path
     current = 'location' if parent else 'page'
     start = head.replace(f'href="{active}"', f'href="{active}" aria-current="{current}"')
@@ -38,9 +38,8 @@ def page(path, title, content, parent=None, *, film_review=False):
     if content == '@page':
         content = feature.read_text().strip()
         if path == 'bronirovanie.html':
-            if film_review:
-                content = '@film-hero\n' + (site / 'film/preparation.html').read_text() + (site / 'film/estimate.html').read_text().rstrip()
-            content = content.replace('@film-hero', (site / 'film/hero.html').read_text().rstrip())
+            for block in ('hero', 'preparation', 'estimate'):
+                content = content.replace('@film-' + block, (site / f'film/{block}.html').read_text().rstrip())
         if path == 'contacts.html':
             contacts = sections['contacts']
             route = re.search(r'<a [^>]*rtext=.*?</a>', contacts, re.S)[0]
@@ -72,7 +71,11 @@ def page(path, title, content, parent=None, *, film_review=False):
   <script defer src="features/features.js"></script>
 </head>""")
     if path == 'bronirovanie.html':
-        start = start.replace('</head>', '  <link rel="stylesheet" href="film/hero.css">\n</head>')
+        start = start.replace('</head>', '''  <link rel="stylesheet" href="film/hero.css">
+  <link rel="stylesheet" href="film/preparation.css">
+  <link rel="stylesheet" href="installation/estimate.css">
+  <script defer src="film/preparation.js"></script>
+</head>''')
     if path == 'ystanovka-linz.html':
         start = start.replace('</head>', '''  <link rel="stylesheet" href="installation/fit.css">
   <link rel="stylesheet" href="installation/shutter.css">
@@ -107,12 +110,6 @@ def page(path, title, content, parent=None, *, film_review=False):
     assert len(ids) == len(set(ids)), f'Повтор идентификатора на {path}'
     assert document.count('<h1') == 1, path
     assert 'noindex,nofollow' in document, path
-    if film_review:
-        path = 'film-review.html'
-        document = document.replace('</head>', '''  <link rel="stylesheet" href="film/preparation.css">
-  <link rel="stylesheet" href="installation/estimate.css">
-  <script defer src="film/preparation.js"></script>
-</head>''')
     (site / path).write_text(document)
 
 
@@ -132,8 +129,6 @@ for path, (name, _) in services.items():
         page(path, name, template.replace('@service', name).rstrip(), 'services.html')
         continue
     page(path, name, '@page', 'services.html')
-
-page('bronirovanie.html', services['bronirovanie.html'][0], '@page', 'services.html', film_review=True)
 
 catalog = (site / 'services/scene.html').read_text()
 for i, (path, (name, _)) in enumerate(services.items()):
