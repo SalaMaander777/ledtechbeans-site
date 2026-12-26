@@ -1,0 +1,25 @@
+.drl-stage { position:relative; isolation:isolate; border-radius:16px; overflow:hidden; background:radial-gradient(ellipse at 50% 80%,#1c3851,#05080d 74%); padding:4% 3% 52px }
+.drl-stage svg { width:100%; height:auto; display:block; mix-blend-mode:screen }
+.drl-stage image { filter:brightness(.68) }
+.drl-stage path { display:none; stroke:white; stroke-width:10; stroke-linecap:round; fill:none; filter:drop-shadow(0 0 4px #cffaff) drop-shadow(0 0 12px #4aadff) drop-shadow(0 0 26px #399aff) }
+.drl:has([value=low]:checked) .low, .drl:has([value=high]:checked) .high { display:block }
+.drl-right { transform:translate(200%,0) scale(-1,1) }
+.drl-stage:has(input:checked) .drl-left { transform:translate(0,25%) scale(.48) }
+.drl-stage:has(input:checked) .drl-right { transform:translate(100%,25%) scale(-.48,.48) }
+.drl-pair { display:flex; align-items:center; justify-content:center; min-height:44px; position:absolute; inset:auto 0 6px; gap:10px; font-size:15px }
+.inner .drl .modes { margin:18px auto 0; flex-wrap:nowrap; gap:6px }
+.drl figcaption { text-align:center; font-size:14px; text-wrap:balance }
+@media(prefers-reduced-motion:no-preference) {
+  .drl-stage g { transition:transform .52s cubic-bezier(.25,.7,.12,1) }
+  .drl-stage path { stroke-dasharray:1; animation:draw-drl .68s ease-out }
+  @keyframes draw-drl { from {stroke-dashoffset:1} to {stroke-dashoffset:0} }
+}
+@media(max-width:800px) {
+  .inner .drl { gap:14px }
+  .drl>div { display:contents }
+  .drl .return { margin-bottom:-10px; justify-self:start }
+  .drl figure { grid-row:3 }
+  .drl p { margin:0 }
+  .drl .modes label { font-size:clamp(13px,3.9vw,15px); padding-inline:3.2vw }
+}
+.drl label { margin:0 }
