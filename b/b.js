@@ -4,6 +4,15 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const header = $('header');
 const menu = $('.burger');
 
+// Resolve a fresh deep link before measuring the camera. Let the browser
+// restore its own scroll position on reload and history navigation.
+if (location.hash && !scrollY && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+  document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
+}
+window.addEventListener('pageshow', () => {
+  requestAnimationFrame(() => document.documentElement.classList.add('nav-ready'));
+}, {once:true});
+
 function setMenu(open) {
   header.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', String(open));
@@ -16,8 +25,9 @@ menu.onclick = () => {
 document.addEventListener('click', event => {
   if (!menu.contains(event.target)) setMenu(false);
 });
-header.addEventListener('focusout', event => {
-  if (!header.contains(event.relatedTarget)) setMenu(false);
+// WebKit can blur the focused link before it dispatches the tap.
+document.addEventListener('focusin', event => {
+  if (!header.contains(event.target)) setMenu(false);
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && header.classList.contains('open')) {
@@ -52,8 +62,12 @@ function showForm(show) {
   copy.textContent = 'Скопировать текст';
   quote.scrollTop = 0;
 }
-function openQuote(selected) {
-  clearTimeout(previewTimer);
+const example = $('#quote-example');
+function openQuote(selected, projectLink) {
+  example.hidden = !projectLink;
+  example.textContent = projectLink ? 'Пример работы: ' + projectLink.textContent.trim() : '';
+  example.dataset.url = projectLink?.href || '';
+  cancelPreview();
   service.value = selected;
   showForm(true);
   quote.showModal();
@@ -68,7 +82,8 @@ form.onsubmit = event => {
   event.preventDefault();
   const car = $('#auto').value.trim();
   const note = $('#note').value.trim();
-  const text = ['Здравствуйте! Хочу узнать стоимость работ.', car, service.value, note].filter(Boolean).join('\n');
+  const reference = example.hidden ? '' : example.textContent + ' — ' + example.dataset.url;
+  const text = ['Здравствуйте! Хочу узнать стоимость работ.', car, service.value, reference, note].filter(Boolean).join('\n');
   $('.message').textContent = text;
   $('.telegram').href = 'https://t.me/ledtechbeams?text=' + encodeURIComponent(text);
   $('.email').href = 'mailto:ledtechbeams@yandex.ru?subject=' + encodeURIComponent('Расчёт стоимости — ' + car) + '&body=' + encodeURIComponent(text);
@@ -96,74 +111,99 @@ const entries = $$('.service-entry');
 const mobileServices = matchMedia('(max-width: 760px)');
 let previewTimer;
 let pinned = false;
+const serviceList = $('.service-list');
 
+function cancelPreview() {
+  clearTimeout(previewTimer);
+  previewTimer = null;
+}
 function selectService(entry) {
   for (const item of entries) {
     const selected = item === entry;
     $('h3 button', item).setAttribute('aria-expanded', String(selected));
-    $('.service-panel', item).hidden = !selected;
+    $('.service-panel', item).inert = !selected;
   }
 }
 
 for (const entry of entries) {
   const button = $('h3 button', entry);
   service.add(new Option($('span', button).textContent));
-  button.onpointerenter = event => {
-    if (pinned || quote.open || mobileServices.matches || event.pointerType !== 'mouse') return;
-    previewTimer = setTimeout(() => selectService(entry), 150);
+  // Scrolling a row under a stationary cursor also fires pointerenter.
+  button.onpointermove = event => {
+    if (pinned || previewTimer || quote.open || mobileServices.matches || event.pointerType !== 'mouse') return;
+    if (button.getAttribute('aria-expanded') === 'true') return;
+    previewTimer = setTimeout(() => {
+      previewTimer = null;
+      selectService(entry);
+    }, 150);
   };
-  button.onpointerleave = () => clearTimeout(previewTimer);
+  button.onpointerleave = cancelPreview;
   button.onclick = () => {
-    clearTimeout(previewTimer);
+    cancelPreview();
     pinned = true;
+    serviceList.classList.add('interacted');
     const collapse = mobileServices.matches && button.getAttribute('aria-expanded') === 'true';
     selectService(collapse ? null : entry);
   };
 }
+window.addEventListener('scroll', cancelPreview, {passive:true});
 function layoutServices() {
-  clearTimeout(previewTimer);
+  cancelPreview();
   pinned = false;
+  serviceList.classList.remove('interacted');
   selectService(mobileServices.matches ? null : entries[0]);
 }
 layoutServices();
 mobileServices.addEventListener('change', layoutServices);
 
-const rail = $('.rail');
-const shots = $$('.shot');
+const projects = $$('.project');
 const viewer = $('#viewer');
-let index = 0;
-function advanceRail(dir) {
-  const step = shots[1].offsetLeft - shots[0].offsetLeft;
-  const end = rail.scrollWidth - rail.clientWidth;
-  let left = (Math.round(rail.scrollLeft / step) + dir) * step;
-  if (dir === 1 && rail.scrollLeft >= end - 2) left = 0;
-  if (dir === -1 && rail.scrollLeft <= 2) left = end;
-  rail.scrollTo({left, behavior:reduced.matches ? 'instant' : 'smooth'});
-}
-function showImage(i) {
-  index = (i + shots.length) % shots.length;
-  const shot = shots[index];
-  const target = $('img', viewer);
-  target.src = $('img', shot).src;
-  target.alt = $('img', shot).alt;
-  $('strong', viewer).textContent = shot.textContent;
+const [before, after] = $$('img', viewer);
+const detailButton = $('[data-detail]', viewer);
+let projectIndex = 0;
+
+function showProject(i, detail = false) {
+  projectIndex = (i + projects.length) % projects.length;
+  const project = projects[projectIndex];
+  const photo = $('.project-photo', project);
+  const name = $('h3', project).textContent.trim();
+  const caption = detail ? photo.dataset.caption : photo.dataset.subject || $('img', photo).alt;
+  before.src = detail ? photo.dataset.detail + '-before.jpg' : photo.dataset.before;
+  after.src = detail ? photo.dataset.detail + '-after.jpg' : photo.dataset.after || $('img', photo).src;
+  before.alt = caption + ' до работы';
+  after.alt = caption + ' после работы';
+  $('#project-title').textContent = name;
+  detailButton.textContent = detail ? 'К сравнению фар' : photo.dataset.caption;
+  detailButton.onclick = () => showProject(projectIndex, !detail);
   if (!viewer.open) viewer.showModal();
-  if (!reduced.matches) target.animate([{opacity:.4},{opacity:1}],{duration:300});
 }
-shots.forEach((shot, i) => shot.onclick = () => showImage(i));
-for (const [dir, name] of [[-1, '.prev'], [1, '.next']]) {
-  $(name, $('.gallery')).onclick = () => advanceRail(dir);
-  $(name, viewer).onclick = () => showImage(index + dir);
-}
-viewer.onkeydown = event => {
-  if (event.key === 'ArrowLeft') showImage(index - 1);
-  if (event.key === 'ArrowRight') showImage(index + 1);
+projects.forEach((project, i) => {
+  $('.project-photo', project).onclick = event => {
+    if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showProject(i);
+  };
+});
+$('#like-this').onclick = () => {
+  const projectLink = $('h3 a', projects[projectIndex]);
+  const replacement = $('[aria-controls="panel-zamena-linz"] span');
+  viewer.close();
+  openQuote(replacement.textContent, projectLink);
 };
-let startX;
-viewer.ontouchstart = e => startX = e.touches[0].clientX;
-viewer.ontouchend = e => {
-  const dx = e.changedTouches[0].clientX - startX;
-  if (Math.abs(dx) > 55) showImage(index - Math.sign(dx));
+$('.prev', viewer).onclick = () => showProject(projectIndex - 1);
+$('.next', viewer).onclick = () => showProject(projectIndex + 1);
+viewer.onkeydown = event => {
+  if (event.key === 'ArrowLeft') showProject(projectIndex - 1);
+  if (event.key === 'ArrowRight') showProject(projectIndex + 1);
+};
+let startTouch;
+viewer.ontouchstart = event => startTouch = event.touches.length === 1 ? event.touches[0] : null;
+viewer.ontouchend = event => {
+  if (!startTouch || event.touches.length) return;
+  const touch = event.changedTouches[0];
+  const dx = touch.clientX - startTouch.clientX;
+  const dy = touch.clientY - startTouch.clientY;
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) showProject(projectIndex - Math.sign(dx));
 };
 $$('dialog').forEach(dialog => {
   $('.close', dialog).onclick = () => dialog.close();
@@ -174,32 +214,6 @@ $$('dialog').forEach(dialog => {
   });
 });
 
-const compare=$('.compare'), slider=$('input',compare), grip=$('.divider span',compare);
-const choices=$$('.choices button');
-let sweep=0;
-function paintCut(value){
- compare.style.setProperty('--cut',value+'%');
- compare.style.setProperty('--position',value+'cqw');
- grip.style.left='clamp(calc(var(--grip) + 6px - '+value+'cqw),1px,calc('+(100-value)+'cqw - var(--grip) - 6px))';
-}
-function setComparison(value,animate){
- cancelAnimationFrame(sweep);
- const from=parseFloat(compare.style.getPropertyValue('--cut')||'50');
- slider.value=value;
- slider.setAttribute('aria-valuetext',value+'% тёплого света, '+(100-value)+'% холодного');
- choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===(value===100?0:value===0?2:1))));
- if(!animate||reduced.matches||from===value){paintCut(value);return}
- const start=performance.now();
- function step(now){
-  const t=Math.min(1,Math.max(0,(now-start)/420));
-  paintCut(from+(value-from)*(1-Math.pow(1-t,3)));
-  if(t<1)sweep=requestAnimationFrame(step);
- }
- sweep=requestAnimationFrame(step);
-}
-slider.oninput=()=>setComparison(+slider.value,false);
-choices.forEach((button,i)=>button.onclick=()=>setComparison([100,50,0][i],true));
-setComparison(+slider.value,false);
 const scene=$('.scene'), night=$('#night'), lab=$('.lab'), screenBox=$('.screen');
 function select(group,index){
  $$(group+' button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(index===i)));
@@ -273,6 +287,14 @@ function tick(now){
  }
  draw(position);
 }
+// The static diagram covers the approach. Building WebGL during a scroll
+// blocks the main thread even when the visitor is passing through the lab.
+let opticsTimer, opticsLoading = false;
+function scheduleOptics(y) {
+  clearTimeout(opticsTimer);
+  if (target < .25 || y >= end - screenBox.offsetHeight * .12) return;
+  opticsTimer = setTimeout(loadOptics, 180);
+}
 function track(){
  const y=scrollY;
  if(solid!==(y>50)){
@@ -280,6 +302,7 @@ function track(){
   header.classList.toggle('solid',solid);
  }
  target=clamp(y/distance);
+ if(!model && !opticsLoading) scheduleOptics(y);
  if(!frame && target!==position){
   lastTime=0;
   frame=requestAnimationFrame(tick);
@@ -303,6 +326,7 @@ new ResizeObserver(measure).observe(screenBox);
 reduced.addEventListener('change',measure);
 measure();
 function loadOptics(){
+ opticsLoading = true;
  import('./optics.js?v=4').then(({build})=>{
  model=build($('.model'),reduced);
  model.choose(part);
@@ -320,11 +344,3 @@ function loadOptics(){
 });
 
 }
-if ('IntersectionObserver' in window) {
- const preload = new IntersectionObserver(entries=>{
-  if(!entries.some(entry=>entry.isIntersecting))return;
-  preload.disconnect();
-  loadOptics();
- },{rootMargin:'0px 0px 28% 0px'});
- preload.observe($('#matrix'));
-} else loadOptics();

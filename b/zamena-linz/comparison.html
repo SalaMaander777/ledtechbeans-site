@@ -1,0 +1,21 @@
+<section id="road" aria-labelledby="road-title">
+ <div class="road-heading">
+  <h2 id="road-title">Какой оттенок света выбрать?</h2>
+  <p id="road-tip">Сравните свет на одной дороге. Модули разные, условия съёмки могли отличаться.</p>
+ </div>
+ <div class="compare">
+  <div class="exposure"><div class="road-photo">
+   <img src="../5500.webp" loading="lazy" alt="Холодный свет OSRAM 5500 К">
+   <img src="../4000.webp" loading="lazy" alt="Тёплый свет Luxeon 4000 К">
+  </div>
+  </div>
+  <div class="divider" aria-hidden="true"><span><svg viewBox="0 0 32 24"><path d="m11 6-6 6 6 6m10-12 6 6-6 6"/></svg></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="Доля кадра с тёплым светом" aria-describedby="road-tip">
+ </div>
+ <div class="choices" role="group" aria-label="Режим сравнения">
+  <button aria-pressed="false"><i></i>4000 К</button>
+  <button aria-pressed="true">Сравнить</button>
+  <button aria-pressed="false"><i></i>5500 К</button>
+ </div>
+ <a class="road-source" href="https://ledtechbeams.ru/matrix_2022" target="_blank" rel="noopener">Дорожный тест MATRIX BI-LED, 2023 <svg><use href="#ne"/></svg></a>
+</section>
