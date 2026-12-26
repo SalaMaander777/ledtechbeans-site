@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="installation/shutter.css">
   <link rel="stylesheet" href="installation/mounting.css">
   <script defer src="installation/fit.js"></script>
+  <link rel="stylesheet" href="installation/estimate.css">
 </head>
 <body class="inner">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -349,11 +350,25 @@
   <div class="alternate"><a href="zamena-linz.html">Уже есть линза? Перейти к замене ↗</a></div>
   </div>
 </section>
-<section id="estimate" class="wrap estimate">
-  <h2>Стоимость и срок установки</h2>
-  <div>
-    <p>В расчёт входят модули, крепления и работа. На срок влияют тип герметика при разборке и необходимость изготовить рамку.</p>
-    <p>Укажите модель и год автомобиля. Если знаете тип ламп, добавьте его в комментарий. Фото выключенной фары спереди можно приложить в переписке.</p>
+<section id="estimate" class="wrap installation-cost" aria-labelledby="estimate-title">
+  <h2 id="estimate-title">Стоимость и срок установки</h2>
+  <div class="cost-columns">
+    <div>
+      <h3><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M13 24V8h5a5 5 0 0 1 0 10h-8m0 3h8"/></svg>Стоимость</h3>
+      <p class="cost-value" data-minimum-price>Рассчитывается индивидуально</p>
+      <p>Учитываем стоимость модулей, креплений и работу по установке.</p>
+    </div>
+    <div>
+      <h3><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M16 7v9l6 4"/></svg>Срок установки</h3>
+      <p class="cost-value">От нескольких часов до&nbsp;нескольких дней</p>
+      <p>На срок влияют тип герметика и необходимость изготовить переходную рамку.</p>
+    </div>
+  </div>
+  <div class="cost-request">
+    <div>
+      <h3>Узнайте стоимость установки для&nbsp;вашего автомобиля</h3>
+      <p>Укажите марку, модель и год выпуска. Фото выключенной фары спереди можно приложить в переписке.</p>
+    </div>
     <button class="cta" data-quote="Установка линзованных модулей в рефлекторную фару">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button>
   </div>
 </section>
