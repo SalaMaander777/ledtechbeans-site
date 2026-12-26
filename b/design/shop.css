@@ -1,0 +1,36 @@
+.inner .kit-order {grid-template-columns:1.3fr 1fr}
+.kit-photo {overflow:hidden;border-radius:16px;background:#101824}
+.kit-photo img {width:100%;aspect-ratio:1.6;object-fit:cover}
+.kit-order:has([value=lens]:checked) img {transform:scale(2.2) translate(14%,-27%)}
+.kit-order:has([value=fins]:checked) img {transform:scale(2.1) translate(-16%,13%)}
+.kit-order fieldset {border:0;margin:0;padding:0}
+.kit-order figure fieldset {display:flex;gap:4px;margin-top:15px}
+.kit-order figure label {position:relative;flex:1;text-align:center;font-size:clamp(14px,1.1vw,19px);padding:12px 0;border-top:2px solid #3a4652;color:#b5c7d8}
+.kit-order figure label:has(:checked),.kit-order figure label:hover {border-color:var(--accent);color:white}
+.kit-order figure input {position:absolute;opacity:0}
+.kit-order label:has(:focus-visible) {outline:2px solid var(--accent);outline-offset:4px}
+.kit-order figure figcaption {margin-top:4px;font-size:14px}
+.kit-copy fieldset {margin-top:20px}
+.kit-copy legend {font-size:clamp(17px,1.25vw,22px);padding:0;margin:0 0 12px}
+.kit-copy label {display:flex;gap:13px;align-items:center;min-height:52px;border-top:1px solid var(--line);color:#c8d2e0;font-size:clamp(17px,1.26vw,22px)}
+.kit-copy label:has(:checked) {color:white;font-weight:700}
+.kit-copy label:last-child {border-bottom:1px solid var(--line)}
+.kit-copy:has([value=install]:checked) .parts-only,
+.kit-copy:not(:has([value=install]:checked)) .with-fitting {display:none}
+.kit-copy p {min-height:4.8em}
+.kit-copy a.cta {display:flex;color:#100d08;min-height:clamp(58px,4.5vw,78px)}
+@media(prefers-reduced-motion:no-preference){
+  .kit-photo img {transition:transform .55s var(--curve)}
+}
+@media(max-width:800px){
+  .inner .kit-order {grid-template-columns:minmax(0,1fr);gap:12px}
+  .kit-copy {display:contents}
+  .kit-order figure {grid-row:2}
+  .kit-copy fieldset {margin-top:6px}
+  .kit-copy p {margin:0 0 16px}
+  .kit-copy .cta {font-size:15px;gap:12px}
+  .kit-order figure label {font-size:clamp(13px,3.45vw,16px)}
+}
+@media(scripting:none){.kit-copy button{display:none}}
+
+#feature {scroll-margin-top:72px}
