@@ -1,0 +1,18 @@
+.paint-process { align-items: center; gap: 18px 4vw }
+.paint-process ol { grid-area: 1/2/4/3 }
+.paint-process figure { margin: 0; min-width: 0 }
+.paint-process figcaption { display: flex; justify-content: space-between; color: #bbcbdc; font-size: 14px; margin-top: 10px }
+.paint-drawing { position: relative; background: #0d1b29; border-radius: 14px; overflow: hidden; --split: 40% }
+.paint-drawing svg { width: 100%; height: auto; display: block; color: #cbd3dc }
+#feature:has([value=graphite]:checked) + .paint-process svg { color: #566373 }
+#feature:has([value=black]:checked) + .paint-process svg { color: #070a0e }
+.coating { clip-path: inset(0 0 0 var(--split)) fill-box }
+.paint-drawing label:not([hidden]) { margin: 0; position: absolute; inset: 0; display: flex; align-items: center }
+.paint-drawing label::before { content: ""; position: absolute; left: var(--split); inset-block: 0; width: 2px; background: var(--accent) }
+.paint-drawing span { position: absolute; left: clamp(21px,var(--split),100% - 21px); transform: translateX(-50%); width: 42px; height: 42px; line-height: 38px; border-radius: 50%; background: var(--accent); color: #060c13; text-align: center; font-size: 24px; font-weight: 700 }
+.paint-drawing input { position: absolute; inset: 0 -8px; margin: 0; width: calc(100% + 16px); height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y }
+.paint-drawing:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px }
+@media(max-width:800px) {
+  .paint-process ol { grid-area: auto; margin-top: 10px }
+  .paint-process a { font-size: clamp(13px,4vw,16px) }
+}

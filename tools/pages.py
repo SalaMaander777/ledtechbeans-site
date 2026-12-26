@@ -115,6 +115,11 @@ def page(path, title, content, parent=None):
     assert document.count('<h1') == 1, path
     assert 'noindex,nofollow' in document, path
     (site / path).write_text(document)
+    if path == 'pokraska.html':
+        process = (site / 'paint/process.html').read_text().strip()
+        preview = re.sub(r'<section id="process".*?</section>', process, document, count=1, flags=re.S)
+        preview = preview.replace('</head>', '  <link rel="stylesheet" href="paint/process.css">\n  <script defer src="paint/process.js"></script>\n</head>')
+        (site / 'paint-process.html').write_text(preview)
 
 
 def link(path, label):
