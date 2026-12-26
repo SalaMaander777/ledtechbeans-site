@@ -36,7 +36,17 @@ def page(path, title, content, parent=None):
     start = re.sub(r'  <(?:meta name="description"|link rel="preload" href="audi).*?\n', '', start)
     start = start.replace('<body>', '<body class="inner">').replace('<header>', '<header class="solid">')
     feature = site / 'features' / path
-    if feature.exists():
+    if feature.exists() and content == '@page':
+        content = feature.read_text().strip()
+        if path in services:
+            name, photo, _ = services[path]
+            button = f'<button class="cta" data-quote="{name}">Запросить расчёт {arrow}</button>'
+            content = content.replace('@quote', button).replace('@service', name).replace('@photo', photo)
+        start = start.replace('</head>', """  <link rel="stylesheet" href="features/features.css">
+  <link rel="stylesheet" href="features/pages.css">
+  <script defer src="features/features.js"></script>
+</head>""")
+    elif feature.exists():
         start = start.replace('</head>', '''  <link rel="stylesheet" href="features/features.css">
   <script defer src="features/features.js"></script>
 </head>''')
@@ -100,6 +110,9 @@ for path, (name, photo, description) in services.items():
     if path == 'zamena-linz.html':
         template = (site / 'zamena-linz/service.html').read_text()
         page(path, name, template.replace('@service', name).rstrip(), 'services.html')
+        continue
+    if path in {'ystanovka-linz.html'}:
+        page(path, name, '@page', 'services.html')
         continue
     actions = f'<button class="cta" data-quote="{name}">Запросить расчёт {arrow}</button>'
     actions += link('services.html', 'Все услуги')

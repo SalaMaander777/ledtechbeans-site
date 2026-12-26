@@ -50,27 +50,6 @@
 }
 .lamp-sketch img { width: 100%; mix-blend-mode: screen }
 .lamp-sketch svg { position: absolute; inset: 0; width: 100%; height: 100% }
-.ray-path span { position: absolute; top: 75%; transform: translateX(-50%); font-size: clamp(12px, 1.2vw, 20px) }
-.emitter { left: 15% }
-.cutoff { left: 43% }
-.optic { left: 70% }
-.ray-path span::before {
-  content: '';
-  position: absolute;
-  bottom: 145%;
-  left: 50%;
-  width: 3px;
-  height: 5vw;
-  background: #94acc1;
-}
-.ray-path .emitter::before { height: 12px; width: 12px; bottom: calc(50% + 5vw); border-radius: 50%; background: white; box-shadow: 0 0 24px 8px #accfff }
-.ray-path .optic::before { height: 10vw; width: 3vw; border-radius: 50%; background: linear-gradient(90deg,#638199,#a7dcff55,#d1e3fd) }
-.light-rays {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #fff, #bbe1ff66 62%, #b6deff24);
-  clip-path: polygon(15% 49%, 43% 35%, 70% 32%, 100% 32%, 100% 62%, 70% 62%, 43% 50%);
-}
 .layers { display: grid; place-content: center; text-align: center; gap: 10px }
 .layers div { padding: 8px 3vw; border-radius: 9px; font-size: clamp(14px, 1.3vw, 22px) }
 .grit { color: #ffbf6a }
@@ -118,15 +97,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .feature .film-layer, .feature .grit, .seal-point, .running path { transition: opacity .3s, transform .44s ease-out }
-  .ray-path.playing .light-rays { animation: cast-ray .8s ease-out both; transform-origin: 15% 50% }
-  @keyframes cast-ray {
-    from { transform: scaleX(0); opacity: 0 }
-    to { transform: scaleX(1); opacity: 1 }
-  }
 }
 @media (max-width: 800px) {
   .feature { grid-template-columns: minmax(0, 1fr); gap: 22px }
-  .ray-path span::before { height: 9vw }
-  .ray-path .emitter::before { bottom: calc(50% + 11vw) }
-  .ray-path .optic::before { height: 19vw; width: 5vw }
 }

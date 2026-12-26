@@ -87,20 +87,6 @@
     message.oninput = updateLink
     updateLink()
   }
-  const rays = feature.querySelector('.ray-path')
-  if (rays) {
-    const button = feature.querySelector('[data-replay]')
-    const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    function showControl() {
-      button.hidden = motion.matches
-      rays.classList.remove('playing')
-    }
-    motion.addEventListener('change', showControl)
-    showControl()
-    button.onclick = () => rays.classList.add('playing')
-    rays.onanimationend = () => rays.classList.remove('playing')
-  }
-
   const damage = document.querySelector('.repair-photos select')
   if (damage) {
     const tips = feature.querySelectorAll('.photo-guide p')

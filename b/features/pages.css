@@ -1,0 +1,44 @@
+.inner .workshop { padding-block:clamp(32px,5vw,98px); border-top:0; gap:4vw }
+.inner .workshop h1 { font-size:clamp(32px,3.72vw,72px); line-height:1.09; overflow-wrap:anywhere }
+.workshop .cta { margin-top:12px }
+.workshop .return { margin-bottom:14px }
+.workshop figure { min-width:0 }
+.workshop figcaption { color:#b4c5d5; line-height:1.5; margin-top:14px }
+.inner .workshop .modes { width:fit-content; max-width:100%; display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px }
+.modes label { min-height:44px; display:flex; align-items:center; padding:0 18px; border-radius:30px; background:#172330; font-size:15px }
+.modes label:has(:checked) { background:#e1efff; color:#101b28 }
+.modes label:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:4px }
+.modes input { position:absolute; opacity:0 }
+.workshop .ray-path { display:block; width:100%; height:auto; aspect-ratio:auto; stroke:none }
+.ray-path text { fill:#dcecff; font-size:24px; text-anchor:middle }
+.focus-demo:has([value=far]:checked) .shutter { transform:translateY(49px) }
+.focus-demo:not(:has([value=far]:checked)) .far-light { opacity:0 }
+.focus-demo:has([value=far]:checked) .near-caption,
+.focus-demo:not(:has([value=far]:checked)) .far-caption { display:none }
+@media(prefers-reduced-motion:no-preference){
+  .shutter,.far-light,.mask-colors path { transition:transform .35s,opacity .35s,fill .35s }
+  .ray-path .trace { animation:trace 1.2s ease-out }
+  @keyframes trace { from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)} }
+}
+.process,.estimate { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:4vw; padding-block:clamp(40px,5vw,90px); border-top:1px solid var(--line) }
+.process h2,.estimate h2 { font-size:clamp(30px,3.15vw,58px); overflow-wrap:anywhere }
+.process img,.workshop .sample { margin-top:26px; width:100%; aspect-ratio:1.75; object-fit:cover; border-radius:14px }
+.process ol { margin:0; padding:0; list-style:none; counter-reset:step }
+.process li { position:relative; padding-left:3.2em; counter-increment:step }
+.process li::before { content:counter(step,decimal-leading-zero); color:var(--accent); position:absolute; left:0; top:4px; font-weight:700 }
+.process li+li { margin-top:24px; padding-top:24px; border-top:1px solid var(--line) }
+.process li+li::before { top:28px }
+.process h3 { font-size:clamp(21px,1.7vw,32px); margin:0; line-height:1.3 }
+.process p,.estimate p { margin:10px 0 18px; color:#bfccd9; font-size:clamp(16px,1.22vw,21px); line-height:1.6 }
+.process a,.estimate a { color:var(--accent); display:inline-flex; align-items:center; min-height:44px }
+.estimate .cta { margin-top:10px }
+@media(max-width:800px){
+  .inner main>.workshop:first-child { padding-block:18px 32px }
+  .inner .workshop h1 { font-size:clamp(27px,7.8vw,44px) }
+  .workshop .return { margin-bottom:4px }
+  .workshop .cta { margin:2px 0; width:100%; justify-content:center }
+  .inner .workshop,.process,.estimate { grid-template-columns:minmax(0,1fr); gap:24px }
+  .process li { padding-left:2.3em }
+  .modes label { padding:0 13px }
+}
+@media(scripting:none){ .workshop .cta,.estimate .cta {display:none} }
