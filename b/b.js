@@ -3,6 +3,18 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const header = $('header');
 const menu = $('.burger');
+const navigation = $('#menu');
+
+// На сенсорном экране :active может появиться только при отпускании.
+navigation.addEventListener('pointerdown', event => {
+  const link = event.target.closest('a');
+  if (link && event.pointerType !== 'mouse') link.classList.add('pressed');
+});
+function clearPress() {
+  navigation.querySelector('.pressed')?.classList.remove('pressed');
+}
+navigation.addEventListener('pointercancel', clearPress);
+navigation.addEventListener('pointerup', clearPress);
 
 // Resolve a fresh deep link before measuring the camera. Let the browser
 // restore its own scroll position on reload and history navigation.
@@ -13,14 +25,22 @@ window.addEventListener('pageshow', () => {
   requestAnimationFrame(() => document.documentElement.classList.add('nav-ready'));
 }, {once:true});
 
+// Restore a closed header when a page returns from the back-forward cache.
+window.addEventListener('pagehide', () => setMenu(false));
+matchMedia('(max-width: 1100px)').addEventListener('change', () => setMenu(false));
 function setMenu(open) {
+  if (!open) clearPress();
   header.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', String(open));
 }
 menu.onclick = () => {
   const open = !header.classList.contains('open');
   setMenu(open);
-  if (open) $('#menu a').focus({preventScroll:true});
+  if (open) {
+    const current = $('[aria-current]', navigation) || $('a', navigation);
+    current.focus({preventScroll:true});
+    navigation.scrollTop = Math.max(0, current.offsetTop + current.offsetHeight - navigation.clientHeight + 12);
+  }
 };
 document.addEventListener('click', event => {
   if (!menu.contains(event.target)) setMenu(false);
@@ -75,7 +95,8 @@ function openQuote(selected, projectLink) {
 $$('[data-quote]').forEach(button => {
   button.onclick = () => {
     const entry = button.closest('.service-entry');
-    openQuote(entry ? $('h3 span', entry).textContent : 'Нужна консультация');
+    const selected = entry ? $('h3 span', entry).textContent : button.dataset.quote;
+    openQuote(selected || 'Нужна консультация');
   };
 });
 form.onsubmit = event => {
@@ -127,7 +148,9 @@ function selectService(entry) {
 
 for (const entry of entries) {
   const button = $('h3 button', entry);
-  service.add(new Option($('span', button).textContent));
+  const option = new Option($('span', button).textContent);
+  if (button.getAttribute('aria-controls') === 'panel-zamena-linz') option.dataset.replacement = '';
+  service.add(option);
   // Scrolling a row under a stationary cursor also fires pointerenter.
   button.onpointermove = event => {
     if (pinned || previewTimer || quote.open || mobileServices.matches || event.pointerType !== 'mouse') return;
@@ -153,58 +176,64 @@ function layoutServices() {
   serviceList.classList.remove('interacted');
   selectService(mobileServices.matches ? null : entries[0]);
 }
-layoutServices();
-mobileServices.addEventListener('change', layoutServices);
+if (serviceList) {
+  layoutServices();
+  mobileServices.addEventListener('change', layoutServices);
+}
 
 const projects = $$('.project');
 const viewer = $('#viewer');
-const [before, after] = $$('img', viewer);
-const detailButton = $('[data-detail]', viewer);
-let projectIndex = 0;
+if (viewer) initGallery();
+function initGallery() {
+  const [before, after] = $$('img', viewer);
+  const detailButton = $('[data-detail]', viewer);
+  let projectIndex = 0;
 
-function showProject(i, detail = false) {
-  projectIndex = (i + projects.length) % projects.length;
-  const project = projects[projectIndex];
-  const photo = $('.project-photo', project);
-  const name = $('h3', project).textContent.trim();
-  const caption = detail ? photo.dataset.caption : photo.dataset.subject || $('img', photo).alt;
-  before.src = detail ? photo.dataset.detail + '-before.jpg' : photo.dataset.before;
-  after.src = detail ? photo.dataset.detail + '-after.jpg' : photo.dataset.after || $('img', photo).src;
-  before.alt = caption + ' до работы';
-  after.alt = caption + ' после работы';
-  $('#project-title').textContent = name;
-  detailButton.textContent = detail ? 'К сравнению фар' : photo.dataset.caption;
-  detailButton.onclick = () => showProject(projectIndex, !detail);
-  if (!viewer.open) viewer.showModal();
-}
-projects.forEach((project, i) => {
-  $('.project-photo', project).onclick = event => {
-    if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    showProject(i);
+  function showProject(i, detail = false) {
+    projectIndex = (i + projects.length) % projects.length;
+    const project = projects[projectIndex];
+    const photo = $('.project-photo', project);
+    const name = $('h3', project).textContent.trim();
+    const caption = detail ? photo.dataset.caption : photo.dataset.subject || $('img', photo).alt;
+    before.src = detail ? photo.dataset.detail + '-before.jpg' : photo.dataset.before;
+    after.src = detail ? photo.dataset.detail + '-after.jpg' : photo.dataset.after || $('img', photo).src;
+    before.alt = caption + ' до работы';
+    after.alt = caption + ' после работы';
+    $('#project-title').textContent = name;
+    detailButton.textContent = detail ? 'К сравнению фар' : photo.dataset.caption;
+    detailButton.onclick = () => showProject(projectIndex, !detail);
+    if (!viewer.open) viewer.showModal();
+  }
+  projects.forEach((project, i) => {
+    $('.project-photo', project).onclick = event => {
+      if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showProject(i);
+    };
+  });
+  $('#like-this').onclick = () => {
+    const projectLink = $('h3 a', projects[projectIndex]);
+    const replacement = $('[data-replacement]', service);
+    viewer.close();
+    openQuote(replacement.textContent, projectLink);
   };
-});
-$('#like-this').onclick = () => {
-  const projectLink = $('h3 a', projects[projectIndex]);
-  const replacement = $('[aria-controls="panel-zamena-linz"] span');
-  viewer.close();
-  openQuote(replacement.textContent, projectLink);
-};
-$('.prev', viewer).onclick = () => showProject(projectIndex - 1);
-$('.next', viewer).onclick = () => showProject(projectIndex + 1);
-viewer.onkeydown = event => {
-  if (event.key === 'ArrowLeft') showProject(projectIndex - 1);
-  if (event.key === 'ArrowRight') showProject(projectIndex + 1);
-};
-let startTouch;
-viewer.ontouchstart = event => startTouch = event.touches.length === 1 ? event.touches[0] : null;
-viewer.ontouchend = event => {
-  if (!startTouch || event.touches.length) return;
-  const touch = event.changedTouches[0];
-  const dx = touch.clientX - startTouch.clientX;
-  const dy = touch.clientY - startTouch.clientY;
-  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) showProject(projectIndex - Math.sign(dx));
-};
+  $('.prev', viewer).onclick = () => showProject(projectIndex - 1);
+  $('.next', viewer).onclick = () => showProject(projectIndex + 1);
+  viewer.onkeydown = event => {
+    if (event.key === 'ArrowLeft') showProject(projectIndex - 1);
+    if (event.key === 'ArrowRight') showProject(projectIndex + 1);
+  };
+  let startTouch;
+  viewer.ontouchstart = event => startTouch = event.touches.length === 1 ? event.touches[0] : null;
+  viewer.ontouchend = event => {
+    if (!startTouch || event.touches.length) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - startTouch.clientX;
+    const dy = touch.clientY - startTouch.clientY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) showProject(projectIndex - Math.sign(dx));
+  };
+}
+
 $$('dialog').forEach(dialog => {
   $('.close', dialog).onclick = () => dialog.close();
   dialog.addEventListener('click', event => {
@@ -214,133 +243,136 @@ $$('dialog').forEach(dialog => {
   });
 });
 
-const scene=$('.scene'), night=$('#night'), lab=$('.lab'), screenBox=$('.screen');
-function select(group,index){
- $$(group+' button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(index===i)));
-}
-let ignition;
-$$('.modes button').forEach((btn,i)=>btn.onclick=()=>{
- clearTimeout(ignition);
- scene.dataset.mode=i;
- select('.modes',i);
-});
-if(!reduced.matches){
- scene.dataset.mode=0;
- ignition=setTimeout(()=>{scene.dataset.mode=1},550);
-}
-let model, part=0;
-const detailsText=[
- 'Выберите деталь, чтобы разобрать модуль.',
- 'Трёхдюймовая линза проецирует свет на дорогу. Механическая шторка задаёт границу ближнего света.',
- 'Все 11 светодиодов работают вместе. Первичная оптика направляет свет вперёд без отражателя.',
- 'Рёбра радиатора увеличивают площадь теплоотдачи. Вентилятор прогоняет воздух между ними.'
-];
-select('.parts',0);
-$$('.parts button').forEach((btn,i)=>btn.onclick=()=>{
- part=i;
- select('.parts',i);
- $('.description').textContent=detailsText[i];
- model?.choose(i);
-});
-const clamp=x=>Math.min(1,Math.max(0,x));
-// Smooth the camera only. The document and anchor links scroll natively.
-const title=$('.title'), dock=$('.dock'), moduleBox=$('.model');
-const compact=matchMedia('(pointer:coarse), (max-width: 800px)');
-const smooth=x=>{const v=clamp(x); return v*v*(3-2*v)};
-let distance, shift, rise, end, position, target, frame=0, lastTime=0, active, solid;
-function draw(p){
- const enter=reduced.matches?Number(p>.5):smooth((p-.37)/.30);
- const showLab=enter>.55;
- if(active!==showLab){
-  active=showLab;
-  lab.style.pointerEvents=active?'auto':'none';
-  night.inert=active;
-  lab.inert=!active;
- }
- // Reuse the existing WebGL frame. Only direct interactions need a new render.
- if(enter>0){
-  const approach=reduced.matches?0:1-smooth((p-.37)/.63);
-  moduleBox.style.transform=approach
-    ? 'scale('+(1+approach*(compact.matches ? .29 : .54))+') rotate('+(-9*approach)+'deg)'
-    : 'none';
- }
- if(enter<1){
-  const zoom=reduced.matches?0:smooth(p/.70);
-  const scale=1+(compact.matches?2.1:3.8)*zoom*zoom;
-  scene.style.transform='translate3d('+(-shift*zoom)+'px,'+(-rise*zoom)+'px,0) scale('+scale+')';
-  title.style.opacity=dock.style.opacity=reduced.matches?1:1-smooth(p/.32);
- }
- night.style.opacity=1-enter;
- lab.style.opacity=enter;
-}
-function tick(now){
- frame=0;
- const elapsed=lastTime?Math.min(40,now-lastTime):16;
- lastTime=now;
- const delta=target-position;
- // Time-based smoothing behaves consistently on 60 Hz and 120 Hz displays.
- if(reduced.matches || Math.abs(delta)<.0006 || scrollY>end){
-  position=target;
- }else{
-  position+=delta*(1-Math.exp(-elapsed/(compact.matches?52:78)));
-  frame=requestAnimationFrame(tick);
- }
- draw(position);
-}
-// The static diagram covers the approach. Building WebGL during a scroll
-// blocks the main thread even when the visitor is passing through the lab.
-let opticsTimer, opticsLoading = false;
-function scheduleOptics(y) {
-  clearTimeout(opticsTimer);
-  if (target < .25 || y >= end - screenBox.offsetHeight * .12) return;
-  opticsTimer = setTimeout(loadOptics, 180);
-}
-function track(){
- const y=scrollY;
- if(solid!==(y>50)){
-  solid=y>50;
-  header.classList.toggle('solid',solid);
- }
- target=clamp(y/distance);
- if(!model && !opticsLoading) scheduleOptics(y);
- if(!frame && target!==position){
-  lastTime=0;
-  frame=requestAnimationFrame(tick);
- }
-}
-function measure(){
- const height=screenBox.offsetHeight;
- distance=Math.max(1,$('#top').offsetHeight-height);
- end=distance+height;
- // Pan to the right headlight from either crop.
- shift=scene.offsetLeft+.1773*scene.offsetWidth-screenBox.offsetWidth/2;
- rise=scene.offsetTop-height/2;
- if(frame)cancelAnimationFrame(frame);
- frame=0;
- position=clamp(scrollY/distance);
- track();
- draw(position);
-}
-addEventListener('scroll',track,{passive:true});
-new ResizeObserver(measure).observe(screenBox);
-reduced.addEventListener('change',measure);
-measure();
-function loadOptics(){
- opticsLoading = true;
- import('./optics.js?v=4').then(({build})=>{
- model=build($('.model'),reduced);
- model.choose(part);
+if ($('.scene')) initScene();
+function initScene() {
+  const scene=$('.scene'), night=$('#night'), lab=$('.lab'), screenBox=$('.screen');
+  function select(group,index){
+   $$(group+' button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(index===i)));
+  }
+  let ignition;
+  $$('.modes button').forEach((btn,i)=>btn.onclick=()=>{
+   clearTimeout(ignition);
+   scene.dataset.mode=i;
+   select('.modes',i);
+  });
+  if(!reduced.matches){
+   scene.dataset.mode=0;
+   ignition=setTimeout(()=>{scene.dataset.mode=1},550);
+  }
+  let model, part=0;
+  const detailsText=[
+   'Выберите деталь, чтобы разобрать модуль.',
+   'Трёхдюймовая линза проецирует свет на дорогу. Механическая шторка задаёт границу ближнего света.',
+   'Все 11 светодиодов работают вместе. Первичная оптика направляет свет вперёд без отражателя.',
+   'Рёбра радиатора увеличивают площадь теплоотдачи. Вентилятор прогоняет воздух между ними.'
+  ];
+  select('.parts',0);
+  $$('.parts button').forEach((btn,i)=>btn.onclick=()=>{
+   part=i;
+   select('.parts',i);
+   $('.description').textContent=detailsText[i];
+   model?.choose(i);
+  });
+  const clamp=x=>Math.min(1,Math.max(0,x));
+  // Smooth the camera only. The document and anchor links scroll natively.
+  const title=$('.title'), dock=$('.dock'), moduleBox=$('.model');
+  const compact=matchMedia('(pointer:coarse), (max-width: 800px)');
+  const smooth=x=>{const v=clamp(x); return v*v*(3-2*v)};
+  let distance, shift, rise, end, position, target, frame=0, lastTime=0, active, solid;
+  function draw(p){
+   const enter=reduced.matches?Number(p>.5):smooth((p-.37)/.30);
+   const showLab=enter>.55;
+   if(active!==showLab){
+    active=showLab;
+    lab.style.pointerEvents=active?'auto':'none';
+    night.inert=active;
+    lab.inert=!active;
+   }
+   // Reuse the existing WebGL frame. Only direct interactions need a new render.
+   if(enter>0){
+    const approach=reduced.matches?0:1-smooth((p-.37)/.63);
+    moduleBox.style.transform=approach
+      ? 'scale('+(1+approach*(compact.matches ? .29 : .54))+') rotate('+(-9*approach)+'deg)'
+      : 'none';
+   }
+   if(enter<1){
+    const zoom=reduced.matches?0:smooth(p/.70);
+    const scale=1+(compact.matches?2.1:3.8)*zoom*zoom;
+    scene.style.transform='translate3d('+(-shift*zoom)+'px,'+(-rise*zoom)+'px,0) scale('+scale+')';
+    title.style.opacity=dock.style.opacity=reduced.matches?1:1-smooth(p/.32);
+   }
+   night.style.opacity=1-enter;
+   lab.style.opacity=enter;
+  }
+  function tick(now){
+   frame=0;
+   const elapsed=lastTime?Math.min(40,now-lastTime):16;
+   lastTime=now;
+   const delta=target-position;
+   // Time-based smoothing behaves consistently on 60 Hz and 120 Hz displays.
+   if(reduced.matches || Math.abs(delta)<.0006 || scrollY>end){
+    position=target;
+   }else{
+    position+=delta*(1-Math.exp(-elapsed/(compact.matches?52:78)));
+    frame=requestAnimationFrame(tick);
+   }
+   draw(position);
+  }
+  // The static diagram covers the approach. Building WebGL during a scroll
+  // blocks the main thread even when the visitor is passing through the lab.
+  let opticsTimer, opticsLoading = false;
+  function scheduleOptics(y) {
+    clearTimeout(opticsTimer);
+    if (target < .25 || y >= end - screenBox.offsetHeight * .12) return;
+    opticsTimer = setTimeout(loadOptics, 180);
+  }
+  function track(){
+   const y=scrollY;
+   if(solid!==(y>50)){
+    solid=y>50;
+    header.classList.toggle('solid',solid);
+   }
+   target=clamp(y/distance);
+   if(!model && !opticsLoading) scheduleOptics(y);
+   if(!frame && target!==position){
+    lastTime=0;
+    frame=requestAnimationFrame(tick);
+   }
+  }
+  function measure(){
+   const height=screenBox.offsetHeight;
+   distance=Math.max(1,$('#top').offsetHeight-height);
+   end=distance+height;
+   // Pan to the right headlight from either crop.
+   shift=scene.offsetLeft+.1773*scene.offsetWidth-screenBox.offsetWidth/2;
+   rise=scene.offsetTop-height/2;
+   if(frame)cancelAnimationFrame(frame);
+   frame=0;
+   position=clamp(scrollY/distance);
+   track();
+   draw(position);
+  }
+  addEventListener('scroll',track,{passive:true});
+  new ResizeObserver(measure).observe(screenBox);
+  reduced.addEventListener('change',measure);
+  measure();
+  function loadOptics(){
+   opticsLoading = true;
+   import('./optics.js?v=4').then(({build})=>{
+   model=build($('.model'),reduced);
+   model.choose(part);
 
-}).catch(()=>{
- const img=$('.model img');
- const renderView=()=>{
-  img.src=part?'matrix-open.webp':'matrix-closed.webp';
-  img.alt=part?'Схема деталей модуля':'Модуль в сборе';
- };
- model={choose:renderView};
- renderView();
- $('.lab small').firstChild.textContent='Схема модуля · ';
- $('.description').textContent=detailsText[part];
-});
+  }).catch(()=>{
+   const img=$('.model img');
+   const renderView=()=>{
+    img.src=part?'matrix-open.webp':'matrix-closed.webp';
+    img.alt=part?'Схема деталей модуля':'Модуль в сборе';
+   };
+   model={choose:renderView};
+   renderView();
+   $('.lab small').firstChild.textContent='Схема модуля · ';
+   $('.description').textContent=detailsText[part];
+  });
 
+  }
 }
