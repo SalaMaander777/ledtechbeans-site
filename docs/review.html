@@ -6,16 +6,34 @@
 <title>Просмотр страниц LEDTECHBEAMS</title>
 <style>
   * { box-sizing: border-box }
-  body { margin: 0; background: #1a2533; color: white; font: 15px system-ui; height: 100dvh; display: flex; flex-direction: column }
-  nav { padding: 10px; display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap }
-  select { max-width: 100%; padding: 10px; background: #0a1119; color: white; font: inherit; border: 1px solid #455364; border-radius: 8px }
+  body { margin: 0; background: #121b25; color: white; font: 15px system-ui; height: 100dvh; display: flex; flex-direction: column }
+  nav { padding: 10px; display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap }
+  select { max-width: min(65vw, 320px); padding: 10px; background: #0a1119; color: white; font: inherit; border: 1px solid #455364; border-radius: 8px }
   a { color: #ffad45 }
   input { accent-color: #ffad45 }
   iframe { width: 100%; flex: 1; min-height: 0; margin: auto; border: 0; background: #080c11 }
   body:has(input:checked) iframe { max-width: 390px; max-height: 844px }
+  button { border:1px solid #455364; background:#0a1119; color:white; border-radius:50%; width:42px; height:42px; font-size:19px; cursor:pointer }
+  button:hover { color:#ffad45 }
+  @media(max-width:520px) { nav { padding:6px; gap:6px 10px; font-size:13px } nav a, nav label { padding:6px 0 } }
 </style>
 <nav>
+  <button aria-label="Предыдущая страница">←</button>
   <select aria-label="Страница">
+    <optgroup label="Новые макеты · 8–18">
+      <option value="zapotevanie-preview.html">08 · Герметичность фар</option>
+      <option value="led-preview.html">09 · Установка ДХО</option>
+      <option value="remont-preview.html">10 · Ремонт фар</option>
+      <option value="polirovka-preview.html">11 · Полировка</option>
+      <option value="contacts-preview.html">12 · Контакты</option>
+      <option value="regions-preview.html">13 · Регионам</option>
+      <option value="matrix-preview.html">14 · MATRIX BI-LED</option>
+      <option value="shop-preview.html">15 · Магазин</option>
+      <option value="studio-preview.html">16 · О студии</option>
+      <option value="articles-preview.html">17 · Статьи и тесты</option>
+      <option value="training-preview.html">18 · Обучение</option>
+    </optgroup>
+    <optgroup label="Текущие страницы">
     <option value="unique_projects.html">Уникальные решения · дальний свет</option>
     <option value="works.html">Работы · свет и замеры</option>
     <option value="matrix.html">MATRIX · оттенки света</option>
@@ -35,23 +53,50 @@
     <option value="services.html">Услуги · интерактивная фара</option>
     <option value="zamena-linz.html">Замена линз · Volvo</option>
     <option value="index.html">Главная · Audi</option>
+    </optgroup>
   </select>
+  <button aria-label="Следующая страница">→</button>
+  <a id="compare" hidden>Исходный</a>
   <label><input type="checkbox"> Телефон</label>
-  <a target="_blank" rel="noopener">Открыть отдельно ↗</a>
+  <a id="direct" target="_blank" rel="noopener">Открыть отдельно ↗</a>
 </nav>
 <iframe title="Предпросмотр страницы"></iframe>
 <script>
   const pages = document.querySelector('select')
-  function preview() {
-    const path = '../b/' + pages.value
-    document.querySelector('iframe').contentWindow.location.replace(new URL(path, location.href).href)
-    document.querySelector('a').href = path
+  const frame = document.querySelector('iframe')
+  const choices = Array.from(pages.options, option => option.value)
+  function updateLinks() {
+    const current = pages.value
+    const isDesign = current.endsWith('-preview.html')
+    const other = isDesign ? current.replace('-preview.html', '.html') : current.replace('.html', '-preview.html')
+    const compare = document.querySelector('#compare')
+    compare.hidden = !choices.includes(other)
+    compare.href = '#' + other
+    compare.textContent = isDesign ? 'Исходный' : 'Макет'
+    document.querySelector('#direct').href = '../b/' + current
   }
   function restorePage() {
-    const selected = Array.from(pages.options).find(option => option.value === location.hash.slice(1))
-    pages.value = (selected || pages.options[0]).value
-    preview()
+    const selected = location.hash.slice(1)
+    pages.value = choices.includes(selected) ? selected : choices[0]
+    updateLinks()
+    frame.contentWindow.location.replace(document.querySelector('#direct').href)
   }
+  frame.onload = () => {
+    if (location.protocol === 'file:') return
+    try {
+      const path = frame.contentWindow.location.pathname.split('/').pop()
+      if (!choices.includes(path) || path === pages.value) return
+      pages.value = path
+      history.replaceState(null, '', '#' + path)
+      updateLinks()
+    } catch { /* Внешние страницы открываются на другом домене. */ }
+  }
+  document.querySelectorAll('button').forEach((button, i) => {
+    button.onclick = () => {
+      const next = (pages.selectedIndex + (i ? 1 : -1) + choices.length) % choices.length
+      location.hash = choices[next]
+    }
+  })
   pages.onchange = () => { location.hash = pages.value }
   window.addEventListener('hashchange', restorePage)
   restorePage()
