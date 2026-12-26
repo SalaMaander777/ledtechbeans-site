@@ -65,9 +65,11 @@ def page(path, title, content, parent=None):
   <script defer src="features/features.js"></script>
 </head>""")
     if path == 'ystanovka-linz.html':
-        content = content.replace('@shutter', (site / 'installation/shutter.html').read_text().rstrip())
+        for block in ('shutter', 'mounting'):
+            content = content.replace('@' + block, (site / f'installation/{block}.html').read_text().rstrip())
         start = start.replace('</head>', '''  <link rel="stylesheet" href="installation/fit.css">
   <link rel="stylesheet" href="installation/shutter.css">
+  <link rel="stylesheet" href="installation/mounting.css">
   <script defer src="installation/fit.js"></script>
 </head>''')
     if path == 'works.html':
@@ -200,12 +202,3 @@ page('shop.html', 'Магазин', '@page')
 page('training.html', 'Обучение', '@page')
 
 assert all((site / url).is_file() for url in destinations)
-
-# Отдельный вариант для обсуждения. Сохраняем шапку, форму и пути полной страницы.
-installation = (site / 'ystanovka-linz.html').read_text()
-start = installation.index('<section id="mounting"')
-end = installation.index('<section id="estimate"')
-preview = installation[:start] + (site / 'installation/mounting.html').read_text() + installation[end:]
-(site / 'mounting-preview.html').write_text(preview.replace(
-    '</head>', '  <link rel="stylesheet" href="installation/mounting.css">\n</head>'
-))
