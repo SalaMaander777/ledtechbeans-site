@@ -27,14 +27,19 @@ for path, (name, _) in services.items():
     options += f'<option{attribute}>{name}</option>'
 
 
-def page(path, title, content, parent=None):
+designs = {file.name: file for file in (site / 'design').glob('*.html')}
+
+
+def page(path, title, content, parent=None, preview=False):
+    if not preview and path in designs:
+        page(path, title, content, parent, preview=True)
     active = parent or path
     current = 'location' if parent else 'page'
     start = head.replace(f'href="{active}"', f'href="{active}" aria-current="{current}"')
     start = re.sub(r'<title>.*?</title>', f'<title>{title} | LEDTECHBEAMS</title>', start)
     start = re.sub(r'  <(?:meta name="description"|link rel="preload" href="audi).*?\n', '', start)
     start = start.replace('<body>', '<body class="inner">').replace('<header>', '<header class="solid">')
-    feature = site / 'features' / path
+    feature = designs[path] if preview else site / 'features' / path
     if content == '@page':
         content = feature.read_text().strip()
         if path == 'bronirovanie.html':
@@ -115,6 +120,19 @@ def page(path, title, content, parent=None):
     assert len(ids) == len(set(ids)), f'Повтор идентификатора на {path}'
     assert document.count('<h1') == 1, path
     assert 'noindex,nofollow' in document, path
+    if preview:
+        slug = feature.stem
+        assets = []
+        if 'class="wrap installation-cost"' in content:
+            assets.append('<link rel="stylesheet" href="installation/estimate.css">')
+        if feature.with_suffix('.css').exists():
+            assets.append(f'<link rel="stylesheet" href="design/{slug}.css">')
+        if feature.with_suffix('.js').exists():
+            assets.append(f'<script defer src="design/{slug}.js"></script>')
+        document = document.replace('</head>', '  ' + '\n  '.join(assets) + '\n</head>')
+        for name, source in designs.items():
+            document = document.replace(f'href="{name}', f'href="{source.stem}-preview.html')
+        path = f'{slug}-preview.html'
     (site / path).write_text(document)
 
 
