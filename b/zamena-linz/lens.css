@@ -1,0 +1,74 @@
+.inner main > section.lens:first-child {
+  background:linear-gradient(90deg,var(--bg) 38%,transparent 72%),linear-gradient(0deg,var(--bg),transparent 25%,transparent 79%,var(--bg)),url(../works/xc60.jpg) right 47% / 62% auto no-repeat;
+  padding-block:clamp(20px,2vw,44px);
+}
+.lens .return {color:#bccbd9;display:inline-block;padding-block:6px}
+.lens .return:hover {color:var(--accent)}
+.inner .lens h1 {font-size:clamp(46px,5.1vw,94px);max-width:10em;line-height:1.02;margin:16px 0 20px}
+.lens p {max-width:min(41vw,540px);font-size:clamp(16px,1.28vw,22px);color:#ced8e1}
+.lens .cta {margin-top:24px;min-height:54px}
+.beam-head,.beam-controls,.modes-light {display:flex;align-items:center}
+.beam-head {justify-content:space-between;margin-bottom:17px;gap:14px}
+.beam-head h2 {font-size:clamp(28px,2.6vw,54px);letter-spacing:-.04em}
+.modes-light {padding:4px;background:#14202c;border-radius:40px}
+.modes-light button,.beam-controls button {padding:0 22px;min-height:44px;border-radius:32px;font-weight:650}
+.modes-light button[aria-pressed=true]{background:#f3f7fc;color:#071320}
+.screen-light {position:relative;aspect-ratio:4/1;overflow:hidden;border-radius:16px;--cut:50%;background:#101a25;isolation:isolate}
+.photo-light,.screen-light input,.beam-divider {position:absolute;inset:0}
+.photo-light img {width:182%;margin-left:-44%;max-width:none;height:409.5%;position:relative;top:-68%;display:block;user-select:none;pointer-events:none}
+.high-beam img {transform:translateY(-50%)}
+.original {clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.beam-divider {left:var(--cut);width:2px;background:white;translate:-50%;box-shadow:0 0 5px #0007;pointer-events:none}
+.beam-divider span {position:absolute;top:50%;left:50%;translate:-50% -50%;width:52px;height:52px;display:grid;place-items:center;background:var(--accent);color:#121519;font:30px/1 Arial;border-radius:50%;box-shadow:0 2px 20px #0005}
+.screen-light input {margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y pinch-zoom}
+.screen-light:has(:focus-visible){outline:2px solid var(--accent);outline-offset:5px}
+.screen-light.single .beam-divider{display:none}
+.beam-controls {justify-content:center;gap:6px;margin-top:15px}
+.beam-controls button {color:#c3ced9}
+.beam-controls [aria-pressed=true] {color:var(--accent);background:#ffae4017}
+.beam-controls button:hover {color:var(--accent)}
+.steps-lens ol {display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;list-style:none;padding:0;margin:42px 0 0;counter-reset:step}
+.steps-lens li {border-top:1px solid var(--line);padding-top:18px;color:#b9c6d4;counter-increment:step}
+.steps-lens li:before {content:counter(step,decimal-leading-zero);color:var(--accent)}
+.steps-lens strong {display:block;color:white;font-size:clamp(20px,1.6vw,34px);margin:14px 0 6px;letter-spacing:-.035em}
+.estimate {display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:6vw;padding-top:5vw;border-top:1px solid var(--line)}
+.estimate p {font-size:clamp(17px,1.5vw,26px);color:#ccd6e0;margin-bottom:22px}
+.estimate button {text-align:left}
+@media(max-width:760px){
+  .inner main > section.lens:first-child {background-size:100% 100%,100% 100%,85% auto;background-position:center,center,right -9vw top -1vw;padding-block:16px 28px;background-image:linear-gradient(90deg,var(--bg),#060c13b8 42%,transparent 85%),linear-gradient(0deg,var(--bg) 49%,transparent 72%,var(--bg)),url(../works/xc60.jpg)}
+  .lens .return {font-size:14px}
+  .inner .lens h1 {font-size:clamp(36px,9.5vw,55px);margin:18px 0 14px;max-width:6.2em}
+  .lens p {max-width:38em;font-size:15px}
+  .lens .cta {min-height:48px;font-size:15px;margin-top:18px}
+  .beam-head {flex-direction:column;align-items:start;gap:14px;margin-bottom:12px}
+  .modes-light {width:100%}
+  .modes-light button {flex:1;font-size:15px}
+  .screen-light {aspect-ratio:2/1;border-radius:10px}
+  .photo-light img {width:182%;margin-left:-44%;height:205%;top:0}
+  .beam-divider span {width:42px;height:42px;font-size:24px}
+  .beam-controls {margin-top:9px;gap:0}
+  .beam-controls button {padding:0 16px;font-size:15px}
+  .steps-lens ol,.estimate {grid-template-columns:1fr;gap:24px;margin-top:30px}
+  .estimate {padding-top:32px}
+  .steps-lens h2 {font-size:32px}
+}
+
+.steps-lens + .works .projects{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.steps-lens + .works .projects{grid-template-columns:1fr}}
+.beam-label {
+  position:absolute;
+  top:clamp(10px,1.4vw,24px);
+  padding:4px 13px;
+  background:#07121dcc;
+  border-radius:8px;
+  font-size:clamp(13px,1.2vw,20px);
+  font-weight:650;
+  pointer-events:none;
+}
+.left-light {left:clamp(10px,1.4vw,24px)}
+.right-light {right:clamp(10px,1.4vw,24px)}
+.beam-divider span {font:600 28px/1 Manrope,Arial,sans-serif;padding-bottom:4px}
+@media(max-width:760px){
+  .inner .lens h1 {max-width:5em}
+  .screen-light {margin-inline:calc(-1 * var(--pad));border-radius:0}
+}

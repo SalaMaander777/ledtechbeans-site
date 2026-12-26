@@ -24,6 +24,8 @@
       #menu a{font-size:14px;padding:0}
     }
   </style></noscript>
+<link rel="stylesheet" href="zamena-linz/lens.css">
+  <script defer src="zamena-linz/lens.js"></script>
 </head>
 <body class="inner">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -52,17 +54,52 @@
   <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
 </div></header>
 <main id="page-start">
-<section class="wrap split page-intro">
-  <div class="copy">
-    <h1>Замена штатных линзованных модулей в фарах</h1>
-    <p>Меняем штатные линзы. Для адаптивных фар учитываем заводские режимы освещения.</p>
-          <p class="service-time">Срок — от нескольких часов до нескольких дней.</p>
-    <div class="page-actions"><button class="cta" data-quote="Замена штатных линзованных модулей в фарах">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button><a class="text-link" href="services.html">Все услуги <svg aria-hidden="true"><use href="#ne"/></svg></a></div>
+<section class="lens">
+  <div class="wrap">
+    <a class="return" href="services.html">‹ &nbsp; Все услуги</a>
+    <h1>Замена линз в фарах</h1>
+    <p>На Volvo XC60 заменили ксенон на MATRIX BI-LED и сохранили автоматическое управление дальним светом.</p>
+    <button class="cta" data-quote="Замена штатных линзованных модулей в фарах">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button>
   </div>
-  <div class="frame"><img src="../assets/vw.webp" style="object-position:68% 50%" alt=""></div>
-</section><section class="wrap block works" id="works" aria-labelledby="works-title">
+</section>
+<section class="wrap bench-light" aria-labelledby="light-title">
+  <div class="beam-head">
+    <h2 id="light-title">Свет Volvo XC60</h2>
+    <div class="modes-light" role="group" aria-label="Режим света">
+      <button aria-pressed="true">Ближний</button>
+      <button aria-pressed="false">Дальний</button>
+    </div>
+  </div>
+  <div class="screen-light">
+    <div class="photo-light"><img src="works/xc60-after.jpg" alt="Свет после замены линз на экране студии"></div>
+    <div class="photo-light original"><img src="works/xc60-before.jpg" alt="Свет до замены линз на экране студии"></div>
+    <span class="beam-label left-light">До</span>
+    <span class="beam-label right-light">После</span>
+    <div class="beam-divider" aria-hidden="true"><span>‹ ›</span></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Граница между фото до и после замены">
+  </div>
+  <div class="beam-controls" role="group" aria-label="Сравнение снимков">
+    <button data-position="100">До</button>
+    <button data-position="50" aria-pressed="true">Сравнить</button>
+    <button data-position="0">После</button>
+  </div>
+</section>
+<section class="wrap block steps-lens">
+  <h2>Как меняем линзы</h2>
+  <ol>
+    <li><strong>Проверяем свет</strong>Осматриваем стёкла и отражатели, проверяем штатные режимы фар.</li>
+    <li><strong>Подбираем модули</strong>Уточняем тип оптики, крепления и совместимость с электроникой автомобиля.</li>
+    <li><strong>Устанавливаем и настраиваем</strong>Собираем фары, проверяем герметичность швов и регулируем свет.</li>
+  </ol>
+  <div class="estimate">
+    <h2>Цена и срок</h2>
+    <div><p>Стоимость зависит от модулей, креплений и состояния стёкол. Работа занимает от нескольких часов до нескольких дней.</p>
+    <button class="text-link" data-quote="Замена штатных линзованных модулей в фарах">Узнать стоимость для своей машины <svg aria-hidden="true"><use href="#ne"/></svg></button></div>
+  </div>
+</section>
+<section class="wrap block works" id="works" aria-labelledby="works-title">
   <div class="heading">
-    <h2 id="works-title">Наши работы</h2>
+    <h2 id="works-title">Замена линз на других автомобилях</h2>
     <a class="text-link" href="works.html">Все работы <svg aria-hidden="true"><use href="#ne"/></svg></a>
   </div>
   <div class="projects">
@@ -84,34 +121,12 @@
       <h3><a href="https://ledtechbeams.ru/tproduct/2425968331-562093254953-bmw-x5-e70">BMW X5 E70 <svg aria-hidden="true"><use href="#ne"/></svg></a></h3>
       <p>Заменили модули и помутневшие стёкла</p>
     </article>
-    <article class="project">
-      <a class="project-photo frame" aria-haspopup="dialog" href="https://ledtechbeams.ru/valeo_intellect" data-before="works/xc60-before.jpg" data-after="works/xc60-after.jpg"
-         data-detail="works/xc60-detail" data-caption="Замеры студии" data-subject="Ближний и дальний свет на экране" aria-label="Volvo XC60 — до и после">
-        <img loading="lazy" width="960" height="540" src="works/xc60.jpg" alt="Фара Volvo XC60 с установленным модулем MATRIX BI-LED">
-        <span>До и после</span>
-      </a>
-      <h3><a href="https://ledtechbeams.ru/valeo_intellect">Volvo XC60 <svg aria-hidden="true"><use href="#ne"/></svg></a></h3>
-      <p>Заменили ксенон и сохранили автоматическое управление дальним светом</p>
-    </article>
   </div>
-</section><section class="wrap split block engineering" id="smart-optics" aria-labelledby="smart-title">
-  <div class="copy">
-    <h2 id="smart-title">Сохраняем функции умных фар</h2>
-    <p>На Volkswagen Touareg NF мы заменили штатный ксенон на MATRIX BI-LED DLA. Система Hella по-прежнему управляет дальним светом и оставляет встречные и попутные автомобили в тени.</p>
-    <p>Для Volvo XC60 разработали крепление под систему Valeo Intellect. Новая оптика работает со штатной шторкой фары.</p>
-    <div class="project-links">
-      <a class="text-link" href="https://ledtechbeams.ru/zamena_linz_v_tuareg">Проект Touareg NF <svg aria-hidden="true"><use href="#ne"/></svg></a>
-      <a class="text-link" href="https://ledtechbeams.ru/valeo_intellect">Проект Volvo XC60 <svg aria-hidden="true"><use href="#ne"/></svg></a>
-    </div>
-  </div>
-  <figure class="project-figure">
-    <img src="../assets/vw.webp" loading="lazy" alt="Передняя оптика Volkswagen Touareg NF">
-    <figcaption>Volkswagen Touareg NF · Hella Intellect с функцией DLA</figcaption>
-  </figure>
-</section><section class="wrap split block faq" id="questions">
+</section>
+<section class="wrap split block faq" id="questions">
   <h2>Частые вопросы</h2>
   <div class="rows">
-    <details><summary>Как узнать стоимость?</summary><p>Укажите марку, модель, год выпуска и нужную услугу. Мастер рассчитает стоимость с учётом дополнительных работ. Например, перед оклейкой может понадобиться снять старую плёнку или отполировать стекло.</p><button class="text-link" data-quote>Запросить расчёт<svg><use href="#ne"/></svg></button></details>
+    <details><summary>Как узнать стоимость?</summary><p>Укажите марку, модель, год выпуска и нужную услугу. Мастер рассчитает стоимость с учётом дополнительных работ. Например, при замене линз может понадобиться восстановить прозрачность стёкол.</p><button class="text-link" data-quote="Замена штатных линзованных модулей в фарах">Запросить расчёт<svg><use href="#ne"/></svg></button></details>
     <details><summary>Можно сохранить адаптивный свет?</summary><p>Для ряда систем, включая Hella Intellect второго поколения и Valeo Intellect, у нас есть решения с сохранением штатных функций. Совместимость уточним по вашему автомобилю.</p></details>
     <details><summary>Что делать, если фары светят тускло?</summary><p>Сначала проверяем стекло и оптику внутри. Если помутнело стекло, может помочь полировка. Если выгорел отражатель, обсудим замену модуля.</p></details>
     <details><summary>Сколько времени займёт работа?</summary><p>Ориентир — от нескольких часов до нескольких дней. Точный срок зависит от конструкции фар и объёма работ. Мастер уточнит его до записи.</p></details>

@@ -24,6 +24,9 @@
       #menu a{font-size:14px;padding:0}
     }
   </style></noscript>
+  <meta name="description" content="Работы студии LEDTECHBEAMS в Звенигороде. Сравните фары и свет до и после замены линз и восстановления стёкол.">
+  <link rel="stylesheet" href="works/gallery.css">
+  <script defer src="works/filters.js"></script>
 </head>
 <body class="inner">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -57,56 +60,54 @@
     <h1>Наши работы</h1>
     <a class="text-link" href="https://ledtechbeams.ru/raboti">Архив работ студии <svg aria-hidden="true"><use href="#ne"/></svg></a>
   </div>
+  <form class="work-filters" role="search" hidden>
+    <input type="search" name="car" placeholder="Марка или модель" aria-label="Марка или модель">
+    <select name="service" aria-label="Услуга"><option value="">Все услуги</option><option value="zamena-linz" data-name="Замена штатных линзованных модулей в фарах">Замена линз</option><option value="polirovka" data-name="Восстановление прозрачности стекол фар">Восстановление стёкол</option></select>
+    <output aria-live="polite"></output>
+    <button type="reset">Сбросить</button>
+  </form>
+  <div class="no-works" hidden>
+    <p>По вашему запросу пока нет примеров. Мастер подскажет, что можно сделать с вашими фарами.</p>
+    <button class="cta" data-quote>Спросить мастера <svg aria-hidden="true"><use href="#ne"/></svg></button>
+  </div>
   <div class="portfolio">
-    <article class="project">
+    <article class="project" data-aliases="хендай хёндай хундай санта фе">
       <a class="project-photo frame" aria-haspopup="dialog" href="https://ledtechbeams.ru/tproduct/2425968331-840832011673-hyundai-santa-fe" data-after="works/santa-fe-after.jpg" data-before="works/santa-fe-before.jpg"
          data-detail="works/santa-fe-detail" data-caption="Как светят фары" aria-label="Hyundai Santa Fe — до и после">
         <figure><img loading="lazy" src="works/santa-fe-before.jpg" alt="Hyundai Santa Fe"><figcaption>До</figcaption></figure>
         <figure><img loading="lazy" src="works/santa-fe-after.jpg" alt="Hyundai Santa Fe после работы"><figcaption>После</figcaption></figure></a>
-      <h3><a href="https://ledtechbeams.ru/tproduct/2425968331-840832011673-hyundai-santa-fe">Hyundai Santa Fe <svg aria-hidden="true"><use href="#ne"/></svg></a></h3>
+      <div class="work-info">
+        <h3><a href="https://ledtechbeams.ru/tproduct/2425968331-840832011673-hyundai-santa-fe">Hyundai Santa Fe <svg aria-hidden="true"><use href="#ne"/></svg></a></h3>
       <p>Заменили ксенон на MATRIX BI-LED и восстановили стёкла фар</p>
+        <div class="work-services"><a href="zamena-linz.html" data-service="zamena-linz">Замена линз</a> <a href="polirovka.html" data-service="polirovka">Восстановление стёкол</a></div>
+        <button class="cta" data-example>Хочу так же <svg aria-hidden="true"><use href="#ne"/></svg></button>
+      </div>
     </article>
-    <article class="project">
+    <article class="project" data-aliases="бмв х5 е70">
       <a class="project-photo frame" aria-haspopup="dialog" href="https://ledtechbeams.ru/tproduct/2425968331-562093254953-bmw-x5-e70" data-after="works/x5-after.jpg" data-before="works/x5-before.jpg"
          data-detail="works/x5-detail" data-caption="Как светят фары" aria-label="BMW X5 E70 — до и после">
         <figure><img loading="lazy" src="works/x5-before.jpg" alt="BMW X5 E70"><figcaption>До</figcaption></figure>
         <figure><img loading="lazy" src="works/x5-after.jpg" alt="BMW X5 E70 после работы"><figcaption>После</figcaption></figure></a>
-      <h3><a href="https://ledtechbeams.ru/tproduct/2425968331-562093254953-bmw-x5-e70">BMW X5 E70 <svg aria-hidden="true"><use href="#ne"/></svg></a></h3>
+      <div class="work-info">
+        <h3><a href="https://ledtechbeams.ru/tproduct/2425968331-562093254953-bmw-x5-e70">BMW X5 E70 <svg aria-hidden="true"><use href="#ne"/></svg></a></h3>
       <p>Заменили модули и помутневшие стёкла</p>
+        <div class="work-services"><a href="zamena-linz.html" data-service="zamena-linz">Замена линз</a></div>
+        <button class="cta" data-example>Хочу так же <svg aria-hidden="true"><use href="#ne"/></svg></button>
+      </div>
     </article>
-    <article class="project">
+    <article class="project" data-aliases="вольво хс60">
       <a class="project-photo frame" aria-haspopup="dialog" href="https://ledtechbeams.ru/valeo_intellect" data-before="works/xc60-before.jpg" data-after="works/xc60-after.jpg"
          data-detail="works/xc60-detail" data-caption="Замеры студии" data-subject="Ближний и дальний свет на экране" aria-label="Volvo XC60 — до и после">
         <figure><img loading="lazy" src="works/xc60-before.jpg" alt="Volvo XC60"><figcaption>До</figcaption></figure>
         <figure><img loading="lazy" src="works/xc60-after.jpg" alt="Volvo XC60 после работы"><figcaption>После</figcaption></figure></a>
-      <h3><a href="https://ledtechbeams.ru/valeo_intellect">Volvo XC60 <svg aria-hidden="true"><use href="#ne"/></svg></a></h3>
+      <div class="work-info">
+        <h3><a href="https://ledtechbeams.ru/valeo_intellect">Volvo XC60 <svg aria-hidden="true"><use href="#ne"/></svg></a></h3>
       <p>Заменили ксенон и сохранили автоматическое управление дальним светом</p>
+        <div class="work-services"><a href="zamena-linz.html" data-service="zamena-linz">Замена линз</a></div>
+        <button class="cta" data-example>Хочу так же <svg aria-hidden="true"><use href="#ne"/></svg></button>
+      </div>
     </article>
   </div>
-</section><section class="wrap split block engineering" id="custom-optics" aria-labelledby="custom-title">
-  <div class="copy">
-    <h2 id="custom-title">Маски и крепления под вашу фару</h2>
-    <p>Снимаем геометрию фары 3D-сканером, проектируем маску под форму корпуса и расположение линз. Детали печатаем на своём 3D-принтере. Так мы работаем и с моделями, для которых нет готовых комплектов.</p>
-    <a class="text-link" href="https://ledtechbeams.ru/unique_projects">Уникальные проекты <svg aria-hidden="true"><use href="#ne"/></svg></a>
-  </div>
-  <figure class="project-figure">
-    <img src="delica-design.webp" width="1680" height="945" loading="lazy" alt="Разобранная 3D-модель оптики Delica с маской, двумя линзами и креплением">
-    <figcaption>Mitsubishi Delica D5 · Маска для двух модулей MATRIX BI-LED</figcaption>
-  </figure>
-</section><section class="wrap split block engineering" id="smart-optics" aria-labelledby="smart-title">
-  <div class="copy">
-    <h2 id="smart-title">Сохраняем функции умных фар</h2>
-    <p>На Volkswagen Touareg NF мы заменили штатный ксенон на MATRIX BI-LED DLA. Система Hella по-прежнему управляет дальним светом и оставляет встречные и попутные автомобили в тени.</p>
-    <p>Для Volvo XC60 разработали крепление под систему Valeo Intellect. Новая оптика работает со штатной шторкой фары.</p>
-    <div class="project-links">
-      <a class="text-link" href="https://ledtechbeams.ru/zamena_linz_v_tuareg">Проект Touareg NF <svg aria-hidden="true"><use href="#ne"/></svg></a>
-      <a class="text-link" href="https://ledtechbeams.ru/valeo_intellect">Проект Volvo XC60 <svg aria-hidden="true"><use href="#ne"/></svg></a>
-    </div>
-  </div>
-  <figure class="project-figure">
-    <img src="../assets/vw.webp" loading="lazy" alt="Передняя оптика Volkswagen Touareg NF">
-    <figcaption>Volkswagen Touareg NF · Hella Intellect с функцией DLA</figcaption>
-  </figure>
 </section>
 </main>
 <footer class="wrap"><span>© LEDTECHBEAMS</span><a href="https://ledtechbeams.ru/politika">Политика конфиденциальности</a><a href="https://ledtechbeams.ru/oferta">Оферта</a><a href="#page-start" class="back">Наверх<svg><use href="#down"/></svg></a></footer>

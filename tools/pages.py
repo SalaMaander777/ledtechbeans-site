@@ -35,6 +35,15 @@ def page(path, title, content, parent=None):
     start = re.sub(r'<title>.*?</title>', f'<title>{title} | LEDTECHBEAMS</title>', start)
     start = re.sub(r'  <(?:meta name="description"|link rel="preload" href="audi).*?\n', '', start)
     start = start.replace('<body>', '<body class="inner">').replace('<header>', '<header class="solid">')
+    if path == 'works.html':
+        start = start.replace('</head>', '''  <meta name="description" content="Работы студии LEDTECHBEAMS в Звенигороде. Сравните фары и свет до и после замены линз и восстановления стёкол.">
+  <link rel="stylesheet" href="works/gallery.css">
+  <script defer src="works/filters.js"></script>
+</head>''')
+    if path == 'services.html':
+        start = start.replace('</head>', '<link rel="stylesheet" href="services/catalog.css">\n  <script defer src="services/catalog.js"></script>\n</head>')
+    if path == 'zamena-linz.html':
+        start = start.replace('</head>', '<link rel="stylesheet" href="zamena-linz/lens.css">\n  <script defer src="zamena-linz/lens.js"></script>\n</head>')
     end = footer.replace('href="#top"', 'href="#page-start"').replace('</select>', options + '</select>')
     if 'class="project"' not in content:
         end = re.sub(r'<dialog id="viewer".*?</dialog>', '', end, flags=re.S)
@@ -63,16 +72,21 @@ def primary(key, title):
     return re.sub(' aria-labelledby="[^"]+"', '', section, count=1)
 
 
-catalog = '<section class="wrap catalog"><h1>Услуги студии</h1>\n<div class="catalog-grid">\n'
 for path, (name, photo, description) in services.items():
-    catalog += f'<a href="{path}">{photo}<h2>{name} {arrow}</h2></a>\n'
+    if path == 'zamena-linz.html':
+        template = (site / 'zamena-linz/service.html').read_text()
+        page(path, name, template.replace('@service', name).rstrip(), 'services.html')
+        continue
     actions = f'<button class="cta" data-quote="{name}">Запросить расчёт {arrow}</button>'
     actions += link('services.html', 'Все услуги')
-    related = sections['questions']
-    if path == 'zamena-linz.html':
-        related = sections['works'] + sections['smart-optics'] + related
-    page(path, name, intro(name, description, photo, actions) + related, 'services.html')
-page('services.html', 'Услуги студии', catalog + '</div></section>' + sections['questions'])
+    if path == 'polirovka.html':
+        actions += link('works.html?service=polirovka', 'Примеры работ')
+    page(path, name, intro(name, description, photo, actions) + sections['questions'], 'services.html')
+
+catalog = (site / 'services/scene.html').read_text()
+for i, (path, (name, _, _)) in enumerate(services.items()):
+    catalog = catalog.replace(f'@url{i}', path).replace(f'@name{i}', name)
+page('services.html', 'Услуги студии', catalog)
 
 page('unique_projects.html', 'Уникальные решения', intro('Уникальные решения',
     '<p>Для Mitsubishi Delica D5 мы спроектировали маску под два модуля MATRIX BI-LED. Когда готовых креплений нет, мы сканируем фару, моделируем детали и печатаем их на 3D-принтере.</p>',
@@ -97,12 +111,53 @@ def comparison(match):
     )
 
 
+work_types = {'zamena-linz': 'Замена линз', 'polirovka': 'Восстановление стёкол'}
+project_data = {
+    'santa-fe': ('хендай хёндай хундай санта фе', ['zamena-linz', 'polirovka']),
+    'x5': ('бмв х5 е70', ['zamena-linz']),
+    'xc60': ('вольво хс60', ['zamena-linz']),
+}
+
+
+def project_card(match):
+    photo, summary = match.groups()
+    key = re.search(r'data-detail="works/([^"]+)-detail"', photo)[1]
+    aliases, types = project_data[key]
+    links = ' '.join(
+        f'<a href="{kind}.html" data-service="{kind}">{work_types[kind]}</a>'
+        for kind in types
+    )
+    return f'''<article class="project" data-aliases="{aliases}">
+      {photo}
+      <div class="work-info">
+        {summary}
+        <div class="work-services">{links}</div>
+        <button class="cta" data-example>Хочу так же {arrow}</button>
+      </div>
+    </article>'''
+
+
+filters = ''.join(
+    f'<option value="{key}" data-name="{services[key + ".html"][0]}">{label}</option>'
+    for key, label in work_types.items()
+)
+controls = f'''<form class="work-filters" role="search" hidden>
+    <input type="search" name="car" placeholder="Марка или модель" aria-label="Марка или модель">
+    <select name="service" aria-label="Услуга"><option value="">Все услуги</option>{filters}</select>
+    <output aria-live="polite"></output>
+    <button type="reset">Сбросить</button>
+  </form>
+  <div class="no-works" hidden>
+    <p>По вашему запросу пока нет примеров. Мастер подскажет, что можно сделать с вашими фарами.</p>
+    <button class="cta" data-quote>Спросить мастера {arrow}</button>
+  </div>'''
 portfolio = primary('works', 'Наши работы').replace(
     link('works.html', 'Все работы'), link('https://ledtechbeams.ru/raboti', 'Архив работ студии')
 )
 portfolio = re.sub(r'<a class="project-photo frame".*?</a>', comparison, portfolio, flags=re.S)
-portfolio = portfolio.replace('class="projects"', 'class="portfolio"')
-page('works.html', 'Наши работы', portfolio + sections['custom-optics'] + sections['smart-optics'])
+portfolio = re.sub(r'<article class="project">\s*(<a .*?</a>)\s*(<h3>.*?)\s*</article>', project_card, portfolio, flags=re.S)
+portfolio = portfolio.replace('<div class="projects">', controls + '\n  <div class="portfolio">')
+page('works.html', 'Наши работы', portfolio)
 page('studio.html', 'О студии', primary('about', 'О студии') + sections['custom-optics'] + sections['regions'])
 page('contacts.html', 'Контакты', primary('contacts', 'Контакты'))
 page('articles.html', 'Статьи и тесты', primary('articles', 'Статьи и тесты').replace(

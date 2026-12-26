@@ -187,11 +187,10 @@ if (viewer) initGallery();
 function initGallery() {
   const [before, after] = $$('img', viewer);
   const detailButton = $('[data-detail]', viewer);
-  let projectIndex = 0;
+  let currentProject;
 
-  function showProject(i, detail = false) {
-    projectIndex = (i + projects.length) % projects.length;
-    const project = projects[projectIndex];
+  function showProject(project, detail = false) {
+    currentProject = project;
     const photo = $('.project-photo', project);
     const name = $('h3', project).textContent.trim();
     const caption = detail ? photo.dataset.caption : photo.dataset.subject || $('img', photo).alt;
@@ -201,27 +200,36 @@ function initGallery() {
     after.alt = caption + ' после работы';
     $('#project-title').textContent = name;
     detailButton.textContent = detail ? 'К сравнению фар' : photo.dataset.caption;
-    detailButton.onclick = () => showProject(projectIndex, !detail);
+    detailButton.onclick = () => showProject(project, !detail);
     if (!viewer.open) viewer.showModal();
   }
-  projects.forEach((project, i) => {
+  function moveProject(step) {
+    const visible = projects.filter(project => !project.hidden);
+    if (visible.length < 2) return;
+    const index = visible.indexOf(currentProject);
+    showProject(visible[(index + step + visible.length) % visible.length]);
+  }
+  function requestExample(project) {
+    const projectLink = $('h3 a', project);
+    const selected = project.dataset.quote || $('[data-replacement]', service).textContent;
+    if (viewer.open) viewer.close();
+    openQuote(selected, projectLink);
+  }
+  projects.forEach(project => {
+    const request = $('[data-example]', project);
+    if (request) request.onclick = () => requestExample(project);
     $('.project-photo', project).onclick = event => {
       if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      showProject(i);
+      showProject(project);
     };
   });
-  $('#like-this').onclick = () => {
-    const projectLink = $('h3 a', projects[projectIndex]);
-    const replacement = $('[data-replacement]', service);
-    viewer.close();
-    openQuote(replacement.textContent, projectLink);
-  };
-  $('.prev', viewer).onclick = () => showProject(projectIndex - 1);
-  $('.next', viewer).onclick = () => showProject(projectIndex + 1);
+  $('#like-this').onclick = () => requestExample(currentProject);
+  $('.prev', viewer).onclick = () => moveProject(-1);
+  $('.next', viewer).onclick = () => moveProject(1);
   viewer.onkeydown = event => {
-    if (event.key === 'ArrowLeft') showProject(projectIndex - 1);
-    if (event.key === 'ArrowRight') showProject(projectIndex + 1);
+    if (event.key === 'ArrowLeft') moveProject(-1);
+    if (event.key === 'ArrowRight') moveProject(1);
   };
   let startTouch;
   viewer.ontouchstart = event => startTouch = event.touches.length === 1 ? event.touches[0] : null;
@@ -230,7 +238,7 @@ function initGallery() {
     const touch = event.changedTouches[0];
     const dx = touch.clientX - startTouch.clientX;
     const dy = touch.clientY - startTouch.clientY;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) showProject(projectIndex - Math.sign(dx));
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) moveProject(-Math.sign(dx));
   };
 }
 
