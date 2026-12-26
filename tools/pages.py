@@ -63,7 +63,8 @@ def page(path, title, content, parent=None):
             for block in ('shutter', 'mounting', 'estimate'):
                 content = content.replace('@' + block, (site / f'installation/{block}.html').read_text().rstrip())
         if path == 'pokraska.html':
-            content = content.replace('@paint-hero', (site / 'paint/hero.html').read_text().rstrip())
+            for block in ('hero', 'process'):
+                content = content.replace('@paint-' + block, (site / f'paint/{block}.html').read_text().rstrip())
         if path in services:
             name, photo = services[path]
             button = f'<button class="cta" data-quote="{name}">Запросить расчёт {arrow}</button>'
@@ -73,7 +74,7 @@ def page(path, title, content, parent=None):
   <script defer src="features/features.js"></script>
 </head>""")
     if path == 'pokraska.html':
-        start = start.replace('</head>', '  <link rel="stylesheet" href="paint/hero.css">\n</head>')
+        start = start.replace('</head>', '  <link rel="stylesheet" href="paint/hero.css">\n  <link rel="stylesheet" href="paint/process.css">\n  <script defer src="paint/process.js"></script>\n</head>')
     if path == 'bronirovanie.html':
         start = start.replace('</head>', '''  <link rel="stylesheet" href="film/hero.css">
   <link rel="stylesheet" href="film/preparation.css">
@@ -116,11 +117,10 @@ def page(path, title, content, parent=None):
     assert 'noindex,nofollow' in document, path
     (site / path).write_text(document)
     if path == 'pokraska.html':
-        process = (site / 'paint/process.html').read_text().strip()
-        preview = re.sub(r'<section id="process".*?</section>', process, document, count=1, flags=re.S)
-        preview = preview.replace('</head>', '  <link rel="stylesheet" href="paint/process.css">\n  <script defer src="paint/process.js"></script>\n</head>')
-        (site / 'paint-process.html').write_text(preview)
-
+        estimate = (site / 'paint/estimate.html').read_text().strip().replace('@quote', button)
+        preview = re.sub(r'<section id="estimate".*?</section>', estimate, document, count=1, flags=re.S)
+        preview = preview.replace('</head>', '  <link rel="stylesheet" href="installation/estimate.css">\n</head>')
+        (site / 'paint-review.html').write_text(preview)
 
 def link(path, label):
     return f'<a class="text-link" href="{path}">{label} {arrow}</a>'
