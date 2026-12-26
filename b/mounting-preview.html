@@ -208,54 +208,130 @@
         <label><input type="radio" name="fastener" checked>Шпильки</label>
         <label><input type="radio" name="fastener">Рамка</label>
       </div>
-      <svg viewBox="0 0 600 292" aria-hidden="true">
+      <svg viewBox="0 0 720 320" aria-hidden="true">
         <defs>
-          <linearGradient id="steel" x2="0" y2="1">
-            <stop stop-color="#46566a"/><stop offset=".12" stop-color="#c6d5e2"/>
-            <stop offset=".32" stop-color="#586a80"/><stop offset=".62" stop-color="#192635"/>
-            <stop offset=".85" stop-color="#59697b"/><stop offset="1" stop-color="#172332"/>
+          <linearGradient id="chrome" x2=".1" y2="1">
+            <stop stop-color="#091320"/><stop offset=".08" stop-color="#f3faff"/>
+            <stop offset=".11" stop-color="#7c94aa"/><stop offset=".25" stop-color="#17212e"/>
+            <stop offset=".42" stop-color="#556377"/><stop offset=".46" stop-color="#d4e6fa"/>
+            <stop offset=".51" stop-color="#273648"/><stop offset=".7" stop-color="#090f18"/>
+            <stop offset=".91" stop-color="#617085"/><stop offset="1" stop-color="#111924"/>
           </linearGradient>
-          <radialGradient id="bowl" cx=".32" cy=".55" r=".72">
-            <stop stop-color="#050b13"/><stop offset=".6" stop-color="#374960"/>
-            <stop offset=".87" stop-color="#8697aa"/><stop offset="1" stop-color="#172537"/>
-          </radialGradient>
-          <radialGradient id="glass" cx=".7" cy=".28" r=".78">
-            <stop stop-color="#ecffff"/><stop offset=".16" stop-color="#82caff"/>
-            <stop offset=".5" stop-color="#1f5485"/><stop offset=".8" stop-color="#081928"/>
-            <stop offset="1" stop-color="#6eb3e5"/>
-          </radialGradient>
-          <linearGradient id="brass" x2="0" y2="1">
-            <stop stop-color="#ffdc91"/><stop offset=".46" stop-color="#ffae40"/><stop offset="1" stop-color="#b15d15"/>
+          <linearGradient id="facet" x2=".9" y2=".35">
+            <stop stop-color="#060d17"/><stop offset=".35" stop-color="#33435a"/>
+            <stop offset=".66" stop-color="#d6e4f1"/><stop offset=".76" stop-color="#657a92"/>
+            <stop offset=".97" stop-color="#1d2c40"/><stop offset="1" stop-color="#879ab0"/>
           </linearGradient>
-          <g id="rod">
-            <rect x="211" width="147" height="12" y="-6" rx="4" fill="url(#brass)"/>
-            <path d="M216 5l5-10m1 10 5-10m1 10 5-10m1 10 5-10m91 10 5-10m1 10 5-10m1 10 5-10m1 10 5-10" stroke="#894400"/>
-            <path d="M244-11h12l5 11-5 11h-12l-5-11Z" fill="url(#brass)" stroke="#ffe1a1"/>
+          <linearGradient id="glint" x2=".18" y2="1">
+            <stop stop-color="#eaf6ff"/><stop offset=".18" stop-color="#172538"/>
+            <stop offset=".4" stop-color="#9ab0c8"/><stop offset=".52" stop-color="#101a26"/>
+            <stop offset=".74" stop-color="#243042"/><stop offset=".92" stop-color="#c3deff"/>
+            <stop offset="1" stop-color="#121b27"/>
+          </linearGradient>
+          <radialGradient id="rim-light">
+            <stop stop-color="#a2c4ff" stop-opacity=".2"/><stop offset="1" stop-color="#85bfff" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="gold" x2="0" y2="1">
+            <stop stop-color="#844214"/><stop offset=".13" stop-color="#ffb73c"/>
+            <stop offset=".28" stop-color="#fff3c0"/><stop offset=".38" stop-color="#ffbe55"/>
+            <stop offset=".72" stop-color="#a04b0d"/><stop offset=".92" stop-color="#ffad36"/>
+            <stop offset="1" stop-color="#622c08"/>
+          </linearGradient>
+          <linearGradient id="anodized" x2=".68" y2="1">
+            <stop stop-color="#844108"/><stop offset=".26" stop-color="#ffc66a"/>
+            <stop offset=".48" stop-color="#e38a26"/><stop offset=".75" stop-color="#ad5011"/>
+            <stop offset="1" stop-color="#f8a330"/>
+          </linearGradient>
+          <pattern id="threads" width="4" height="16" patternUnits="userSpaceOnUse">
+            <path d="M0 0V16" stroke="#4b2207" stroke-width="2"/>
+            <path d="M1 0V16" stroke="#ffe5b4" stroke-width=".8"/>
+          </pattern>
+          <g id="anchor">
+            <ellipse rx="8" ry="12" fill="url(#chrome)" stroke="#a1b4ca"/>
+            <ellipse rx="5" ry="8" fill="#08111d" stroke="#e4f0ff"/>
           </g>
-          <path id="plate" fill-rule="evenodd" d="M245 57l51-26q16-7 23 10l3 27q42 60 0 126l-3 30q-5 16-19 9l-55-24q-12-5-10-22l6-27q-11-30 0-57l-6-26q-2-14 10-20ZM261 132a27 59 0 1 0 54 0 27 59 0 1 0-54 0M244 74a6 9 0 1 0 12 0 6 9 0 1 0-12 0M244 190a6 9 0 1 0 12 0 6 9 0 1 0-12 0M301 51a6 9 0 1 0 12 0 6 9 0 1 0-12 0M301 212a6 9 0 1 0 12 0 6 9 0 1 0-12 0"/>
+          <g id="washer">
+            <rect x="-4" y="-15" width="6" height="30" fill="url(#chrome)"/>
+            <ellipse cx="2" rx="7" ry="15" fill="url(#glint)" stroke="#e2ecf8"/>
+            <ellipse cx="3" rx="4" ry="9" fill="#131c29"/>
+          </g>
+          <g id="nut">
+            <path d="M-9-12H5L11 0 5 12H-9L-15 0Z" fill="url(#gold)" stroke="#e79a37"/>
+            <path d="M-15 0H1L5 12H-9Z" fill="#6a330e"/>
+            <path d="M-15 0H1L5-12H-9Z" fill="#e99026"/>
+            <path d="M-15 0H1M-9-12H5" stroke="#ffde96"/>
+            <path d="M0 0 4-12H10L15 0 10 12H4Z" fill="url(#anodized)" stroke="#ffdb93"/>
+            <ellipse cx="7" rx="4" ry="7" fill="#5a2707"/>
+          </g>
+          <g id="stud">
+            <rect width="158" y="-6" height="12" rx="4" fill="url(#gold)"/>
+            <rect width="158" y="-6" height="12" rx="4" fill="url(#threads)" transform="skewX(-12)"/>
+            <use href="#nut" x="22"/><use href="#washer" x="43"/>
+            <use href="#washer" x="104"/><use href="#nut" x="124"/>
+            <path d="M27-5H109V5H27ZM131-5H157V5H131Z" fill="url(#gold)"/>
+            <path d="M27-5H109V5H27ZM131-5H157V5H131Z" fill="url(#threads)" transform="skewX(-12)"/>
+            <ellipse cx="157" rx="3" ry="5" fill="url(#anodized)" stroke="#ffce79"/>
+          </g>
+          <path id="flute" d="M0 0 122-16Q128 0 122 16Z" fill="url(#facet)" stroke="#152232" stroke-width=".7"/>
+          <g id="quarter">
+            <use href="#flute"/><use href="#flute" transform="rotate(15)" opacity=".7"/>
+            <use href="#flute" transform="rotate(30)"/><use href="#flute" transform="rotate(45)" opacity=".55"/>
+            <use href="#flute" transform="rotate(60)"/><use href="#flute" transform="rotate(75)" opacity=".85"/>
+          </g>
+          <path id="bracket" fill-rule="evenodd" d="M-58-65Q-59-83-44-86L-23-88Q-13-89-6-97L7-110Q14-116 28-111L44-105Q55-102 55-88L54-61Q55-55 62-48L69-40V40L62 48Q55 55 54 61L55 88Q55 102 44 105L28 111Q14 116 7 110L-6 97Q-13 89-23 88L-44 86Q-59 83-58 65L-52 32Q-63 0-52-32Z
+          M-42 0a43 74 0 1 0 86 0 43 74 0 1 0-86 0
+          M-48-65a7 11 0 1 0 14 0 7 11 0 1 0-14 0M-48 65a7 11 0 1 0 14 0 7 11 0 1 0-14 0
+          M23-88a7 11 0 1 0 14 0 7 11 0 1 0-14 0M23 88a7 11 0 1 0 14 0 7 11 0 1 0-14 0
+          M52-25a4 5 0 0 1 8 0V25a4 5 0 0 1-8 0Z"/>
+          <g id="seat">
+            <ellipse rx="10" ry="15" fill="url(#gold)" stroke="#ffe0a0"/>
+            <ellipse rx="7" ry="11" fill="#4b2108"/>
+            <ellipse cx="2" rx="5" ry="9" fill="#0c1420"/>
+          </g>
+          <clipPath id="module-crop"><rect width="300" height="300"/></clipPath>
         </defs>
-        <path fill="url(#steel)" d="M148 22Q28 48 28 132T148 242Z"/>
-        <ellipse cx="148" cy="132" rx="62" ry="110" fill="url(#bowl)" stroke="#b7c7da" stroke-width="4"/>
-        <path stroke="#d4e4fa" opacity=".32" d="M99 132H208M112 127l71-84m-71 94 71 84m-71-94 94-28m-94 38 94 28M112 127l19-96m-19 106 19 96"/>
-        <ellipse cx="117" cy="132" rx="16" ry="35" fill="#091422" stroke="#91a3ba" stroke-width="5"/>
-        <path stroke="#8695a9" stroke-dasharray="5 7" d="M132 132H420M143 74H414M143 190H414"/>
-        <g class="studs"><use href="#rod" y="74"/><use href="#rod" y="190"/></g>
-        <g class="adapter">
-          <use href="#plate" x="-10" fill="#9e5115" stroke="#e38a2d"/>
-          <use href="#plate" fill="url(#brass)" stroke="#ffda95" stroke-width="2"/>
+        <ellipse cx="379" cy="142" rx="350" ry="138" fill="url(#rim-light)"/>
+        <!-- Корпус, посадочное кольцо и сегменты отражателя -->
+        <g transform="translate(148 142)">
+          <rect x="-140" y="-40" width="68" height="80" rx="7" fill="url(#chrome)"/>
+          <path d="M-119-48H-98V48H-119Z" fill="url(#glint)"/>
+          <path d="M0-121Q-111-108-111 0T0 121Z" fill="url(#chrome)" stroke="#788b9e"/>
+          <path d="M-31-110Q-130 0-31 110M-62-92Q-133 0-62 92" fill="none" stroke="#101b29" stroke-width="5"/>
+          <ellipse rx="88" ry="126" fill="url(#chrome)" stroke="#cbdcf1" stroke-width="2"/>
+          <g transform="scale(.66 .98)">
+            <ellipse rx="123" ry="123" fill="url(#glint)"/>
+            <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+            <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+            <circle r="122" stroke="url(#glint)" stroke-width="5"/>
+            <circle r="113" stroke="#bdccde" stroke-width="1"/>
+            <circle r="49" fill="url(#chrome)" stroke="#a8bdcf" stroke-width="2"/>
+            <circle r="40" fill="#08101b" stroke="url(#glint)" stroke-width="6"/>
+            <path d="M-39-9H-28V9H-39M39-9H28V9H39M-7-39V-29H7V-39" fill="#91a2b8"/>
+          </g>
         </g>
-        <path fill="url(#steel)" d="M380 74h47v116h-47q-27-58 0-116"/>
-        <path stroke="#101e2f" stroke-width="6" d="M380 81q-22 51 0 102M392 81q-22 51 0 102M404 81q-22 51 0 102"/>
-        <rect x="404" y="54" width="36" height="156" rx="12" fill="url(#steel)" stroke="#75889d"/>
-        <path fill="url(#steel)" stroke="#95a9c0" d="M431 64h73v136h-73a32 68 0 0 1 0-136"/>
-        <ellipse cx="504" cy="132" rx="42" ry="68" fill="#101d2b" stroke="#9caec2" stroke-width="5"/>
-        <ellipse cx="523" cy="132" rx="44" ry="58" fill="url(#glass)" stroke="#87b4db" stroke-width="2"/>
-        <path stroke="#ecffff" stroke-width="4" d="M497 112q12-31 35-29"/>
-        <g font-size="22" text-anchor="middle" fill="#c7d5e3">
-          <text x="116" y="278">Отражатель</text>
-          <text class="studs" x="285" y="278" fill="#ffae40">Шпильки</text>
-          <text class="adapter" x="285" y="278" fill="#ffae40">Рамка</text>
-          <text x="474" y="278">Модуль</text>
+        <path stroke="#b5c6dc" stroke-width="1.4" stroke-dasharray="6 6" opacity=".66" d="M116 88H507M116 207H507M148 142H500"/>
+        <use href="#anchor" x="116" y="88"/><use href="#anchor" x="116" y="207"/>
+        <g class="studs">
+          <use href="#stud" x="264" y="88"/><use href="#stud" x="264" y="207"/>
+        </g>
+        <g class="adapter" transform="translate(345 147.5) scale(1 .915)">
+          <use href="#bracket" x="-12" fill="#5c290a" stroke="#ffbf57"/>
+          <use href="#bracket" x="-8" fill="url(#gold)"/>
+          <use href="#bracket" x="-4" fill="url(#gold)"/>
+          <use href="#bracket" fill="url(#anodized)" stroke="#ffe0a0" stroke-width="1.6"/>
+          <ellipse cx="1" rx="45" ry="76" stroke="#884712" stroke-width="2"/>
+          <use href="#seat" x="-41" y="-65"/><use href="#seat" x="-41" y="65"/>
+          <use href="#seat" x="30" y="-88"/><use href="#seat" x="30" y="88"/>
+        </g>
+        <!-- Первый ракурс модели MATRIX из анимации установки -->
+        <g transform="translate(421 -8) rotate(-18 150 150)" clip-path="url(#module-crop)">
+          <image href="installation/rotation.webp" width="1800" height="1800" style="filter:brightness(1.45) contrast(1.08)"/>
+        </g>
+        <g font-size="25" text-anchor="middle" fill="#c7d5e3">
+          <text x="135" y="306">Отражатель</text>
+          <text class="studs" x="345" y="306" fill="#ffae40">Шпильки</text>
+          <text class="adapter" x="345" y="306" fill="#ffae40">Рамка</text>
+          <text x="574" y="306">Модуль</text>
         </g>
       </svg>
       <figcaption aria-live="polite">
