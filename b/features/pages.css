@@ -87,3 +87,11 @@
  .repair-photos .sample {grid-row:7}
  .repair-photos .cta {grid-row:6}
 }
+.clarity label { display:block; margin-top:24px }
+.clarity .magnifier img { aspect-ratio:auto }
+@media(max-width:800px){
+ .clarity>div:first-child { display:contents }
+ .clarity .magnifier { grid-row:5 }
+ .inner .clarity { gap:8px }
+ .clarity label { margin-top:6px }
+}

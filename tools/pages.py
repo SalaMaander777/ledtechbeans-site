@@ -111,7 +111,7 @@ for path, (name, photo, description) in services.items():
         template = (site / 'zamena-linz/service.html').read_text()
         page(path, name, template.replace('@service', name).rstrip(), 'services.html')
         continue
-    if path in {'ystanovka-linz.html', 'remont.html', 'led.html', 'zapotevanie.html', 'pokraska.html', 'bronirovanie.html'}:
+    if path in {'ystanovka-linz.html', 'polirovka.html', 'remont.html', 'led.html', 'zapotevanie.html', 'pokraska.html', 'bronirovanie.html'}:
         page(path, name, '@page', 'services.html')
         continue
     actions = f'<button class="cta" data-quote="{name}">Запросить расчёт {arrow}</button>'
