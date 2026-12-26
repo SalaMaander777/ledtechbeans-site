@@ -199,9 +199,7 @@ page('contacts.html', 'Контакты', '@page')
 page('articles.html', 'Статьи и тесты', primary('articles', 'Статьи и тесты').replace(
     'href="articles.html"', 'href="https://ledtechbeams.ru/articles"'
 ) + sections['smart-optics'] + sections['custom-optics'])
-page('regions.html', 'Работа с регионами', primary('regions', 'Работа с регионами').replace(
-    'href="regions.html"', 'href="https://ledtechbeams.ru/page148978876.html"'
-) + sections['contacts'])
+page('regions.html', 'Работа с регионами', '@page')
 
 road = (site / 'zamena-linz/comparison.html').read_text().replace('src="../', 'src="')
 page('matrix.html', 'MATRIX BI-LED', intro('MATRIX BI-LED',

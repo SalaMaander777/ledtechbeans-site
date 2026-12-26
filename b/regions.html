@@ -25,6 +25,7 @@
     }
   </style></noscript>
   <link rel="stylesheet" href="features/features.css">
+  <link rel="stylesheet" href="features/pages.css">
   <script defer src="features/features.js"></script>
 </head>
 <body class="inner">
@@ -54,49 +55,33 @@
   <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
 </div></header>
 <main id="page-start">
-<section class="region block" id="regions">
-  <div class="wrap split">
-    <div class="copy"><h1>Работа с регионами</h1>
-      <p>Можно отправить нам фары через СДЭК. Заранее согласуем работы и стоимость, зафиксируем состояние оптики при получении и отправим фото и видео ремонта. После сборки упакуем фары и отправим их обратно по согласованному адресу.</p>
-      <a class="text-link" href="https://ledtechbeams.ru/page148978876.html">Как отправить фары<svg><use href="#ne"/></svg></a>
-    </div>
-    <div class="frame"><img loading="lazy" src="../assets/light.webp" alt="Снятая с автомобиля фара на верстаке"></div>
-  </div>
-</section>
-<section id="feature" class="wrap feature shipping">
+<section id="feature" class="wrap feature workshop shipping">
   <div>
-    <h2>Перед отправкой фар</h2>
-    <p>Согласуйте детали с мастером до передачи посылки в СДЭК. Отметьте, что уже готово.</p>
-    <a href="contacts.html">Связаться со студией ↗</a>
+    <h1>Как отправить фары в Звенигород</h1>
+    <p>Если приехать на автомобиле неудобно, снятые фары можно переслать через СДЭК. Сначала обсудите с мастером задачу и уточните адрес получения.</p>
+    <button class="cta" data-quote>Обсудить работу <svg><use href="#ne"/></svg></button>
   </div>
-  <div>
-    <label class="switch-line"><input type="checkbox">Обсудили задачу и стоимость</label>
-    <label class="switch-line"><input type="checkbox">Уточнили данные получателя</label>
-    <label class="switch-line"><input type="checkbox">Сфотографировали фары до упаковки</label>
-    <label class="switch-line"><input type="checkbox">Согласовали обратный адрес</label>
+  <fieldset>
+    <legend>Перед отправкой</legend>
     <div class="timeline-status">
       <progress value="0" max="4" aria-label="Подготовка к отправке"></progress>
       <output aria-live="polite"></output>
     </div>
-  </div>
+    <label class="switch-line"><input type="checkbox">Обсудили задачу и стоимость</label>
+    <label class="switch-line"><input type="checkbox">Уточнили получателя и упаковку</label>
+    <label class="switch-line"><input type="checkbox">Сфотографировали обе фары</label>
+    <label class="switch-line"><input type="checkbox">Согласовали обратный адрес</label>
+  </fieldset>
 </section>
-<section class="contacts" id="contacts">
-  <div class="wrap split block">
-    <div class="copy">
-      <h2>Контакты</h2>
-      <a href="tel:+79300352075" class="number">+7 (930) 035-20-75</a>
-      <a href="mailto:ledtechbeams@yandex.ru">ledtechbeams@yandex.ru</a>
-      <address>Московская область, Звенигород,<br>территория Маркет</address>
-      <a class="text-link" href="https://yandex.ru/maps/?rtext=~55.6995910%2C36.8844397&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут <svg aria-hidden="true"><use href="#ne"/></svg></a>
-      <p>Вт – Пт с 10:00 до 19:00 · Сб с 10:00 до 18:00<br>Перерыв с 13:00 до 15:00<br>Воскресенье по договорённости</p>
-      <button class="cta" data-quote>Рассчитать стоимость<svg><use href="#ne"/></svg></button>
-    </div>
-    <div class="frame" data-reveal><img loading="lazy" src="../assets/studio.webp" alt="Вход в студию с оранжевой подсветкой"></div>
-    <details class="studio-map">
-      <summary>Студия на карте</summary>
-      <iframe loading="lazy" title="Мастерская LEDTECHBEAMS в Звенигороде" src="https://yandex.ru/map-widget/v1/?ll=36.8844397%2C55.6995910&amp;z=16&amp;pt=36.8844397%2C55.6995910,pm2rdm"></iframe>
-    </details>
+<section class="wrap process">
+  <div><h2>После отправки</h2>
+    <img loading="lazy" src="../assets/light.webp" alt="Снятая фара на верстаке">
   </div>
+  <ol>
+    <li><h3>Получение</h3><p>Передайте мастеру номер отправления. При получении в студии зафиксируют состояние оптики.</p></li>
+    <li><h3>Работа в студии</h3><p>Мастер пришлёт фотографии и видео ремонта. Срок работ и время в пути уточняйте отдельно.</p></li>
+    <li><h3>Обратная доставка</h3><p>После сборки фары упакуют и отправят по согласованному адресу.</p><a href="contacts.html">Контакты студии ↗</a></li>
+  </ol>
 </section>
 </main>
 <footer class="wrap"><span>© LEDTECHBEAMS</span><a href="https://ledtechbeams.ru/politika">Политика конфиденциальности</a><a href="https://ledtechbeams.ru/oferta">Оферта</a><a href="#page-start" class="back">Наверх<svg><use href="#down"/></svg></a></footer>
