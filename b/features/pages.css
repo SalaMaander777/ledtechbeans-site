@@ -51,3 +51,13 @@
 .protection .switch-line { margin-top:18px }
 .protection .grit { color:#ffbd63 }
 @media(min-width:901px){.protection .layers{min-height:420px}}
+.mask-colors .swatches label { gap:10px }
+.mask-colors .swatches input { appearance:none; border-radius:50%; width:24px; height:24px; border:2px solid #91a4b9; background:#d2d7de }
+.mask-colors input[value=graphite] { background:#495565 }
+.mask-colors input[value=black] { background:#05070a }
+.mask-colors input:checked { outline:2px solid var(--accent); outline-offset:3px }
+.mask-colors input:focus-visible { box-shadow:0 0 0 7px #70bdff }
+@media(min-width:801px){
+ .inner .mask-colors { grid-template-columns:1.3fr 1fr }
+ .mask-colors .lamp-sketch { grid-area:1/1 }
+}

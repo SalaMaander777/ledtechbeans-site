@@ -118,3 +118,26 @@
     photo.onpointermove = point
   }
 })()
+
+// Переносим выбор с эскиза в редактируемый комментарий, сохраняя текст посетителя.
+;(() => {
+  const field = document.querySelector('.workshop [data-preference]')
+  if (!field) return
+  const note = document.querySelector('#note')
+  let previous = ''
+  let changed = false
+  field.addEventListener('change', () => { changed = true })
+  for (const button of document.querySelectorAll('main [data-quote]')) {
+    button.addEventListener('click', () => {
+      if (!changed) return
+      const selected = field.querySelector(':checked')
+      const value = selected.value === 'off' ? '' : field.dataset.preference + selected.closest('label, option').textContent.trim()
+      const rest = previous && note.value.startsWith(previous) ? note.value.slice(previous.length).trimStart() : note.value
+      const next = [value, rest].filter(Boolean).join('\n')
+      if (next.length > note.maxLength) return
+      note.value = next
+      previous = value
+      changed = false
+    })
+  }
+})()

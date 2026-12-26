@@ -25,6 +25,7 @@
     }
   </style></noscript>
   <link rel="stylesheet" href="features/features.css">
+  <link rel="stylesheet" href="features/pages.css">
   <script defer src="features/features.js"></script>
 </head>
 <body class="inner">
@@ -54,41 +55,43 @@
   <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
 </div></header>
 <main id="page-start">
-<section class="wrap split page-intro">
-  <div class="copy">
-    <h1>Покраска масок фар</h1>
-    <p>Меняем цвет декоративных масок внутри фары или восстанавливаем повреждённое покрытие.</p>
-          <p class="service-time">Срок — от нескольких часов до нескольких дней.</p>
-    <div class="page-actions"><button class="cta" data-quote="Покраска масок фар">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button><a class="text-link" href="services.html">Все услуги <svg aria-hidden="true"><use href="#ne"/></svg></a></div>
-  </div>
-  <div class="frame"><img src="../assets/assembly.webp" style="object-position:56% 53%" alt=""></div>
-</section>
-<section id="feature" class="wrap feature mask-colors">
+<section id="feature" class="wrap feature workshop mask-colors">
   <div>
-    <h2>Примерьте цвет маски</h2>
-    <p>Маска обрамляет оптику внутри фары. Выберите оттенок для эскиза. Фактуру и окончательный цвет согласуем перед покраской.</p>
-    <fieldset class="swatches">
+    <a class="return" href="services.html">← Все услуги</a>
+    <h1>Покраска масок фар</h1>
+    <p>Маска — декоративная рамка вокруг оптики. Примерьте оттенок на эскизе. При запросе расчёта выбранный цвет появится в комментарии.</p>
+    <fieldset class="swatches" data-preference="Оттенок маски — ">
       <legend>Оттенок маски</legend>
       <label><input type="radio" name="finish" value="silver" checked>Серебро</label>
       <label><input type="radio" name="finish" value="graphite">Графит</label>
       <label><input type="radio" name="finish" value="black">Чёрный</label>
     </fieldset>
+    <button class="cta" data-quote="Покраска масок фар">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button>
   </div>
   <div class="lamp-sketch">
-    <img src="services/lamp.webp" alt="Фара с декоративной рамкой" loading="lazy">
+    <img src="services/lamp.webp" alt="Фара с декоративной рамкой">
     <svg viewBox="0 0 1000 500" aria-hidden="true">
       <path d="M102 213 Q172 318 193 341 L429 353 Q467 352 510 330 L716 320 Q756 319 875 244 L746 309 L510 325 L433 346 L182 332 Z M179 129 Q215 157 175 248 L196 301 L259 319 Q138 226 261 129 Z M383 139 Q507 149 425 313 L381 322 Q478 239 383 139 Z"/>
     </svg>
   </div>
 </section>
-<section class="wrap split block faq" id="questions">
-  <h2>Частые вопросы</h2>
-  <div class="rows">
-    <details><summary>Как узнать стоимость?</summary><p>Укажите марку, модель, год выпуска и нужную услугу. Мастер рассчитает стоимость с учётом дополнительных работ. Например, перед оклейкой может понадобиться снять старую плёнку или отполировать стекло.</p><button class="text-link" data-quote>Запросить расчёт<svg><use href="#ne"/></svg></button></details>
-    <details><summary>Можно сохранить адаптивный свет?</summary><p>Для ряда систем, включая Hella Intellect второго поколения и Valeo Intellect, у нас есть решения с сохранением штатных функций. Совместимость уточним по вашему автомобилю.</p></details>
-    <details><summary>Что делать, если фары светят тускло?</summary><p>Сначала проверяем стекло и оптику внутри. Если помутнело стекло, может помочь полировка. Если выгорел отражатель, обсудим замену модуля.</p></details>
-    <details><summary>Сколько времени займёт работа?</summary><p>Ориентир — от нескольких часов до нескольких дней. Точный срок зависит от конструкции фар и объёма работ. Мастер уточнит его до записи.</p></details>
-    <details><summary>Какую гарантию даёт студия?</summary><p>На герметичность собранных нами фар даём два года гарантии от запотевания. Условия для конкретных комплектующих уточните у мастера.</p></details>
+<section class="wrap process">
+  <div>
+    <h2>От эскиза до сборки</h2>
+    <img src="../assets/assembly.webp" style="object-position:56% 53%" alt="">
+    <a href="unique_projects.html">Индивидуальные детали для фар ↗</a>
+  </div>
+  <ol>
+    <li><h3>Согласуем оттенок</h3><p>Пришлите фотографию автомобиля при дневном свете. Обсудим цвет масок и какие вставки оставить в заводском исполнении.</p></li>
+    <li><h3>Разберём фару</h3><p>Отделяем стекло и снимаем декоративные детали. Уточняем, нужно ли восстанавливать повреждённое покрытие.</p></li>
+    <li><h3>Подготовим и окрасим маски</h3><p>После высыхания покрытия возвращаем детали на место и герметизируем фару. Оптические поверхности отражателей оставляем без окраски.</p></li>
+  </ol>
+</section>
+<section class="wrap estimate">
+  <h2>Стоимость и срок</h2>
+  <div>
+    <p>Мастер учтёт число деталей, сложность разборки и состояние прежнего покрытия. При планировании важно оставить время на сушку и сборку. Приложите к сообщению крупное фото маски.</p>
+    <button class="cta" data-quote="Покраска масок фар">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button>
   </div>
 </section>
 </main>
