@@ -206,11 +206,7 @@ page('regions.html', 'Работа с регионами', '@page')
 road = (site / 'zamena-linz/comparison.html').read_text().replace('src="../', 'src="')
 page('matrix.html', 'MATRIX BI-LED', '@page')
 
-page('shop.html', 'Магазин', intro('Магазин',
-    '<p>Комплекты MATRIX BI-LED для самостоятельной установки или установки в студии. Перед заказом уточните у мастера совместимость с вашими фарами и наличие модулей.</p>',
-    '<img src="../assets/modules.webp" alt="Светодиодные модули студии">',
-    link('https://ledtechbeams.ru/shop', 'Каталог студии') + link('matrix.html', 'Устройство MATRIX BI-LED')
-) + sections['contacts'])
+page('shop.html', 'Магазин', '@page')
 
 page('training.html', 'Обучение', intro('Обучение',
     '<p>Напишите мастеру, с какой оптикой вы работаете и чему хотите научиться. В студии можно уточнить программу, условия и даты занятий.</p>',

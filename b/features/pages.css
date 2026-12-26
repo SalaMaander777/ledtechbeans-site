@@ -111,3 +111,7 @@
 .module-view img { width:100%; aspect-ratio:1.65; object-fit:contain; background:radial-gradient(ellipse,#233446,transparent 70%) }
 .module-view:has(:checked) img+img,.module-view:not(:has(:checked)) img:first-child { display:none }
 .module-view .switch-line { margin-block:18px }
+.kit figure img { width:100%; border-radius:16px; aspect-ratio:1.25; object-fit:cover }
+.kit label { display:block; margin-block:24px 14px }
+.kit select { margin-top:8px }
+@media(max-width:800px){.kit figure{grid-row:2}.kit figure img{aspect-ratio:1.8}}

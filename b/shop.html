@@ -25,6 +25,7 @@
     }
   </style></noscript>
   <link rel="stylesheet" href="features/features.css">
+  <link rel="stylesheet" href="features/pages.css">
   <script defer src="features/features.js"></script>
 </head>
 <body class="inner">
@@ -54,46 +55,28 @@
   <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
 </div></header>
 <main id="page-start">
-<section class="wrap split page-intro">
-  <div class="copy">
-    <h1>Магазин</h1>
-    <p>Комплекты MATRIX BI-LED для самостоятельной установки или установки в студии. Перед заказом уточните у мастера совместимость с вашими фарами и наличие модулей.</p>
-    <div class="page-actions"><a class="text-link" href="https://ledtechbeams.ru/shop">Каталог студии <svg aria-hidden="true"><use href="#ne"/></svg></a><a class="text-link" href="matrix.html">Устройство MATRIX BI-LED <svg aria-hidden="true"><use href="#ne"/></svg></a></div>
-  </div>
-  <div class="frame"><img src="../assets/modules.webp" alt="Светодиодные модули студии"></div>
-</section>
-<section id="feature" class="wrap feature kit">
+<section id="feature" class="wrap feature workshop kit">
+  <figure>
+    <img src="../assets/modules.webp" alt="Светодиодные модули LEDTECHBEAMS">
+  </figure>
   <div>
-    <h2>Комплект или установка?</h2>
-    <p>Если модули установят в другой мастерской, уточните у нас комплектацию. Для установки в Звенигороде можно сразу запросить расчёт работ.</p>
-  </div>
-  <div>
-    <label>Что вам нужно?
-      <select>
+    <h1>Комплекты MATRIX BI-LED</h1>
+    <p>Выберите, где планируете устанавливать модули. Наличие и состав комплекта уточняйте у студии.</p>
+    <label>Вариант заказа
+      <select data-preference="MATRIX BI-LED — ">
         <option>Только комплект</option>
-        <option>Комплект с установкой в студии</option>
+        <option>С установкой в студии</option>
       </select>
     </label>
-    <a href="https://ledtechbeams.ru/shop">Узнать наличие комплекта ↗</a>
-    <button class="feature-button" data-quote>Рассчитать установку ↗</button>
+    <a href="https://ledtechbeams.ru/shop">Открыть каталог студии ↗</a>
+    <button class="cta" data-quote>Рассчитать установку <svg><use href="#ne"/></svg></button>
   </div>
 </section>
-<section class="contacts" id="contacts">
-  <div class="wrap split block">
-    <div class="copy">
-      <h2>Контакты</h2>
-      <a href="tel:+79300352075" class="number">+7 (930) 035-20-75</a>
-      <a href="mailto:ledtechbeams@yandex.ru">ledtechbeams@yandex.ru</a>
-      <address>Московская область, Звенигород,<br>территория Маркет</address>
-      <a class="text-link" href="https://yandex.ru/maps/?rtext=~55.6995910%2C36.8844397&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут <svg aria-hidden="true"><use href="#ne"/></svg></a>
-      <p>Вт – Пт с 10:00 до 19:00 · Сб с 10:00 до 18:00<br>Перерыв с 13:00 до 15:00<br>Воскресенье по договорённости</p>
-      <button class="cta" data-quote>Рассчитать стоимость<svg><use href="#ne"/></svg></button>
-    </div>
-    <div class="frame" data-reveal><img loading="lazy" src="../assets/studio.webp" alt="Вход в студию с оранжевой подсветкой"></div>
-    <details class="studio-map">
-      <summary>Студия на карте</summary>
-      <iframe loading="lazy" title="Мастерская LEDTECHBEAMS в Звенигороде" src="https://yandex.ru/map-widget/v1/?ll=36.8844397%2C55.6995910&amp;z=16&amp;pt=36.8844397%2C55.6995910,pm2rdm"></iframe>
-    </details>
+<section class="wrap estimate">
+  <h2>Что уточнить перед заказом</h2>
+  <div>
+    <p>Назовите модель, год и комплектацию автомобиля. Сообщите, стоят ли в фарах линзы и есть ли адаптивный свет. Уточните, нужны ли отдельные крепления и что входит в комплект для подключения.</p>
+    <a href="matrix.html">Устройство модуля и сравнение света ↗</a>
   </div>
 </section>
 </main>
