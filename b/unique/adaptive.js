@@ -15,7 +15,8 @@
     const angle = following ? 0 : Math.atan2(-32, (center - 23) * 1.85)
     traffic.style.transform = `translateX(${center - 8}%)`
     shade.style.transform = `translateY(-50%) rotate(${angle}rad)`
-    position.value = Math.round(progress * 100)
+    const percent = Math.round(progress * 100)
+    if (position.valueAsNumber !== percent) position.value = percent
   }
 
   function stop() {

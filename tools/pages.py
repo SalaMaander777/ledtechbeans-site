@@ -35,10 +35,29 @@ def page(path, title, content, parent=None):
     start = re.sub(r'<title>.*?</title>', f'<title>{title} | LEDTECHBEAMS</title>', start)
     start = re.sub(r'  <(?:meta name="description"|link rel="preload" href="audi).*?\n', '', start)
     start = start.replace('<body>', '<body class="inner">').replace('<header>', '<header class="solid">')
+    feature = site / 'features' / path
+    if feature.exists():
+        start = start.replace('</head>', '''  <link rel="stylesheet" href="features/features.css">
+  <script defer src="features/features.js"></script>
+</head>''')
+        first, rest = content.split('</section>', 1)
+        block = feature.read_text().replace('class="wrap feature ', 'id="feature" class="wrap feature ', 1)
+        if path == 'contacts.html':
+            coordinates = re.search(r'rtext=~([\d.]+)%2C([\d.]+)', first)
+            block = block.replace('@coordinates', ', '.join(coordinates.groups()))
+        if path == 'articles.html':
+            reading = re.search(r'<ul class="reading-list">.*?</ul>', first, re.S)[0]
+            first = first.replace(reading, block.replace('@articles', reading))
+            block = ''
+        content = first + '</section>\n' + block + rest
     if path == 'works.html':
         start = start.replace('</head>', '''  <meta name="description" content="Работы студии LEDTECHBEAMS в Звенигороде. Сравните фары и свет до и после замены линз и восстановления стёкол.">
   <link rel="stylesheet" href="works/gallery.css">
   <script defer src="works/filters.js"></script>
+</head>''')
+    if path == 'matrix.html':
+        start = start.replace('</head>', '''  <link rel="stylesheet" href="zamena-linz/comparison.css">
+  <script defer src="zamena-linz/comparison.js"></script>
 </head>''')
     if path == 'services.html':
         start = start.replace('</head>', '<link rel="stylesheet" href="services/catalog.css">\n  <script defer src="services/catalog.js"></script>\n</head>')
@@ -168,11 +187,12 @@ page('regions.html', 'Работа с регионами', primary('regions', '�
     'href="regions.html"', 'href="https://ledtechbeams.ru/page148978876.html"'
 ) + sections['contacts'])
 
+road = (site / 'zamena-linz/comparison.html').read_text().replace('src="../', 'src="')
 page('matrix.html', 'MATRIX BI-LED', intro('MATRIX BI-LED',
     '<p>Собственный модуль студии для ближнего и дальнего света. Линза формирует пучок света, а шторка переключает режимы. Для адаптивной оптики подбираем крепление под штатный механизм.</p>',
     '<img src="matrix-open.webp" alt="Схема модуля в разобранном виде">',
     link('shop.html', 'Выбрать комплект') + link('works.html', 'Примеры установки')
-) + sections['smart-optics'] + sections['works'])
+) + road + sections['smart-optics'] + sections['works'])
 
 page('shop.html', 'Магазин', intro('Магазин',
     '<p>Комплекты MATRIX BI-LED для самостоятельной установки или установки в студии. Перед заказом уточните у мастера совместимость с вашими фарами и наличие модулей.</p>',

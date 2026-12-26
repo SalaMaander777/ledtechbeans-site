@@ -2,7 +2,7 @@ const compare = document.querySelector('.compare');
 const slider = compare.querySelector('input');
 const grip = compare.querySelector('.divider span');
 const choices = document.querySelectorAll('.choices button');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const roadReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let sweep=0;
 function paintCut(value){
  compare.style.setProperty('--cut',value+'%');
@@ -15,7 +15,7 @@ function setComparison(value,animate){
  slider.value=value;
  slider.setAttribute('aria-valuetext',value+'% тёплого света, '+(100-value)+'% холодного');
  choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===(value===100?0:value===0?2:1))));
- if(!animate||reduced.matches||from===value){paintCut(value);return}
+ if(!animate||roadReducedMotion.matches||from===value){paintCut(value);return}
  const start=performance.now();
  function step(now){
   const t=Math.min(1,Math.max(0,(now-start)/420));

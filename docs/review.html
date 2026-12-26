@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Просмотр страниц LEDTECHBEAMS</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #1a2533; color: white; font: 15px system-ui; height: 100dvh; display: flex; flex-direction: column }
+  nav { padding: 10px; display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap }
+  select { max-width: 100%; padding: 10px; background: #0a1119; color: white; font: inherit; border: 1px solid #455364; border-radius: 8px }
+  a { color: #ffad45 }
+  input { accent-color: #ffad45 }
+  iframe { width: 100%; flex: 1; min-height: 0; margin: auto; border: 0; background: #080c11 }
+  body:has(input:checked) iframe { max-width: 390px; max-height: 844px }
+</style>
+<nav>
+  <select aria-label="Страница">
+    <option value="unique_projects.html">Уникальные решения · дальний свет</option>
+    <option value="works.html">Работы · свет и замеры</option>
+    <option value="matrix.html#road">MATRIX · оттенки света</option>
+    <option value="ystanovka-linz.html#feature">Установка линз · ход лучей</option>
+    <option value="bronirovanie.html#feature">Защита · слои</option>
+    <option value="pokraska.html#feature">Покраска · цвет маски</option>
+    <option value="zapotevanie.html#feature">Герметичность · места проверки</option>
+    <option value="led.html#feature">ДХО · линия огней</option>
+    <option value="remont.html#feature">Ремонт · фотографии</option>
+    <option value="polirovka.html#feature">Полировка · лупа</option>
+    <option value="contacts.html#feature">Контакты · координаты</option>
+    <option value="regions.html#feature">Регионам · отправка</option>
+    <option value="shop.html#feature">Магазин · выбор комплекта</option>
+    <option value="studio.html#feature">Студия · фототур</option>
+    <option value="articles.html">Статьи · поиск</option>
+    <option value="training.html#feature">Обучение · вопрос</option>
+    <option value="services.html">Услуги · интерактивная фара</option>
+    <option value="zamena-linz.html">Замена линз · Volvo</option>
+    <option value="index.html">Главная · Audi</option>
+  </select>
+  <label><input type="checkbox"> Телефон</label>
+  <a target="_blank" rel="noopener">Открыть отдельно ↗</a>
+</nav>
+<iframe title="Предпросмотр страницы"></iframe>
+<script>
+  const pages = document.querySelector('select')
+  function preview() {
+    const path = '../b/' + pages.value
+    document.querySelector('iframe').src = path
+    document.querySelector('a').href = path
+  }
+  pages.onchange = preview
+  preview()
+</script>
+</html>

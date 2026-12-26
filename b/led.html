@@ -24,6 +24,8 @@
       #menu a{font-size:14px;padding:0}
     }
   </style></noscript>
+  <link rel="stylesheet" href="features/features.css">
+  <script defer src="features/features.js"></script>
 </head>
 <body class="inner">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -60,7 +62,27 @@
     <div class="page-actions"><button class="cta" data-quote="Установка светодиодных ходовых огней">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button><a class="text-link" href="services.html">Все услуги <svg aria-hidden="true"><use href="#ne"/></svg></a></div>
   </div>
   <div class="frame"><img src="../assets/bmw.webp" style="object-position:58% 50%" alt=""></div>
-</section><section class="wrap split block faq" id="questions">
+</section>
+<section id="feature" class="wrap feature running">
+  <div>
+    <h2>Линия ходовых огней</h2>
+    <p>Сравните варианты расположения ДХО на эскизе. Форму и способ подключения подбираем по конструкции вашей фары.</p>
+    <fieldset class="swatches">
+      <legend>Вариант подсветки</legend>
+      <label><input name="line" type="radio" value="low" checked>Снизу</label>
+      <label><input name="line" type="radio" value="high">Сверху</label>
+      <label><input name="line" type="radio" value="off">Выключить</label>
+    </fieldset>
+  </div>
+  <div class="lamp-sketch">
+    <img src="services/lamp.webp" alt="Расположение ходовых огней на фаре" loading="lazy">
+    <svg viewBox="0 0 1000 500" aria-hidden="true">
+      <path d="M94 224 Q163 339 193 341 L429 353 Q467 352 510 330 L716 320 Q756 319 875 244"/>
+      <path d="M74 138 Q109 74 270 97 Q580 148 932 202"/>
+    </svg>
+  </div>
+</section>
+<section class="wrap split block faq" id="questions">
   <h2>Частые вопросы</h2>
   <div class="rows">
     <details><summary>Как узнать стоимость?</summary><p>Укажите марку, модель, год выпуска и нужную услугу. Мастер рассчитает стоимость с учётом дополнительных работ. Например, перед оклейкой может понадобиться снять старую плёнку или отполировать стекло.</p><button class="text-link" data-quote>Запросить расчёт<svg><use href="#ne"/></svg></button></details>

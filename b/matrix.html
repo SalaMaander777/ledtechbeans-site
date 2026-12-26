@@ -24,6 +24,8 @@
       #menu a{font-size:14px;padding:0}
     }
   </style></noscript>
+  <link rel="stylesheet" href="zamena-linz/comparison.css">
+  <script defer src="zamena-linz/comparison.js"></script>
 </head>
 <body class="inner">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -59,7 +61,28 @@
     <div class="page-actions"><a class="text-link" href="shop.html">Выбрать комплект <svg aria-hidden="true"><use href="#ne"/></svg></a><a class="text-link" href="works.html">Примеры установки <svg aria-hidden="true"><use href="#ne"/></svg></a></div>
   </div>
   <div class="frame"><img src="matrix-open.webp" alt="Схема модуля в разобранном виде"></div>
-</section><section class="wrap split block engineering" id="smart-optics" aria-labelledby="smart-title">
+</section><section id="road" aria-labelledby="road-title">
+ <div class="road-heading">
+  <h2 id="road-title">Какой оттенок света выбрать?</h2>
+  <p id="road-tip">Сравните свет на одной дороге. Модули разные, условия съёмки могли отличаться.</p>
+ </div>
+ <div class="compare">
+  <div class="exposure"><div class="road-photo">
+   <img src="5500.webp" loading="lazy" alt="Холодный свет OSRAM 5500 К">
+   <img src="4000.webp" loading="lazy" alt="Тёплый свет Luxeon 4000 К">
+  </div>
+  </div>
+  <div class="divider" aria-hidden="true"><span><svg viewBox="0 0 32 24"><path d="m11 6-6 6 6 6m10-12 6 6-6 6"/></svg></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="Доля кадра с тёплым светом" aria-describedby="road-tip">
+ </div>
+ <div class="choices" role="group" aria-label="Режим сравнения">
+  <button aria-pressed="false"><i></i>4000 К</button>
+  <button aria-pressed="true">Сравнить</button>
+  <button aria-pressed="false"><i></i>5500 К</button>
+ </div>
+ <a class="road-source" href="https://ledtechbeams.ru/matrix_2022" target="_blank" rel="noopener">Дорожный тест MATRIX BI-LED, 2023 <svg><use href="#ne"/></svg></a>
+</section>
+<section class="wrap split block engineering" id="smart-optics" aria-labelledby="smart-title">
   <div class="copy">
     <h2 id="smart-title">Сохраняем функции умных фар</h2>
     <p>На Volkswagen Touareg NF мы заменили штатный ксенон на MATRIX BI-LED DLA. Система Hella по-прежнему управляет дальним светом и оставляет встречные и попутные автомобили в тени.</p>
