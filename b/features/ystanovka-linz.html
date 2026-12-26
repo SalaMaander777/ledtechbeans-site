@@ -25,46 +25,8 @@
     </figcaption>
   </figure>
 </section>
-<section id="feature" class="wrap feature workshop focus-demo" aria-labelledby="shutter-title">
-  <div>
-    <h2 id="shutter-title">Как работает шторка линзы</h2>
-    <p>Один модуль даёт и ближний, и дальний свет. Переключите режим на схеме и проследите, как меняется путь лучей, когда шторка опускается.</p>
-  </div>
-  <figure>
-    <div class="modes" role="group" aria-label="Режим света">
-      <label><input type="radio" name="beam" value="near" checked>Ближний</label>
-      <label><input type="radio" name="beam" value="far">Дальний</label>
-    </div>
-    <svg class="ray-path" viewBox="0 0 620 312" role="img" aria-label="Схема модуля в разрезе. Отражатель направляет свет к шторке, линза проецирует пучок вперёд.">
-      <defs>
-        <linearGradient id="module-beam"><stop stop-color="#fff"/><stop offset="1" stop-color="#91cbff" stop-opacity=".18"/></linearGradient>
-        <linearGradient id="glass"><stop stop-color="#f5fcff"/><stop offset=".22" stop-color="#789fcb" stop-opacity=".5"/><stop offset=".76" stop-color="#c3eaff" stop-opacity=".3"/><stop offset="1" stop-color="#fff"/></linearGradient>
-        <radialGradient id="spark"><stop stop-color="white"/><stop offset="1" stop-color="#91caff" stop-opacity="0"/></radialGradient>
-      </defs>
-      <path d="M12 142H620" stroke="#85a3bb" stroke-dasharray="5 8"/>
-      <path d="M172 62Q102 46 72 82Q22 142 72 202Q102 238 172 222" stroke="url(#glass)" stroke-width="10"/>
-      <g class="trace">
-        <path fill="url(#module-beam)" d="M72 202 246 110 364 55 620 142 620 236 364 142 246 142Z"/>
-        <path fill="url(#module-beam)" opacity=".55" d="M72 82 246 142V178Z"/>
-        <path stroke="#dcf2ff" d="M96 142 72 202 246 110 364 55 620 142M96 142 72 82 246 172"/>
-        <g class="far-light">
-          <path fill="url(#module-beam)" d="M246 142 364 142 620 48 620 133 364 216 246 178Z"/>
-          <path stroke="#dcf2ff" d="M246 172 364 216 620 133M246 172 364 142 620 48"/>
-        </g>
-        <path stroke="#fff" d="M246 110 364 142 620 236M246 142H620"/>
-      </g>
-      <circle cx="96" cy="142" r="48" fill="url(#spark)"/><circle cx="96" cy="142" r="10" fill="white"/>
-      <rect class="shutter" x="240" y="142" width="12" height="58" rx="4" fill="#ffa329"/>
-      <path d="M346 52Q449 142 346 232Q330 142 346 52Z" fill="url(#glass)" stroke="#dbf4ff"/>
-      <text x="94" y="285">Источник</text><text x="246" y="285" style="fill:#ffb452">Шторка</text><text x="368" y="285">Линза</text>
-    </svg>
-    <figcaption aria-live="polite">
-      <span class="near-caption">Шторка перекрывает часть лучей. Линза проецирует её край, и у ближнего света появляется верхняя граница.</span>
-      <span class="far-caption">Шторка опускается. Через линзу проходят дополнительные лучи и освещают зону выше границы ближнего света.</span>
-    </figcaption>
-  </figure>
-</section>
-<section class="wrap process">
+@shutter
+<section id="mounting" class="wrap process">
   <div>
     <h2>Как закрепить модуль в отражателе</h2>
     <p>Если за стеклом видны лампа и открытый отражатель без круглой линзы, мастер подберёт модуль под конструкцию фары.</p>
@@ -77,7 +39,7 @@
     <li><h3>Выставляем свет</h3><p>При примерке проверяем положение линзы и границу ближнего света. Подключаем переключение режимов, собираем фару и проверяем регулировку.</p></li>
   </ol>
 </section>
-<section class="wrap estimate">
+<section id="estimate" class="wrap estimate">
   <h2>Стоимость и срок установки</h2>
   <div>
     <p>В расчёт входят модули, крепления и работа. На срок влияют тип герметика при разборке и необходимость изготовить рамку.</p>

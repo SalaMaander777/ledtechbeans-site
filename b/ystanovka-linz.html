@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="features/pages.css">
   <script defer src="features/features.js"></script>
   <link rel="stylesheet" href="installation/fit.css">
+  <link rel="stylesheet" href="installation/shutter.css">
   <script defer src="installation/fit.js"></script>
 </head>
 <body class="inner">
@@ -84,46 +85,120 @@
     </figcaption>
   </figure>
 </section>
-<section id="feature" class="wrap feature workshop focus-demo" aria-labelledby="shutter-title">
-  <div>
+<section class="wrap feature optical" id="feature" aria-labelledby="shutter-title">
+  <div class="opt-head">
     <h2 id="shutter-title">Как работает шторка линзы</h2>
-    <p>Один модуль даёт и ближний, и дальний свет. Переключите режим на схеме и проследите, как меняется путь лучей, когда шторка опускается.</p>
-  </div>
-  <figure>
-    <div class="modes" role="group" aria-label="Режим света">
-      <label><input type="radio" name="beam" value="near" checked>Ближний</label>
-      <label><input type="radio" name="beam" value="far">Дальний</label>
+    <div class="beam-choice" role="group" aria-label="Режим света">
+      <label><input type="radio" name="beam" value="near" checked>
+        <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M16 4Q41 12 16 20Q10 12 16 4ZM9 4L2 8M9 10L2 14M9 16L2 20"/></svg>Ближний</label>
+      <label><input type="radio" name="beam" value="far">
+        <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M16 4Q41 12 16 20Q10 12 16 4ZM9 6H2M9 12H2M9 18H2"/></svg>Дальний</label>
     </div>
-    <svg class="ray-path" viewBox="0 0 620 312" role="img" aria-label="Схема модуля в разрезе. Отражатель направляет свет к шторке, линза проецирует пучок вперёд.">
-      <defs>
-        <linearGradient id="module-beam"><stop stop-color="#fff"/><stop offset="1" stop-color="#91cbff" stop-opacity=".18"/></linearGradient>
-        <linearGradient id="glass"><stop stop-color="#f5fcff"/><stop offset=".22" stop-color="#789fcb" stop-opacity=".5"/><stop offset=".76" stop-color="#c3eaff" stop-opacity=".3"/><stop offset="1" stop-color="#fff"/></linearGradient>
-        <radialGradient id="spark"><stop stop-color="white"/><stop offset="1" stop-color="#91caff" stop-opacity="0"/></radialGradient>
-      </defs>
-      <path d="M12 142H620" stroke="#85a3bb" stroke-dasharray="5 8"/>
-      <path d="M172 62Q102 46 72 82Q22 142 72 202Q102 238 172 222" stroke="url(#glass)" stroke-width="10"/>
-      <g class="trace">
-        <path fill="url(#module-beam)" d="M72 202 246 110 364 55 620 142 620 236 364 142 246 142Z"/>
-        <path fill="url(#module-beam)" opacity=".55" d="M72 82 246 142V178Z"/>
-        <path stroke="#dcf2ff" d="M96 142 72 202 246 110 364 55 620 142M96 142 72 82 246 172"/>
-        <g class="far-light">
-          <path fill="url(#module-beam)" d="M246 142 364 142 620 48 620 133 364 216 246 178Z"/>
-          <path stroke="#dcf2ff" d="M246 172 364 216 620 133M246 172 364 142 620 48"/>
+  </div>
+  <div class="opt-stage">
+    <figure class="section-view">
+      <svg class="ray-path" viewBox="0 0 780 365" role="img" aria-label="Модуль в разрезе. Светодиод освещает отражатель, который направляет лучи к шторке перед линзой.">
+        <defs>
+          <linearGradient id="machined" x2="0" y2="1">
+            <stop stop-color="#e2effe"/><stop offset=".035" stop-color="#6e8092"/><stop offset=".14" stop-color="#313d4d"/><stop offset=".35" stop-color="#0e131a"/><stop offset=".54" stop-color="#566374"/><stop offset=".59" stop-color="#202d40"/><stop offset=".91" stop-color="#101622"/><stop offset="1" stop-color="#abbccd"/>
+          </linearGradient>
+          <linearGradient id="aluminium">
+            <stop stop-color="#344051"/><stop offset=".05" stop-color="#d4dce6"/><stop offset=".12" stop-color="#617284"/><stop offset=".21" stop-color="#232e3d"/><stop offset=".76" stop-color="#445162"/><stop offset=".92" stop-color="#151f2f"/><stop offset="1" stop-color="#9cbbd8"/>
+          </linearGradient>
+          <linearGradient id="mirror" x2=".45" y2="1">
+            <stop stop-color="#486884"/><stop offset=".14" stop-color="#e0f5ff"/><stop offset=".23" stop-color="#6e92b1"/><stop offset=".48" stop-color="#182c46"/><stop offset="1" stop-color="#08101c"/>
+          </linearGradient>
+          <linearGradient id="crystal">
+            <stop stop-color="#efffff"/><stop offset=".06" stop-color="#97d3ff" stop-opacity=".75"/><stop offset=".18" stop-color="#4286c8" stop-opacity=".3"/><stop offset=".56" stop-color="#102f69" stop-opacity=".35"/><stop offset=".83" stop-color="#7fcbff" stop-opacity=".55"/><stop offset="1" stop-color="#f4fdff"/>
+          </linearGradient>
+          <linearGradient id="ray-fill">
+            <stop stop-color="#a2d7ff" stop-opacity=".28"/><stop offset=".44" stop-color="#fff" stop-opacity=".78"/><stop offset="1" stop-color="#85bfff" stop-opacity=".31"/>
+          </linearGradient>
+          <linearGradient id="outgoing">
+            <stop stop-color="#e6fcff" stop-opacity=".86"/><stop offset=".55" stop-color="#a0d6ff" stop-opacity=".4"/><stop offset="1" stop-color="#7499ff" stop-opacity=".03"/>
+          </linearGradient>
+          <linearGradient id="blade">
+            <stop stop-color="#ffd591"/><stop offset=".2" stop-color="#ffac3c"/><stop offset=".35" stop-color="#995117"/><stop offset=".8" stop-color="#41250f"/><stop offset="1" stop-color="#ffab38"/>
+          </linearGradient>
+          <radialGradient id="blue-halo">
+            <stop stop-color="white"/><stop offset=".15" stop-color="#b7e3ff" stop-opacity=".98"/><stop offset=".4" stop-color="#76c0ff" stop-opacity=".45"/><stop offset="1" stop-color="#529bfc" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="fins" width="12" height="130" patternUnits="userSpaceOnUse">
+            <rect width="9" height="130" fill="url(#aluminium)"/>
+          </pattern>
+          <g id="bolt"><circle r="8" fill="url(#machined)" stroke="#070c12" stroke-width="2"/><path d="M-4 0l2-3h4l2 3-2 3h-4Z" fill="#050a0f"/></g>
+        </defs>
+        <!-- Корпус, рёбра радиатора и отражатель -->
+        <path d="M43 156H95Q95 38 204 48L285 84H416V246H245L207 277H43Z" fill="#080e17" stroke="#405065"/>
+        <rect x="37" y="155" width="171" height="120" rx="8" fill="url(#fins)"/>
+        <rect x="30" y="167" width="200" height="15" rx="3" fill="url(#machined)"/>
+        <path d="M37 211H207V236H37Z" fill="url(#machined)"/>
+        <use href="#bolt" x="54" y="223"/><use href="#bolt" x="190" y="223"/>
+        <path d="M205 189H299L319 225H402V257H229L205 274Z" fill="url(#machined)" stroke="#65809c"/>
+        <path d="M219 201H274L297 240H220Z" fill="url(#fins)"/>
+        <path d="M285 85H404V106H304ZM349 248H418V260H355Z" fill="url(#machined)" stroke="#8398af"/>
+        <use href="#bolt" x="385" y="95"/><use href="#bolt" x="385" y="253"/>
+        <path d="M75 169C73 28 208 3 287 82L276 99C195 29 98 68 101 169Z" fill="url(#machined)" stroke="#adc2d9"/>
+        <path d="M93 167C90 64 187 20 278 95L216 166Z" fill="url(#mirror)"/>
+        <path d="M93 167C90 64 187 20 278 95" stroke="#fff" stroke-width="4"/>
+        <rect x="90" y="169" width="137" height="13" fill="#36585a" stroke="#a6c1c3"/>
+        <rect x="147" y="161" width="48" height="9" fill="#eec578"/>
+        <path d="M406 62H446V268H406Z" fill="url(#aluminium)"/>
+        <rect x="394" y="72" width="10" height="186" rx="4" fill="url(#machined)"/>
+        <rect x="448" y="69" width="12" height="193" rx="4" fill="url(#aluminium)"/>
+        <rect x="390" y="110" width="76" height="136" fill="#0c172a"/>
+        <!-- Световой поток до и после фокальной плоскости -->
+        <path d="M171 161L97 127Q126 21 245 73Z" fill="url(#ray-fill)"/>
+        <circle cx="171" cy="160" r="69" fill="url(#blue-halo)"/>
+        <path d="M97 127L456 186V209L156 67Z M97 127L326 165V193Z" fill="url(#ray-fill)"/>
+        <path d="M456 186H780V310L456 209Z" fill="url(#outgoing)"/>
+        <g stroke="#eeffff" stroke-width="1.55">
+          <path d="M171 161L97 127 456 186H780M171 161L112 99 456 195 780 234M171 161L156 67 456 209 780 310"/>
+          <path d="M173 161L97 127 326 193M173 161L107 107 326 178"/>
         </g>
-        <path stroke="#fff" d="M246 110 364 142 620 236M246 142H620"/>
-      </g>
-      <circle cx="96" cy="142" r="48" fill="url(#spark)"/><circle cx="96" cy="142" r="10" fill="white"/>
-      <rect class="shutter" x="240" y="142" width="12" height="58" rx="4" fill="#ffa329"/>
-      <path d="M346 52Q449 142 346 232Q330 142 346 52Z" fill="url(#glass)" stroke="#dbf4ff"/>
-      <text x="94" y="285">Источник</text><text x="246" y="285" style="fill:#ffb452">Шторка</text><text x="368" y="285">Линза</text>
-    </svg>
-    <figcaption aria-live="polite">
-      <span class="near-caption">Шторка перекрывает часть лучей. Линза проецирует её край, и у ближнего света появляется верхняя граница.</span>
-      <span class="far-caption">Шторка опускается. Через линзу проходят дополнительные лучи и освещают зону выше границы ближнего света.</span>
-    </figcaption>
-  </figure>
+        <g class="extra-light">
+          <path d="M326 165L456 186V231L326 193Z" fill="url(#ray-fill)"/>
+          <path d="M456 186H780V82L456 231Z" fill="url(#outgoing)"/>
+          <path d="M326 178L456 220 780 166M326 193L456 231 780 82" stroke="#cceeff"/>
+        </g>
+        <rect x="154" y="157" width="34" height="7" rx="3" fill="white"/>
+        <path d="M456 72Q481 71 508 112Q536 165 508 218Q481 260 456 259Q446 165 456 72Z" fill="url(#crystal)" stroke="#b4e1ff" stroke-width="2"/>
+        <path d="M466 76Q502 93 515 141M462 80Q456 131 458 174" stroke="#fff" stroke-width="3"/>
+        <path d="M503 223Q482 252 465 252" stroke="#5baeff" stroke-width="5"/>
+        <!-- Подвижный экран и ось привода -->
+        <clipPath id="blade-slot"><rect x="308" y="150" width="49" height="84"/></clipPath>
+        <g clip-path="url(#blade-slot)">
+        <g class="moving-blade">
+          <path d="M318 165H333L339 218L352 240H312L318 207Z" fill="url(#blade)" stroke="#ffba4f"/>
+          <path d="M317 165H334" stroke="#fff3cf" stroke-width="4"/>
+          <path d="M323 171V208" stroke="#ffb044" stroke-width="3"/>
+        </g>
+        </g>
+        <rect x="296" y="223" width="69" height="37" rx="7" fill="url(#machined)" stroke="#9aa5b1"/>
+        <use href="#bolt" x="331" y="241"/>
+        <g stroke="#7894ad" stroke-width="1.2">
+          <path d="M172 183L151 291H93V309M472 262V309"/>
+          <path d="M311 204L281 279V309" stroke="#ffac42"/>
+        </g>
+        <g stroke="none" fill="#dbe9f9" font-size="25" text-anchor="middle">
+          <text x="93" y="343">Светодиод</text><text x="281" y="343" fill="#ffb34c">Шторка</text><text x="472" y="343">Линза</text>
+        </g>
+      </svg>
+    </figure>
+    <figure class="wall">
+      <div class="projection" role="img" aria-label="Условное распределение света на экране">
+        <div class="low-field"></div><div class="high-field"></div><div class="wall-grid"></div>
+      </div>
+      <figcaption>Свет на экране</figcaption>
+    </figure>
+  </div>
+  <div class="opt-note" aria-live="polite">
+    <p class="low-note"><strong>Ближний свет.</strong> Шторка поднята и перекрывает часть лучей. Линза проецирует её край на экран — так появляется чёткая верхняя граница света.</p>
+    <p class="high-note"><strong>Дальний свет.</strong> Шторка опускается. Дополнительные лучи проходят через линзу и освещают зону выше прежней границы.</p>
+    <small>Условная схема. Световое пятно показано для сравнения режимов.</small>
+  </div>
 </section>
-<section class="wrap process">
+<section id="mounting" class="wrap process">
   <div>
     <h2>Как закрепить модуль в отражателе</h2>
     <p>Если за стеклом видны лампа и открытый отражатель без круглой линзы, мастер подберёт модуль под конструкцию фары.</p>
@@ -136,7 +211,7 @@
     <li><h3>Выставляем свет</h3><p>При примерке проверяем положение линзы и границу ближнего света. Подключаем переключение режимов, собираем фару и проверяем регулировку.</p></li>
   </ol>
 </section>
-<section class="wrap estimate">
+<section id="estimate" class="wrap estimate">
   <h2>Стоимость и срок установки</h2>
   <div>
     <p>В расчёт входят модули, крепления и работа. На срок влияют тип герметика при разборке и необходимость изготовить рамку.</p>

@@ -65,7 +65,9 @@ def page(path, title, content, parent=None):
   <script defer src="features/features.js"></script>
 </head>""")
     if path == 'ystanovka-linz.html':
+        content = content.replace('@shutter', (site / 'installation/shutter.html').read_text().rstrip())
         start = start.replace('</head>', '''  <link rel="stylesheet" href="installation/fit.css">
+  <link rel="stylesheet" href="installation/shutter.css">
   <script defer src="installation/fit.js"></script>
 </head>''')
     if path == 'works.html':
