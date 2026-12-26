@@ -118,3 +118,9 @@
 .tour .studio-tour button:hover { border-color:var(--accent); color:var(--accent) }
 .tour .studio-tour figcaption { text-align:center }
 .tour+.process img { margin:0; aspect-ratio:auto }
+.inner .feature.reading { display:grid; align-items:start }
+.reading label { display:block; margin:26px 0 8px }
+.reading input { margin-top:10px }
+.reading a { margin-right:18px }
+.reading+.process a:has(img) { display:block }
+.reading+.process img { margin:0 }

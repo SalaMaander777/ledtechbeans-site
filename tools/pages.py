@@ -53,6 +53,9 @@ def page(path, title, content, parent=None):
         if path == 'studio.html':
             reviews = re.search(r'<details.*?</details>', sections['about'], re.S)[0]
             content = content.replace('@reviews', reviews)
+        if path == 'articles.html':
+            reading = re.search(r'<ul class="reading-list">.*?</ul>', sections['articles'], re.S)[0]
+            content = content.replace('@articles', reading)
         if path in services:
             name, photo, _ = services[path]
             button = f'<button class="cta" data-quote="{name}">Запросить расчёт {arrow}</button>'
@@ -201,9 +204,7 @@ portfolio = portfolio.replace('<div class="projects">', controls + '\n  <div cla
 page('works.html', 'Наши работы', portfolio)
 page('studio.html', 'О студии', '@page')
 page('contacts.html', 'Контакты', '@page')
-page('articles.html', 'Статьи и тесты', primary('articles', 'Статьи и тесты').replace(
-    'href="articles.html"', 'href="https://ledtechbeams.ru/articles"'
-) + sections['smart-optics'] + sections['custom-optics'])
+page('articles.html', 'Статьи и тесты', '@page')
 page('regions.html', 'Работа с регионами', '@page')
 
 road = (site / 'zamena-linz/comparison.html').read_text().replace('src="../', 'src="')
