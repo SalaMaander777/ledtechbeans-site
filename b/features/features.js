@@ -1,5 +1,6 @@
 (() => {
   const feature = document.querySelector('.feature')
+  if (!feature) return
   const copy = feature.querySelector('[data-copy]')
   if (copy) {
     const coordinates = feature.querySelector('input')
