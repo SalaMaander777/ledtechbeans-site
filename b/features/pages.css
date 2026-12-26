@@ -108,3 +108,6 @@
 .shipping .timeline-status { margin-bottom:20px }
 .shipping output { color:var(--accent) }
 .shipping label:has(:checked) { color:#b3cfdf }
+.module-view img { width:100%; aspect-ratio:1.65; object-fit:contain; background:radial-gradient(ellipse,#233446,transparent 70%) }
+.module-view:has(:checked) img+img,.module-view:not(:has(:checked)) img:first-child { display:none }
+.module-view .switch-line { margin-block:18px }

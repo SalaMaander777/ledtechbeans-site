@@ -48,6 +48,8 @@ def page(path, title, content, parent=None):
                        .replace('@address', re.search(r'<address>.*?</address>', contacts)[0])
                        .replace('@hours', re.search(r'<p>.*?</p>', contacts)[0])
                        .replace('@map', re.search(r'<details.*?</details>', contacts, re.S)[0]))
+        if path == 'matrix.html':
+            content = content.replace('@road', road)
         if path in services:
             name, photo, _ = services[path]
             button = f'<button class="cta" data-quote="{name}">Запросить расчёт {arrow}</button>'
@@ -202,11 +204,7 @@ page('articles.html', 'Статьи и тесты', primary('articles', 'Ста�
 page('regions.html', 'Работа с регионами', '@page')
 
 road = (site / 'zamena-linz/comparison.html').read_text().replace('src="../', 'src="')
-page('matrix.html', 'MATRIX BI-LED', intro('MATRIX BI-LED',
-    '<p>Собственный модуль студии для ближнего и дальнего света. Линза формирует пучок света, а шторка переключает режимы. Для адаптивной оптики подбираем крепление под штатный механизм.</p>',
-    '<img src="matrix-open.webp" alt="Схема модуля в разобранном виде">',
-    link('shop.html', 'Выбрать комплект') + link('works.html', 'Примеры установки')
-) + road + sections['smart-optics'] + sections['works'])
+page('matrix.html', 'MATRIX BI-LED', '@page')
 
 page('shop.html', 'Магазин', intro('Магазин',
     '<p>Комплекты MATRIX BI-LED для самостоятельной установки или установки в студии. Перед заказом уточните у мастера совместимость с вашими фарами и наличие модулей.</p>',
