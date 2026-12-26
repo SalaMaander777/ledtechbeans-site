@@ -38,6 +38,16 @@ def page(path, title, content, parent=None):
     feature = site / 'features' / path
     if feature.exists() and content == '@page':
         content = feature.read_text().strip()
+        if path == 'contacts.html':
+            contacts = sections['contacts']
+            route = re.search(r'<a [^>]*rtext=.*?</a>', contacts, re.S)[0]
+            coordinates = re.search(r'rtext=~([\d.]+)%2C([\d.]+)', route)
+            content = (content.replace('@route', route)
+                       .replace('@coordinates', ', '.join(coordinates.groups()))
+                       .replace('@channels', re.search(r'<a href="tel:.*?</a>\s*<a href="mailto:.*?</a>', contacts, re.S)[0])
+                       .replace('@address', re.search(r'<address>.*?</address>', contacts)[0])
+                       .replace('@hours', re.search(r'<p>.*?</p>', contacts)[0])
+                       .replace('@map', re.search(r'<details.*?</details>', contacts, re.S)[0]))
         if path in services:
             name, photo, _ = services[path]
             button = f'<button class="cta" data-quote="{name}">Запросить расчёт {arrow}</button>'
@@ -111,14 +121,7 @@ for path, (name, photo, description) in services.items():
         template = (site / 'zamena-linz/service.html').read_text()
         page(path, name, template.replace('@service', name).rstrip(), 'services.html')
         continue
-    if path in {'ystanovka-linz.html', 'polirovka.html', 'remont.html', 'led.html', 'zapotevanie.html', 'pokraska.html', 'bronirovanie.html'}:
-        page(path, name, '@page', 'services.html')
-        continue
-    actions = f'<button class="cta" data-quote="{name}">Запросить расчёт {arrow}</button>'
-    actions += link('services.html', 'Все услуги')
-    if path == 'polirovka.html':
-        actions += link('works.html?service=polirovka', 'Примеры работ')
-    page(path, name, intro(name, description, photo, actions) + sections['questions'], 'services.html')
+    page(path, name, '@page', 'services.html')
 
 catalog = (site / 'services/scene.html').read_text()
 for i, (path, (name, _, _)) in enumerate(services.items()):
@@ -192,7 +195,7 @@ portfolio = re.sub(r'<article class="project">\s*(<a .*?</a>)\s*(<h3>.*?)\s*</ar
 portfolio = portfolio.replace('<div class="projects">', controls + '\n  <div class="portfolio">')
 page('works.html', 'Наши работы', portfolio)
 page('studio.html', 'О студии', primary('about', 'О студии') + sections['custom-optics'] + sections['regions'])
-page('contacts.html', 'Контакты', primary('contacts', 'Контакты'))
+page('contacts.html', 'Контакты', '@page')
 page('articles.html', 'Статьи и тесты', primary('articles', 'Статьи и тесты').replace(
     'href="articles.html"', 'href="https://ledtechbeams.ru/articles"'
 ) + sections['smart-optics'] + sections['custom-optics'])

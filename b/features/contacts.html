@@ -1,10 +1,18 @@
-<section class="wrap feature directions">
+<section id="feature" class="wrap feature workshop directions">
   <div>
-    <h2>Как найти въезд</h2>
-    <p>Если навигатор просит точку на карте, скопируйте координаты студии. Можно также передать их водителю.</p>
+    <h1>Контакты</h1>
+    @channels
+    <h2>Часы работы</h2>
+    @hours
+    <button class="cta" data-quote>Запросить расчёт <svg><use href="#ne"/></svg></button>
   </div>
-  <div>
-    <label>Координаты для навигатора<input class="route-note" readonly value="@coordinates" aria-label="Координаты студии"></label>
-    <button class="feature-button" data-copy>Скопировать координаты</button>
-  </div>
+  <figure>
+    <img src="../assets/studio.webp" alt="Вход в студию с оранжевой подсветкой">
+    <figcaption>@address
+      @route
+    </figcaption>
+    <label>Координаты для навигатора<input class="route-note" readonly value="@coordinates"></label>
+    <button class="feature-button" data-copy aria-live="polite">Скопировать координаты</button>
+  </figure>
+  @map
 </section>

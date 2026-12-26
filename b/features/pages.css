@@ -95,3 +95,10 @@
  .inner .clarity { gap:8px }
  .clarity label { margin-top:6px }
 }
+.directions figure img { width:100%; aspect-ratio:1.95; object-fit:cover; border-radius:16px }
+.directions address { font-style:normal; color:white; font-size:20px }
+.directions .number { display:flex; font-size:clamp(24px,3vw,56px); margin-top:24px }
+.directions h2 { font-size:24px; margin:32px 0 8px }
+.directions label { display:block; margin-top:18px }
+.directions .route-note { margin-top:6px }
+.directions .studio-map {width:100%}
