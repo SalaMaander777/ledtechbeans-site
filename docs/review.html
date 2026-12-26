@@ -44,10 +44,16 @@
   const pages = document.querySelector('select')
   function preview() {
     const path = '../b/' + pages.value
-    document.querySelector('iframe').src = path
+    document.querySelector('iframe').contentWindow.location.replace(new URL(path, location.href).href)
     document.querySelector('a').href = path
   }
-  pages.onchange = preview
-  preview()
+  function restorePage() {
+    const selected = Array.from(pages.options).find(option => option.value === location.hash.slice(1))
+    pages.value = (selected || pages.options[0]).value
+    preview()
+  }
+  pages.onchange = () => { location.hash = pages.value }
+  window.addEventListener('hashchange', restorePage)
+  restorePage()
 </script>
 </html>

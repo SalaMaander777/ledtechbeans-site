@@ -59,7 +59,7 @@
   <div>
     <a class="return" href="services.html">← Все услуги</a>
     <h1>Установка линзованных модулей в рефлекторную фару</h1>
-    <p>Если за стеклом видны лампа и открытый отражатель, а круглой линзы нет, сюда можно подобрать модуль со своей оптикой.</p>
+    <p>Если за стеклом видны лампа и открытый отражатель, а круглой линзы нет, мастер проверит, какой модуль поместится в фару. Переключите свет на схеме, чтобы увидеть работу шторки.</p>
     <button class="cta" data-quote="Установка линзованных модулей в рефлекторную фару">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button>
   </div>
   <figure>
@@ -69,21 +69,20 @@
     </div>
     <svg class="ray-path" viewBox="0 0 620 312" role="img" aria-label="Схема модуля в разрезе. Отражатель направляет свет к шторке, линза проецирует пучок вперёд.">
       <defs>
-        <linearGradient id="beam"><stop stop-color="#fff"/><stop offset="1" stop-color="#91cbff" stop-opacity=".18"/></linearGradient>
+        <linearGradient id="module-beam"><stop stop-color="#fff"/><stop offset="1" stop-color="#91cbff" stop-opacity=".18"/></linearGradient>
         <linearGradient id="glass"><stop stop-color="#f5fcff"/><stop offset=".22" stop-color="#789fcb" stop-opacity=".5"/><stop offset=".76" stop-color="#c3eaff" stop-opacity=".3"/><stop offset="1" stop-color="#fff"/></linearGradient>
         <radialGradient id="spark"><stop stop-color="white"/><stop offset="1" stop-color="#91caff" stop-opacity="0"/></radialGradient>
       </defs>
       <path d="M12 142H620" stroke="#85a3bb" stroke-dasharray="5 8"/>
-      <path d="M172 62C-28 24 -28 260 172 222" stroke="url(#glass)" stroke-width="10"/>
+      <path d="M172 62Q102 46 72 82Q22 142 72 202Q102 238 172 222" stroke="url(#glass)" stroke-width="10"/>
       <g class="trace">
-        <path fill="url(#beam)" d="M96 142 72 202 246 110 364 55 620 142 620 236 364 142 246 142 72 202Z"/>
-        <path fill="url(#beam)" opacity=".55" d="M96 142 72 82 246 142V178L72 82Z"/>
+        <path fill="url(#module-beam)" d="M72 202 246 110 364 55 620 142 620 236 364 142 246 142Z"/>
+        <path fill="url(#module-beam)" opacity=".55" d="M72 82 246 142V178Z"/>
         <path stroke="#dcf2ff" d="M96 142 72 202 246 110 364 55 620 142M96 142 72 82 246 172"/>
         <g class="far-light">
-          <path fill="url(#beam)" d="M246 142 364 142 620 48 620 133 364 216 246 178Z"/>
+          <path fill="url(#module-beam)" d="M246 142 364 142 620 48 620 133 364 216 246 178Z"/>
           <path stroke="#dcf2ff" d="M246 172 364 216 620 133M246 172 364 142 620 48"/>
         </g>
-        <path fill="url(#beam)" opacity=".6" d="M246 110 364 142 620 236 620 142 364 142Z"/>
         <path stroke="#fff" d="M246 110 364 142 620 236M246 142H620"/>
       </g>
       <circle cx="96" cy="142" r="48" fill="url(#spark)"/><circle cx="96" cy="142" r="10" fill="white"/>
