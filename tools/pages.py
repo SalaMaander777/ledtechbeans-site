@@ -62,6 +62,8 @@ def page(path, title, content, parent=None):
         if path == 'ystanovka-linz.html':
             for block in ('shutter', 'mounting', 'estimate'):
                 content = content.replace('@' + block, (site / f'installation/{block}.html').read_text().rstrip())
+        if path == 'pokraska.html':
+            content = content.replace('@paint-hero', (site / 'paint/hero.html').read_text().rstrip())
         if path in services:
             name, photo = services[path]
             button = f'<button class="cta" data-quote="{name}">Запросить расчёт {arrow}</button>'
@@ -70,6 +72,8 @@ def page(path, title, content, parent=None):
   <link rel="stylesheet" href="features/pages.css">
   <script defer src="features/features.js"></script>
 </head>""")
+    if path == 'pokraska.html':
+        start = start.replace('</head>', '  <link rel="stylesheet" href="paint/hero.css">\n</head>')
     if path == 'bronirovanie.html':
         start = start.replace('</head>', '''  <link rel="stylesheet" href="film/hero.css">
   <link rel="stylesheet" href="film/preparation.css">
@@ -111,12 +115,6 @@ def page(path, title, content, parent=None):
     assert document.count('<h1') == 1, path
     assert 'noindex,nofollow' in document, path
     (site / path).write_text(document)
-    if path == 'pokraska.html':
-        hero = (site / 'paint/hero.html').read_text().strip()
-        hero = hero.replace('@service', name).replace('@quote', button)
-        preview = document.replace(content.split('</section>', 1)[0] + '</section>', hero)
-        preview = preview.replace('</head>', '  <link rel="stylesheet" href="paint/hero.css">\n</head>')
-        (site / 'paint-preview.html').write_text(preview)
 
 
 def link(path, label):

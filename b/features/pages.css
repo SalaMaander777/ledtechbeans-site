@@ -16,7 +16,7 @@
 .focus-demo:has([value=far]:checked) .near-caption,
 .focus-demo:not(:has([value=far]:checked)) .far-caption { display:none }
 @media(prefers-reduced-motion:no-preference){
-  .shutter,.far-light,.mask-colors path { transition:transform .35s,opacity .35s,fill .35s }
+  .shutter,.far-light { transition:transform .35s,opacity .35s,fill .35s }
   .ray-path.tracing .trace { animation:trace 1.2s ease-out }
   @keyframes trace { from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)} }
 }
@@ -42,16 +42,6 @@
   .modes label { padding:0 13px }
 }
 @media(scripting:none){ .workshop .cta,.estimate .cta {display:none} }
-.mask-colors .swatches label { gap:10px }
-.mask-colors .swatches input { appearance:none; border-radius:50%; width:24px; height:24px; border:2px solid #91a4b9; background:#d2d7de }
-.mask-colors input[value=graphite] { background:#495565 }
-.mask-colors input[value=black] { background:#05070a }
-.mask-colors input:checked { outline:2px solid var(--accent); outline-offset:3px }
-.mask-colors input:focus-visible { box-shadow:0 0 0 7px #70bdff }
-@media(min-width:801px){
- .inner .mask-colors { grid-template-columns:1.3fr 1fr }
- .mask-colors .lamp-sketch { grid-area:1/1 }
-}
 .seal details p { margin:0 0 12px }
 .seal .cta { margin-top:22px }
 @media(max-width:800px){

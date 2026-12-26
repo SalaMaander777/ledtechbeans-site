@@ -50,9 +50,6 @@
 }
 .lamp-sketch img { width: 100%; mix-blend-mode: screen }
 .lamp-sketch svg { position: absolute; inset: 0; width: 100%; height: 100% }
-.mask-colors path { fill: #d2d7de; stroke: #979faa }
-.mask-colors:has([value=graphite]:checked) path { fill: #495565; stroke: #253041 }
-.mask-colors:has([value=black]:checked) path { fill: #05070a; stroke: #070809 }
 .seal summary { font-size: 17px; padding-block: 14px }
 .seal-point {
   position: absolute;
