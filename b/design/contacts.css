@@ -1,0 +1,26 @@
+.directions .facade { position:relative; overflow:hidden; border-radius:16px }
+.directions .facade img { aspect-ratio:1.75; object-position:center; border-radius:0; transform-origin:52% 53% }
+.facade>svg { width:100%; height:auto; position:absolute; left:0; top:50%; translate:0 -50%; stroke:#ffedbd; stroke-width:5; filter:drop-shadow(0 0 7px #ff8900); pointer-events:none }
+.facade button { position:absolute; color:#fff; z-index:1; bottom:14px; right:14px; display:flex; align-items:center; gap:10px; background:#090c10e6; padding:0 16px; min-height:44px; border-radius:32px }
+.facade button svg { color:var(--accent) }
+.facade:has([aria-pressed=true]) img { transform:scale(1.65) }
+.facade:has([aria-pressed=true])>svg,.facade [aria-pressed=true] path:last-child { opacity:0 }
+.directions figcaption,.geo-line { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px 20px }
+.directions figcaption { margin-top:24px; border-bottom:1px solid var(--line); padding-bottom:14px }
+.directions .text-link { margin:0 }
+.directions address { font-size:clamp(17px,1.3vw,22px) }
+.directions .route-note { width:233px; max-width:100%; padding-left:0; border:0; background:transparent; margin:0; font-variant-numeric:tabular-nums }
+.directions label { color:var(--dim); font-size:14px; cursor:text }
+.directions .number { font-weight:650; letter-spacing:-.04em }
+@media (max-width:800px) {
+  .directions .number { margin-top:10px }
+  .directions h2 { margin-top:16px }
+  .directions .facade img { aspect-ratio:1.56 }
+  .facade button { right:10px; bottom:10px; font-size:14px; padding:0 12px }
+  .geo-line { gap:0 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .facade img { transition:transform .68s var(--curve) }
+  .facade>svg { stroke-dasharray:1; animation:door-trace 1.25s ease both }
+  @keyframes door-trace { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+}
