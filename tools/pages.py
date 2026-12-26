@@ -50,6 +50,9 @@ def page(path, title, content, parent=None):
                        .replace('@map', re.search(r'<details.*?</details>', contacts, re.S)[0]))
         if path == 'matrix.html':
             content = content.replace('@road', road)
+        if path == 'studio.html':
+            reviews = re.search(r'<details.*?</details>', sections['about'], re.S)[0]
+            content = content.replace('@reviews', reviews)
         if path in services:
             name, photo, _ = services[path]
             button = f'<button class="cta" data-quote="{name}">Запросить расчёт {arrow}</button>'
@@ -196,7 +199,7 @@ portfolio = re.sub(r'<a class="project-photo frame".*?</a>', comparison, portfol
 portfolio = re.sub(r'<article class="project">\s*(<a .*?</a>)\s*(<h3>.*?)\s*</article>', project_card, portfolio, flags=re.S)
 portfolio = portfolio.replace('<div class="projects">', controls + '\n  <div class="portfolio">')
 page('works.html', 'Наши работы', portfolio)
-page('studio.html', 'О студии', primary('about', 'О студии') + sections['custom-optics'] + sections['regions'])
+page('studio.html', 'О студии', '@page')
 page('contacts.html', 'Контакты', '@page')
 page('articles.html', 'Статьи и тесты', primary('articles', 'Статьи и тесты').replace(
     'href="articles.html"', 'href="https://ledtechbeams.ru/articles"'

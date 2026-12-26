@@ -115,3 +115,6 @@
 .kit label { display:block; margin-block:24px 14px }
 .kit select { margin-top:8px }
 @media(max-width:800px){.kit figure{grid-row:2}.kit figure img{aspect-ratio:1.8}}
+.tour .studio-tour button:hover { border-color:var(--accent); color:var(--accent) }
+.tour .studio-tour figcaption { text-align:center }
+.tour+.process img { margin:0; aspect-ratio:auto }
