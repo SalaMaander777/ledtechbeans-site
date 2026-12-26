@@ -25,6 +25,7 @@
     }
   </style></noscript>
   <link rel="stylesheet" href="features/features.css">
+  <link rel="stylesheet" href="features/pages.css">
   <script defer src="features/features.js"></script>
 </head>
 <body class="inner">
@@ -54,41 +55,44 @@
   <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
 </div></header>
 <main id="page-start">
-<section class="wrap split page-intro">
-  <div class="copy">
-    <h1>Ремонт фар и ходовых огней</h1>
-    <p>Восстанавливаем корпуса и крепления, меняем повреждённые стёкла и перегоревшие светодиоды.</p>
-          <p class="service-time">Срок — от нескольких часов до нескольких дней.</p>
-    <div class="page-actions"><button class="cta" data-quote="Ремонт фар и ходовых огней">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button><a class="text-link" href="services.html">Все услуги <svg aria-hidden="true"><use href="#ne"/></svg></a></div>
-  </div>
-  <div class="frame"><img src="../assets/repair.webp" style="object-position:47% 54%" alt=""></div>
-</section>
-<section id="feature" class="wrap feature repair-photos">
+<section id="feature" class="wrap feature workshop repair-photos">
   <div>
-    <h2>Какие фото отправить мастеру</h2>
-    <p>Выберите, что повреждено. Подготовьте общий снимок фары и крупные планы из подсказки. Фотографии можно приложить к сообщению в мессенджере.</p>
+    <a class="return" href="services.html">← Все услуги</a>
+    <h1>Ремонт фар и ходовых огней</h1>
+    <p>Выберите повреждение. К общему виду фары добавьте снимки по подсказке. Тип повреждения попадёт в запрос, а фотографии можно прикрепить в переписке.</p>
     <label>Повреждение
-      <select>
+      <select data-preference="Повреждение — ">
         <option>Корпус или крепление</option>
         <option>Стекло</option>
         <option>Ходовые огни</option>
       </select>
     </label>
+    <button class="cta" data-quote="Ремонт фар и ходовых огней">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button>
   </div>
-  <div class="photo-guide">
+  <div class="photo-guide" aria-live="polite">
+    <img class="sample" src="../assets/repair.webp" alt="Мастер осматривает переднюю фару автомобиля">
     <p>Снимите место излома с двух сторон и сохранившийся фрагмент крепления.</p>
     <p>Покажите края трещины и стык стекла с корпусом рядом с повреждением.</p>
     <p>Снимите обе фары с включёнными ДХО, затем крупно участок, который не светится.</p>
   </div>
 </section>
-<section class="wrap split block faq" id="questions">
-  <h2>Частые вопросы</h2>
-  <div class="rows">
-    <details><summary>Как узнать стоимость?</summary><p>Укажите марку, модель, год выпуска и нужную услугу. Мастер рассчитает стоимость с учётом дополнительных работ. Например, перед оклейкой может понадобиться снять старую плёнку или отполировать стекло.</p><button class="text-link" data-quote>Запросить расчёт<svg><use href="#ne"/></svg></button></details>
-    <details><summary>Можно сохранить адаптивный свет?</summary><p>Для ряда систем, включая Hella Intellect второго поколения и Valeo Intellect, у нас есть решения с сохранением штатных функций. Совместимость уточним по вашему автомобилю.</p></details>
-    <details><summary>Что делать, если фары светят тускло?</summary><p>Сначала проверяем стекло и оптику внутри. Если помутнело стекло, может помочь полировка. Если выгорел отражатель, обсудим замену модуля.</p></details>
-    <details><summary>Сколько времени займёт работа?</summary><p>Ориентир — от нескольких часов до нескольких дней. Точный срок зависит от конструкции фар и объёма работ. Мастер уточнит его до записи.</p></details>
-    <details><summary>Какую гарантию даёт студия?</summary><p>На герметичность собранных нами фар даём два года гарантии от запотевания. Условия для конкретных комплектующих уточните у мастера.</p></details>
+<section class="wrap process">
+  <div>
+    <h2>Ремонт или замена детали</h2>
+    <p>Сохраните отколовшиеся фрагменты. По ним мастер сможет оценить форму повреждённой детали.</p>
+    <a href="zapotevanie.html">Если в фару попадает вода ↗</a>
+  </div>
+  <ol>
+    <li><h3>Оцениваем повреждение</h3><p>По фото смотрим, какие части корпуса и креплений сохранились. Если погасла световая линия, уточняем, целиком или частично.</p></li>
+    <li><h3>Проверяем фару</h3><p>На месте мастер проверяет геометрию корпуса или ищет причину отказа ходовых огней. После осмотра можно выбрать между восстановлением и заменой детали.</p></li>
+    <li><h3>Проверяем результат</h3><p>Для корпуса важны посадка фары и состояние швов. Для ходовых огней — работа светодиодов и равномерность линии.</p></li>
+  </ol>
+</section>
+<section class="wrap estimate">
+  <h2>Стоимость и срок</h2>
+  <div>
+    <p>Стоимость зависит от объёма повреждений и необходимых деталей. На срок влияют доступность запчастей и необходимость вскрывать фару. Укажите сторону автомобиля и когда появилась проблема.</p>
+    <button class="cta" data-quote="Ремонт фар и ходовых огней">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button>
   </div>
 </section>
 </main>
