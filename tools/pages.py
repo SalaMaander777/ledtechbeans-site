@@ -64,6 +64,10 @@ def page(path, title, content, parent=None):
   <link rel="stylesheet" href="features/pages.css">
   <script defer src="features/features.js"></script>
 </head>""")
+    if path == 'ystanovka-linz.html':
+        start = start.replace('</head>', '''  <link rel="stylesheet" href="installation/fit.css">
+  <script defer src="installation/fit.js"></script>
+</head>''')
     if path == 'works.html':
         start = start.replace('</head>', '''  <meta name="description" content="Работы студии LEDTECHBEAMS в Звенигороде. Сравните фары и свет до и после замены линз и восстановления стёкол.">
   <link rel="stylesheet" href="works/gallery.css">

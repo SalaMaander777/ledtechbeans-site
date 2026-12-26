@@ -27,6 +27,8 @@
   <link rel="stylesheet" href="features/features.css">
   <link rel="stylesheet" href="features/pages.css">
   <script defer src="features/features.js"></script>
+  <link rel="stylesheet" href="installation/fit.css">
+  <script defer src="installation/fit.js"></script>
 </head>
 <body class="inner">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -55,12 +57,37 @@
   <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
 </div></header>
 <main id="page-start">
-<section id="feature" class="wrap feature workshop focus-demo">
-  <div>
-    <a class="return" href="services.html">← Все услуги</a>
-    <h1>Установка линзованных модулей в рефлекторную фару</h1>
-    <p>Если за стеклом видны лампа и открытый отражатель, а круглой линзы нет, мастер проверит, какой модуль поместится в фару. Переключите свет на схеме, чтобы увидеть работу шторки.</p>
+<section id="installation" class="fitment">
+  <div class="fit-copy">
+    <a class="back-catalog" href="services.html">← Все услуги</a>
+    <h1>Установка линз в&nbsp;рефлекторную фару</h1>
+    <p>Подберём модуль под глубину фары, изготовим крепление, если готовое не подходит, и настроим свет.</p>
     <button class="cta" data-quote="Установка линзованных модулей в рефлекторную фару">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button>
+  </div>
+  <figure>
+    <div class="fitting" role="img" aria-label="Условная установка модуля в правый отражатель фары">
+      <img class="housing" src="services/lamp.webp" width="2000" height="1000" alt="">
+      <div class="mount"></div>
+      <div class="unit"><img src="installation/rotation.webp" alt=""></div>
+      <div class="ignition"></div>
+    </div>
+    <figcaption>
+      <div class="positions" role="group" aria-label="Этап установки">
+        <button aria-pressed="false">Отражатель</button>
+        <button aria-pressed="false">Крепление</button>
+        <button aria-pressed="false">Линза</button>
+        <button aria-pressed="true">Свет</button>
+      </div>
+      <button class="replay" aria-label="Повторить установку" title="Повторить установку">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 1.5 6M4 4v7h7"/></svg>
+      </button>
+    </figcaption>
+  </figure>
+</section>
+<section id="feature" class="wrap feature workshop focus-demo" aria-labelledby="shutter-title">
+  <div>
+    <h2 id="shutter-title">Как работает шторка линзы</h2>
+    <p>Один модуль даёт и ближний, и дальний свет. Переключите режим на схеме и проследите, как меняется путь лучей, когда шторка опускается.</p>
   </div>
   <figure>
     <div class="modes" role="group" aria-label="Режим света">
@@ -99,6 +126,7 @@
 <section class="wrap process">
   <div>
     <h2>Как закрепить модуль в отражателе</h2>
+    <p>Если за стеклом видны лампа и открытый отражатель без круглой линзы, мастер подберёт модуль под конструкцию фары.</p>
     <img src="../assets/niva.webp" style="object-position:68% 53%" alt="">
     <a href="zamena-linz.html">Уже есть линза? Перейти к замене ↗</a>
   </div>

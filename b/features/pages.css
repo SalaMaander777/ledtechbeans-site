@@ -17,7 +17,7 @@
 .focus-demo:not(:has([value=far]:checked)) .far-caption { display:none }
 @media(prefers-reduced-motion:no-preference){
   .shutter,.far-light,.mask-colors path { transition:transform .35s,opacity .35s,fill .35s }
-  .ray-path .trace { animation:trace 1.2s ease-out }
+  .ray-path.tracing .trace { animation:trace 1.2s ease-out }
   @keyframes trace { from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)} }
 }
 .process,.estimate { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:4vw; padding-block:clamp(40px,5vw,90px); border-top:1px solid var(--line) }

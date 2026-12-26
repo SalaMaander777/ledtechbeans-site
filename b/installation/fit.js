@@ -63,4 +63,12 @@
   }
   reduced.onchange = () => { manual = false; configure() }
   configure()
+
+  const diagram = document.querySelector('.ray-path')
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < .35) return
+    if (!reduced.matches) diagram.classList.add('tracing')
+    observer.disconnect()
+  }, {threshold: .35})
+  observer.observe(diagram)
 })()
