@@ -1,0 +1,53 @@
+.inner .optical {display:block;padding-block:clamp(35px,4.2vw,80px);scroll-margin-top:0}
+.opt-head,.beam-choice,.beam-choice label,.opt-stage,.opt-note {display:flex;align-items:center}
+.opt-head,.opt-note {justify-content:space-between;gap:24px}
+.opt-head h2 {margin:0;letter-spacing:-.045em}
+.beam-choice {padding:5px;gap:3px;border-radius:40px;background:#111c29;border:1px solid #374351}
+.beam-choice label {position:relative;margin:0;gap:9px;justify-content:center;border-radius:32px;min-height:46px;padding:0 20px;font-weight:650;color:#cfdbed}
+.beam-choice label:has(:checked) {background:#edf6ff;color:#0b1929}
+.beam-choice label:has(:focus-visible) {outline:2px solid var(--accent);outline-offset:3px}
+.beam-choice svg {width:25px;height:24px}
+.optical .beam-choice input {position:absolute;opacity:0;inset:0;width:100%;height:100%}
+.opt-stage {margin-block:clamp(24px,3vw,52px);background:radial-gradient(ellipse at 35% 43%,#14243b,transparent 56%);align-items:stretch}
+.section-view {width:64%}
+.optical .ray-path {display:block;aspect-ratio:auto;width:100%;height:auto;stroke:none;stroke-width:1.5;background:none;border-radius:0;mask-image:linear-gradient(90deg,black 80%,transparent)}
+.wall {width:36%;position:relative;text-align:center;display:flex;align-items:center;justify-content:center}
+.projection {width:100%;position:relative;aspect-ratio:1.87;transform:translateY(-6%);border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at center,#29384e,#101a28 90%);box-shadow:inset 0 0 0 1px #7487a32e}
+.projection div {position:absolute;inset:0}
+.low-field {background:radial-gradient(ellipse 58% 29% at 53% 52%,#fff 4%,#f0faff 23%,#ccedffb5 48%,#b1d7ff42 77%,transparent),radial-gradient(ellipse 65% 54% at 51% 49%,#88cbffb3,transparent);clip-path:polygon(0 50%,47% 50%,53% 43%,100% 43%,100% 100%,0 100%);}
+.high-field {background:radial-gradient(ellipse 34% 46% at 52% 46%,white 8%,#fcffff 23%,#caecffbf 45%,#93ccff44 71%,transparent),radial-gradient(ellipse 66% 52% at 51% 51%,#e2f6ff,#88cfff77 55%,transparent);mix-blend-mode:screen}
+.wall-grid {background:linear-gradient(#07182d30 1px,transparent 1px) center/10% 16.6667%, linear-gradient(90deg,#07182d30 1px,transparent 1px) center/10% 16.6667%;box-shadow:inset 0 0 36px #060b135c}
+.wall-grid::after,.wall-grid::before {content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:94%;border-top:1px dashed #0c243e88}
+.wall-grid::before {width:0;height:86%;border-left:1px dashed #0c243e88}
+.wall figcaption {position:absolute;bottom:4%;font-size:clamp(15px,1.65vw,28px);color:#dbe9f9}
+.opt-note {border-top:1px solid var(--line);padding-top:22px}
+.opt-note p {margin:0;max-width:68ch}
+.opt-note strong {color:white}
+.opt-note small {color:#9dafc0;max-width:26ch;line-height:1.6;font-size:14px}
+.optical:not(:has([value=far]:checked)) :is(.extra-light,.high-field) {opacity:0}
+.optical:has([value=far]:checked) .moving-blade {transform:translateY(41px)}
+.optical:has([value=far]:checked) .low-note,.optical:not(:has([value=far]:checked)) .high-note {display:none}
+@media(prefers-reduced-motion:no-preference){
+ .moving-blade {transition:transform .46s cubic-bezier(.33,0,.2,1)}
+ .high-field,.extra-light {transition:opacity .32s ease-out}
+ .optical:has([value=far]:checked) :is(.high-field,.extra-light){transition-delay:.1s}
+}
+@media(max-width:850px){
+ .opt-head,.opt-note {flex-direction:column;align-items:stretch;gap:16px}
+ .beam-choice {align-self:flex-start}
+ .opt-note small {max-width:none}
+}
+@media(max-width:700px){
+ .opt-stage {display:block;background:none;margin:18px 0}
+ .section-view {width:100%;background:radial-gradient(ellipse,#182b42,transparent 71%)}
+ .optical .ray-path {width:100%;margin-left:0;mask-image:linear-gradient(90deg,black 80%,transparent)}
+ .optical .ray-path text {font-size:29px}
+ .wall {width:100%;margin-top:20px;display:block}
+ .wall figcaption {position:static;font-size:14px;margin-top:6px}
+ .projection {transform:none;aspect-ratio:2.7}
+ .beam-choice {align-self:stretch}
+ .beam-choice label {flex:1;font-size:14px;gap:6px;padding:0 4px}
+ .opt-note {padding-top:16px;gap:9px}
+ .opt-note p {font-size:15px}
+ .opt-note small {font-size:12px}
+}
