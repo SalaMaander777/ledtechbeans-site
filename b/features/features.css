@@ -41,7 +41,7 @@
 .swatches { border: 0; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 0 16px }
 .swatches legend { font-weight: 700; margin-bottom: 6px }
 .swatches label, .switch-line { display: flex; align-items: center; gap: 8px; min-height: 44px }
-.ray-path, .layers, .lamp-sketch {
+.ray-path, .lamp-sketch {
   position: relative;
   aspect-ratio: 2;
   background: radial-gradient(ellipse at center, #21364f, #070b10 76%);
@@ -50,14 +50,6 @@
 }
 .lamp-sketch img { width: 100%; mix-blend-mode: screen }
 .lamp-sketch svg { position: absolute; inset: 0; width: 100%; height: 100% }
-.layers { display: grid; place-content: center; text-align: center; gap: 10px }
-.layers div { padding: 8px 3vw; border-radius: 9px; font-size: clamp(14px, 1.3vw, 22px) }
-.grit { color: #ffbf6a }
-.grit::after { display: block; content: '↓   ↓   ↓   ↓   ↓'; white-space: pre }
-.film-layer { background: #b2ddff26; border: 1px solid #a8d1f5 }
-.glass-layer { background: linear-gradient(#b5d7f2, #6089a5); color: #060b11 }
-.protection:not(:has(:checked)) .film-layer { opacity: 0 }
-.protection:not(:has(:checked)) .grit { transform: translateY(60%) }
 .mask-colors path { fill: #d2d7de; stroke: #979faa }
 .mask-colors:has([value=graphite]:checked) path { fill: #495565; stroke: #253041 }
 .mask-colors:has([value=black]:checked) path { fill: #05070a; stroke: #070809 }
@@ -96,7 +88,7 @@
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .feature .film-layer, .feature .grit, .seal-point, .running path { transition: opacity .3s, transform .44s ease-out }
+  .seal-point, .running path { transition: opacity .3s, transform .44s ease-out }
 }
 @media (max-width: 800px) {
   .feature { grid-template-columns: minmax(0, 1fr); gap: 22px }

@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="features/features.css">
   <link rel="stylesheet" href="features/pages.css">
   <script defer src="features/features.js"></script>
+  <link rel="stylesheet" href="film/hero.css">
 </head>
 <body class="inner">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -55,21 +56,104 @@
   <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
 </div></header>
 <main id="page-start">
-<section id="feature" class="wrap feature workshop protection">
-  <div>
-    <a class="return" href="services.html">← Все услуги</a>
-    <h1>Защита фар полиуретановой пленкой</h1>
-    <p>Прозрачная плёнка принимает на себя следы песка и мелких камней. Снимите слой на схеме и посмотрите, какая поверхность останется открытой.</p>
+<section id="feature" class="film-demo">
+  <div class="film-copy">
+    <a href="services.html">← Все услуги</a>
+    <h1>Защита фар полиуретановой плёнкой</h1>
+    <p>Прозрачная плёнка принимает на себя следы песка и мелких камней. Сравните поверхность фары с защитой и без неё.</p>
     <button class="cta" data-quote="Защита фар полиуретановой пленкой">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button>
-    <label class="switch-line"><input type="checkbox" checked> Показать защитный слой</label>
   </div>
-  <div class="layers">
-    <div class="grit">Песок</div>
-    <div class="film-layer">Полиуретановая плёнка</div>
-    <div class="glass-layer">Стекло фары</div>
-  </div>
+  <figure>
+    <div class="film-scene">
+      <img src="services/lamp.webp" alt="" width="2000" height="1000">
+      <svg viewBox="0 0 1000 620" aria-hidden="true">
+        <defs>
+          <clipPath id="shield">
+            <path d="M21 127 Q36 76 157 76 C393 77 667 171 976 191 Q832 349 720 354 C542 382 183 400 105 351 Q44 302 21 127Z"/>
+          </clipPath>
+          <linearGradient id="skin" x2="1" y2=".25">
+            <stop stop-color="#bceaff" stop-opacity=".42"/><stop offset=".2" stop-color="#63c1ff" stop-opacity=".07"/>
+            <stop offset=".55" stop-color="#86ccff" stop-opacity=".22"/><stop offset=".62" stop-color="#dcf8ff" stop-opacity=".45"/>
+            <stop offset=".72" stop-color="#9edfff" stop-opacity=".12"/><stop offset="1" stop-color="#e1f7ff" stop-opacity=".25"/>
+          </linearGradient>
+          <linearGradient id="curl" x1="0" y1=".7" x2="1" y2=".24">
+            <stop stop-color="#174363" stop-opacity=".55"/><stop offset=".16" stop-color="#93cffe" stop-opacity=".8"/>
+            <stop offset=".22" stop-color="#f0fbff"/><stop offset=".3" stop-color="#a3c7ed" stop-opacity=".55"/>
+            <stop offset=".68" stop-color="#518bc2" stop-opacity=".22"/><stop offset=".96" stop-color="#e0f7ff" stop-opacity=".61"/>
+            <stop offset="1" stop-color="#fff"/>
+          </linearGradient>
+          <linearGradient id="pane" x2="0" y2="1">
+            <stop stop-color="#bfdfff"/><stop offset=".1" stop-color="#5b95bd"/><stop offset=".22" stop-color="#1e486b"/>
+            <stop offset=".72" stop-color="#112844"/><stop offset=".94" stop-color="#5182a6"/><stop offset="1" stop-color="#97c5e9"/>
+          </linearGradient>
+          <linearGradient id="poly" x2=".08" y2="1">
+            <stop stop-color="#fff7d8"/><stop offset=".16" stop-color="#ffbd59"/>
+            <stop offset=".7" stop-color="#9d511d"/><stop offset="1" stop-color="#ffbc51"/>
+          </linearGradient>
+          <radialGradient id="scope-light" cx=".4" cy=".25" r=".8">
+            <stop stop-color="#233952"/><stop offset="1" stop-color="#050e19"/>
+          </radialGradient>
+          <clipPath id="scope"><circle r="152"/></clipPath>
+          <g id="sand">
+            <path d="M-5 2-2-6 4-4 6 2 0 6Z" fill="#ffa936"/>
+            <path d="M-5 2-2-6 4-4 0 2Z" fill="#ffe2ae"/>
+            <path d="M-5 2 0 2 6 2 0 6Z" fill="#b65912"/>
+          </g>
+          <g id="dust">
+            <use href="#sand" x="-105" y="-54"/><use href="#sand" x="-53" y="-83"/>
+            <use href="#sand" x="-28" y="-34"/><use href="#sand" x="33" y="-60"/>
+            <use href="#sand" x="81" y="-101"/><use href="#sand" x="92" y="-36"/>
+            <path stroke="#ffc474" opacity=".65" stroke-width="2" d="M-114-74l5 11M-66-108l9 16M-46-66l13 23M16-92l12 23M70-122l6 12M78-66l10 21"/>
+            <path stroke="#ffdfae" stroke-width="5" d="M-85-32h1M-19-95h1M0-55h1M57-82h1M45-29h1M113-64h1M-76-62h1"/>
+          </g>
+          <path id="damage" d="M-165 17Q-123 6-90 4l8 6 5-7L-34 0l7 4 4-5L5-2l8 10 7-11 53 2 8 6 5-5Q133 1 165 9"/>
+        </defs>
+        <g clip-path="url(#shield)" transform="translate(0 30)">
+          <g class="film-sheet">
+            <path d="M-1050-50H910Q802 154 722 472H-1050Z" fill="url(#skin)" stroke="#d5f4ff" stroke-width="4"/>
+            <path d="M805 180Q770 264 755 342Q791 241 880 190Z" fill="url(#curl)" stroke="#d5f4ff" stroke-width="2"/>
+          </g>
+        </g>
+        <g class="film-lift">
+          <path d="M755 372Q779 258 805 210Q881 200 945 102Q922 250 755 372Z" fill="url(#curl)" stroke="#c0ecff" stroke-width="2"/>
+          <path d="M755 372Q850 217 945 102" stroke="#f4fbff" opacity=".65"/>
+        </g>
+        <path d="M493 278L580 455H688" stroke="#c8e5ff" stroke-width="2"/>
+        <circle cx="493" cy="278" r="17" stroke="#fff" stroke-width="2"/>
+        <circle cx="493" cy="278" r="7" fill="#ffae40"/>
+        <g transform="translate(800 445)">
+          <circle r="160" fill="#08131f" stroke="#7ea3c4" stroke-width="2"/>
+          <g clip-path="url(#scope)">
+            <circle r="152" fill="url(#scope-light)"/>
+            <path d="M-165 17Q-10-10 165 9V96Q4 79-165 105Z" fill="url(#pane)"/>
+            <path d="M-165 17Q-10-10 165 9" stroke="#e1f7ff" stroke-width="3"/>
+            <g class="film-coat">
+              <path d="M-165 17Q-10-10 165 9V-18Q-10-37-165-10Z" fill="url(#poly)"/>
+            </g>
+            <g class="film-impact">
+              <use href="#dust"/>
+              <use href="#damage" stroke="#0c1b29" stroke-width="7"/>
+              <use href="#damage" stroke="#fff5d7" stroke-width="3"/>
+            </g>
+            <text text-anchor="middle" y="58" fill="#eff8ff" font-size="33" font-weight="650">Стекло</text>
+          </g>
+        </g>
+      </svg>
+      <div class="film-note" aria-live="polite">
+        <span class="protected">Следы песка<br>на плёнке</span>
+        <span class="exposed">Следы песка<br>на стекле</span>
+      </div>
+    </div>
+    <figcaption>
+      <div class="film-choice" role="group" aria-label="Сравнить поверхность фары">
+        <label><input type="radio" name="shield" checked>С плёнкой</label>
+        <label><input type="radio" name="shield">Без плёнки</label>
+      </div>
+      <small>Условная схема, слои показаны в увеличении</small>
+    </figcaption>
+  </figure>
 </section>
-<section class="wrap process">
+<section id="preparation" class="wrap process">
   <div>
     <h2>Что под плёнкой</h2>
     <img src="../assets/lexus.webp" style="object-position:68% 44%" alt="">
@@ -81,7 +165,7 @@
     <li><h3>Оклейка</h3><p>Подгоняем материал по форме фары, разглаживаем плёнку и проверяем прилегание по краям.</p></li>
   </ol>
 </section>
-<section class="wrap estimate">
+<section id="estimate" class="wrap estimate">
   <h2>Стоимость и срок</h2>
   <div>
     <p>Для расчёта укажите автомобиль и напишите, есть ли сейчас плёнка. Цена зависит от площади и формы стекла, выбранного материала и подготовки. Снятие старой плёнки или полировка потребуют дополнительного времени.</p>

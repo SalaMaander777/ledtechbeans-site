@@ -42,15 +42,6 @@
   .modes label { padding:0 13px }
 }
 @media(scripting:none){ .workshop .cta,.estimate .cta {display:none} }
-.protection .layers { aspect-ratio:auto; min-height:300px; padding:36px 0; perspective:650px; gap:14px }
-.protection .layers div { transform:rotateX(32deg) skewX(-12deg); padding:14px 4vw }
-.protection .glass-layer { box-shadow:0 8px #426584,0 15px #223852 }
-.protection .film-layer { background:linear-gradient(115deg,#79ccff33,#c6ebff66,#5d9bcb22); box-shadow:0 4px #95caff66 }
-.protection:not(:has(:checked)) .film-layer { transform:translate(28%, -25%) rotate(10deg) }
-.protection:not(:has(:checked)) .grit { transform:translateY(94%) }
-.protection .switch-line { margin-top:18px }
-.protection .grit { color:#ffbd63 }
-@media(min-width:901px){.protection .layers{min-height:420px}}
 .mask-colors .swatches label { gap:10px }
 .mask-colors .swatches input { appearance:none; border-radius:50%; width:24px; height:24px; border:2px solid #91a4b9; background:#d2d7de }
 .mask-colors input[value=graphite] { background:#495565 }
