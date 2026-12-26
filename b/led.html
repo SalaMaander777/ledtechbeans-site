@@ -25,6 +25,7 @@
     }
   </style></noscript>
   <link rel="stylesheet" href="features/features.css">
+  <link rel="stylesheet" href="features/pages.css">
   <script defer src="features/features.js"></script>
 </head>
 <body class="inner">
@@ -54,42 +55,44 @@
   <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
 </div></header>
 <main id="page-start">
-<section class="wrap split page-intro">
-  <div class="copy">
-    <h1>Установка светодиодных ходовых огней</h1>
-    <p>Подбираем ходовые огни и схему подключения под электрику автомобиля.</p>
-          <p class="service-time">Срок — от нескольких часов до нескольких дней.</p>
-    <div class="page-actions"><button class="cta" data-quote="Установка светодиодных ходовых огней">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button><a class="text-link" href="services.html">Все услуги <svg aria-hidden="true"><use href="#ne"/></svg></a></div>
-  </div>
-  <div class="frame"><img src="../assets/bmw.webp" style="object-position:58% 50%" alt=""></div>
-</section>
-<section id="feature" class="wrap feature running">
+<section id="feature" class="wrap feature workshop running">
   <div>
-    <h2>Линия ходовых огней</h2>
-    <p>Сравните варианты расположения ДХО на эскизе. Форму и способ подключения подбираем по конструкции вашей фары.</p>
-    <fieldset class="swatches">
-      <legend>Вариант подсветки</legend>
+    <a class="return" href="services.html">← Все услуги</a>
+    <h1>Установка светодиодных ходовых огней</h1>
+    <p>Примерьте линию дневных ходовых огней на фаре. Отключите подсветку, чтобы увидеть исходную форму. Положение на эскизе можно передать мастеру.</p>
+    <fieldset class="swatches" data-preference="Расположение ДХО — ">
+      <legend>Расположение огней</legend>
       <label><input name="line" type="radio" value="low" checked>Снизу</label>
       <label><input name="line" type="radio" value="high">Сверху</label>
       <label><input name="line" type="radio" value="off">Выключить</label>
     </fieldset>
+    <button class="cta" data-quote="Установка светодиодных ходовых огней">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button>
   </div>
   <div class="lamp-sketch">
-    <img src="services/lamp.webp" alt="Расположение ходовых огней на фаре" loading="lazy">
+    <img src="services/lamp.webp" alt="Расположение ходовых огней на фаре">
     <svg viewBox="0 0 1000 500" aria-hidden="true">
       <path d="M94 224 Q163 339 193 341 L429 353 Q467 352 510 330 L716 320 Q756 319 875 244"/>
       <path d="M74 138 Q109 74 270 97 Q580 148 932 202"/>
     </svg>
   </div>
 </section>
-<section class="wrap split block faq" id="questions">
-  <h2>Частые вопросы</h2>
-  <div class="rows">
-    <details><summary>Как узнать стоимость?</summary><p>Укажите марку, модель, год выпуска и нужную услугу. Мастер рассчитает стоимость с учётом дополнительных работ. Например, перед оклейкой может понадобиться снять старую плёнку или отполировать стекло.</p><button class="text-link" data-quote>Запросить расчёт<svg><use href="#ne"/></svg></button></details>
-    <details><summary>Можно сохранить адаптивный свет?</summary><p>Для ряда систем, включая Hella Intellect второго поколения и Valeo Intellect, у нас есть решения с сохранением штатных функций. Совместимость уточним по вашему автомобилю.</p></details>
-    <details><summary>Что делать, если фары светят тускло?</summary><p>Сначала проверяем стекло и оптику внутри. Если помутнело стекло, может помочь полировка. Если выгорел отражатель, обсудим замену модуля.</p></details>
-    <details><summary>Сколько времени займёт работа?</summary><p>Ориентир — от нескольких часов до нескольких дней. Точный срок зависит от конструкции фар и объёма работ. Мастер уточнит его до записи.</p></details>
-    <details><summary>Какую гарантию даёт студия?</summary><p>На герметичность собранных нами фар даём два года гарантии от запотевания. Условия для конкретных комплектующих уточните у мастера.</p></details>
+<section class="wrap process">
+  <div>
+    <h2>Как подобрать линию ДХО</h2>
+    <img src="../assets/bmw.webp" style="object-position:58% 50%" alt="">
+    <a href="remont.html">Штатные ДХО погасли? Перейти к ремонту ↗</a>
+  </div>
+  <ol>
+    <li><h3>Определяем место</h3><p>По фотографии фары обсуждаем форму и длину линии. При примерке проверяем зазор до стекла и место для креплений.</p></li>
+    <li><h3>Проверяем подключение</h3><p>Уточняем, какие огни уже есть и как они включаются. От схемы электрики автомобиля зависит подбор компонентов.</p></li>
+    <li><h3>Собираем и проверяем</h3><p>Закрепляем элементы и подключаем питание. После сборки сверяем работу огней на обеих фарах.</p></li>
+  </ol>
+</section>
+<section class="wrap estimate">
+  <h2>Стоимость и срок</h2>
+  <div>
+    <p>Укажите комплектацию автомобиля и желаемое расположение огней. На цену влияют компоненты и способ крепления. Срок зависит от разборки фар и сложности подключения.</p>
+    <button class="cta" data-quote="Установка светодиодных ходовых огней">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button>
   </div>
 </section>
 </main>

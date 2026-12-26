@@ -70,3 +70,10 @@
  .inner .seal { gap:6px }
  .seal>div>p { grid-row:3 }
 }
+.running .swatches { margin:0 0 18px }
+.running .lamp-sketch:has(img) { background:radial-gradient(#142435,#020305 72%) }
+@media(max-width:800px){
+ .running>div:first-child { display:contents }
+ .running .lamp-sketch { grid-row:4 }
+ .inner .running { gap:8px }
+}
