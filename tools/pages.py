@@ -36,7 +36,7 @@ def page(path, title, content, parent=None):
     start = re.sub(r'  <(?:meta name="description"|link rel="preload" href="audi).*?\n', '', start)
     start = start.replace('<body>', '<body class="inner">').replace('<header>', '<header class="solid">')
     feature = site / 'features' / path
-    if feature.exists() and content == '@page':
+    if content == '@page':
         content = feature.read_text().strip()
         if path == 'contacts.html':
             contacts = sections['contacts']
@@ -49,6 +49,7 @@ def page(path, title, content, parent=None):
                        .replace('@hours', re.search(r'<p>.*?</p>', contacts)[0])
                        .replace('@map', re.search(r'<details.*?</details>', contacts, re.S)[0]))
         if path == 'matrix.html':
+            road = (site / 'zamena-linz/comparison.html').read_text().replace('src="../', 'src="')
             content = content.replace('@road', road)
         if path == 'studio.html':
             reviews = re.search(r'<details.*?</details>', sections['about'], re.S)[0]
@@ -64,20 +65,6 @@ def page(path, title, content, parent=None):
   <link rel="stylesheet" href="features/pages.css">
   <script defer src="features/features.js"></script>
 </head>""")
-    elif feature.exists():
-        start = start.replace('</head>', '''  <link rel="stylesheet" href="features/features.css">
-  <script defer src="features/features.js"></script>
-</head>''')
-        first, rest = content.split('</section>', 1)
-        block = feature.read_text().replace('class="wrap feature ', 'id="feature" class="wrap feature ', 1)
-        if path == 'contacts.html':
-            coordinates = re.search(r'rtext=~([\d.]+)%2C([\d.]+)', first)
-            block = block.replace('@coordinates', ', '.join(coordinates.groups()))
-        if path == 'articles.html':
-            reading = re.search(r'<ul class="reading-list">.*?</ul>', first, re.S)[0]
-            first = first.replace(reading, block.replace('@articles', reading))
-            block = ''
-        content = first + '</section>\n' + block + rest
     if path == 'works.html':
         start = start.replace('</head>', '''  <meta name="description" content="Работы студии LEDTECHBEAMS в Звенигороде. Сравните фары и свет до и после замены линз и восстановления стёкол.">
   <link rel="stylesheet" href="works/gallery.css">
@@ -103,17 +90,6 @@ def page(path, title, content, parent=None):
     (site / path).write_text(start + '<main id="page-start">\n' + content + '\n</main>' + end)
 
 
-def intro(title, text, photo, actions):
-    return f'''<section class="wrap split page-intro">
-  <div class="copy">
-    <h1>{title}</h1>
-    {text}
-    <div class="page-actions">{actions}</div>
-  </div>
-  <div class="frame">{photo}</div>
-</section>'''
-
-
 def link(path, label):
     return f'<a class="text-link" href="{path}">{label} {arrow}</a>'
 
@@ -124,7 +100,7 @@ def primary(key, title):
     return re.sub(' aria-labelledby="[^"]+"', '', section, count=1)
 
 
-for path, (name, photo, description) in services.items():
+for path, (name, _, _) in services.items():
     if path == 'zamena-linz.html':
         template = (site / 'zamena-linz/service.html').read_text()
         page(path, name, template.replace('@service', name).rstrip(), 'services.html')
@@ -207,15 +183,10 @@ page('contacts.html', 'Контакты', '@page')
 page('articles.html', 'Статьи и тесты', '@page')
 page('regions.html', 'Работа с регионами', '@page')
 
-road = (site / 'zamena-linz/comparison.html').read_text().replace('src="../', 'src="')
 page('matrix.html', 'MATRIX BI-LED', '@page')
 
 page('shop.html', 'Магазин', '@page')
 
-page('training.html', 'Обучение', intro('Обучение',
-    '<p>Напишите мастеру, с какой оптикой вы работаете и чему хотите научиться. В студии можно уточнить программу, условия и даты занятий.</p>',
-    '<img src="../assets/assembly.webp" alt="Сборка фары в мастерской">',
-    link('https://ledtechbeams.ru/obuchenie', 'Заявка на обучение') + link('contacts.html', 'Связаться со студией')
-) + sections['about'])
+page('training.html', 'Обучение', '@page')
 
 assert all((site / url).is_file() for url in destinations)
