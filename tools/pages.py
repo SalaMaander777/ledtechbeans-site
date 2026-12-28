@@ -1,5 +1,6 @@
 """Сборка статичных внутренних страниц из общей шапки и материалов главной."""
 import re
+import library
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -59,11 +60,13 @@ def page(path, title, content, parent=None, preview=False):
             road = (site / 'zamena-linz/comparison.html').read_text().replace('src="../', 'src="')
             content = content.replace('@road', road)
         if path == 'studio.html':
-            reviews = re.search(r'<details.*?</details>', sections['about'], re.S)[0]
-            content = content.replace('@reviews', reviews)
+            content = content.replace('@reviews', library.review)
         if path == 'articles.html':
-            reading = re.search(r'<ul class="reading-list">.*?</ul>', sections['articles'], re.S)[0]
+            reading = library.contents()
             content = content.replace('@articles', reading)
+            if preview:
+                cover = library.article_cover(next(reversed(library.articles)))
+                content = content.replace('@cover', cover)
         if path == 'ystanovka-linz.html':
             for block in ('shutter', 'mounting', 'estimate'):
                 content = content.replace('@' + block, (site / f'installation/{block}.html').read_text().rstrip())
@@ -111,6 +114,8 @@ def page(path, title, content, parent=None, preview=False):
 </head>''')
     if path == 'zamena-linz.html':
         start = start.replace('</head>', '<link rel="stylesheet" href="zamena-linz/lens.css">\n  <script defer src="zamena-linz/lens.js"></script>\n</head>')
+    content = library.local_links(content + library.supplements(path, services))
+    start = start.replace('</head>', '  <link rel="stylesheet" href="library/library.css">\n  <script defer src="library/photos.js"></script>\n</head>')
     end = footer.replace('href="#top"', 'href="#page-start"').replace('</select>', options + '</select>')
     if 'class="project"' not in content:
         end = re.sub(r'<dialog id="viewer".*?</dialog>', '', end, flags=re.S)
@@ -133,6 +138,7 @@ def page(path, title, content, parent=None, preview=False):
         for name, source in designs.items():
             document = document.replace(f'href="{name}', f'href="{source.stem}-preview.html')
         path = f'{slug}-preview.html'
+    document = re.sub(r'[ \t]+$', '', document, flags=re.M)
     (site / path).write_text(document)
 
 
@@ -189,6 +195,8 @@ def project_card(match):
     photo, summary = match.groups()
     key = re.search(r'data-detail="works/([^"]+)-detail"', photo)[1]
     aliases, types = project_data[key]
+    if key == 'santa-fe':
+        types = library.examples(next(item for item in library.works if item['title'] == 'Hyundai Santa Fe'))
     links = ' '.join(
         f'<a href="{kind}.html" data-service="{kind}">{work_types[kind]}</a>'
         for kind in types
@@ -203,6 +211,8 @@ def project_card(match):
     </article>'''
 
 
+for name in library.catalogue['categories']:
+    work_types.setdefault(name, services[name + '.html'][0])
 filters = ''.join(
     f'<option value="{key}" data-name="{services[key + ".html"][0]}">{label}</option>'
     for key, label in work_types.items()
@@ -218,12 +228,14 @@ controls = f'''<form class="work-filters" role="search" hidden>
     <button class="cta" data-quote>Спросить мастера {arrow}</button>
   </div>'''
 portfolio = primary('works', 'Наши работы').replace(
-    link('works.html', 'Все работы'), link('https://ledtechbeams.ru/raboti', 'Архив работ студии')
+    link('works.html', 'Все работы'), '<a href="#archive" class="text-link">К фотогалерее ↓</a>'
 )
 portfolio = re.sub(r'<a class="project-photo frame".*?</a>', comparison, portfolio, flags=re.S)
 portfolio = re.sub(r'<article class="project">\s*(<a .*?</a>)\s*(<h3>.*?)\s*</article>', project_card, portfolio, flags=re.S)
 portfolio = portfolio.replace('<div class="projects">', controls + '\n  <div class="portfolio">')
+portfolio = portfolio.replace('</section>', '<h2 id="archive">Проекты студии</h2>' + library.cards(services) + '</section>', 1)
 page('works.html', 'Наши работы', portfolio)
+library.detail_pages(page, services)
 page('studio.html', 'О студии', '@page')
 page('contacts.html', 'Контакты', '@page')
 page('articles.html', 'Статьи и тесты', '@page')

@@ -8,6 +8,8 @@
     const index = String(rows.indexOf(row))
     if (cover.dataset.photo === index) return
     cover.dataset.photo = index
+    const image = cover.querySelector('img')
+    if (row) image.src = row.dataset.cover
     cover.classList.remove('changed')
     requestAnimationFrame(() => requestAnimationFrame(() => cover.classList.add('changed')))
   }

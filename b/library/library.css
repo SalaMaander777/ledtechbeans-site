@@ -1,0 +1,110 @@
+.inner .journal {
+  margin-block:clamp(38px,6vw,110px);
+  overflow-wrap:anywhere;
+  max-width:1160px;
+  font-size:clamp(16px,1.22vw,21px);
+  line-height:1.7;
+}
+.inner article.journal { padding-top:clamp(24px,4vw,64px) }
+.journal h1,.journal h2 { font-size:clamp(28px,3.6vw,62px); line-height:1.13; margin-block:24px; text-wrap:balance }
+.journal h2 { font-size:clamp(26px,2.6vw,48px) }
+.journal p { color:#c6d2de; margin:1em auto; max-width:76ch }
+.journal .intro { font-size:1.2em }
+.journal a,.archive-work .text-link,.inner .map-feedback { color:var(--accent) }
+.journal a:hover,.archive-work a:hover { color:white }
+.journal summary { text-wrap:balance }
+.journal details { border-block:1px solid var(--line); margin-bottom:1em }
+.journal dt { color:var(--dim) }
+.journal dd { margin:0 0 12px }
+.journal .cta { margin-block:30px }
+.journal .work-services { display:flex; flex-wrap:wrap; gap:16px }
+.photo-strip,.comparison-pair {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(6px,1vw,18px);
+  margin:clamp(20px,3vw,48px) auto;
+  max-width:1000px;
+}
+.photo-strip a,.comparison-pair a { display:block; overflow:hidden; border-radius:10px; background:#0e1720; cursor:zoom-in }
+.photo-strip img,.comparison-pair img { width:100%; height:100%; object-fit:contain; display:block; max-height:75vh }
+.photo-strip a:only-child { grid-column:1/-1 }
+.photo-strip:has(>:nth-child(5)) { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.photo-strip:has(>:nth-child(5)) img { aspect-ratio:1.36; object-fit:cover }
+.comparison-pair { display:block; position:relative; --cut:50% }
+.comparison-pair a + a { position:absolute; inset:0; clip-path:inset(0 0 0 var(--cut)) }
+.comparison-pair input { position:absolute; inset:auto 5% 4px; width:90%; padding:0; height:44px; margin:0; accent-color:var(--accent); cursor:ew-resize }
+.comparison-pair::after { content:''; position:absolute; inset:0 auto 0 var(--cut); width:2px; background:white; pointer-events:none }
+.case-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:48px 2.4vw; margin-block:36px }
+.case-grid img { width:100%; aspect-ratio:1.5; object-fit:cover; border-radius:12px; margin:0 0 16px; display:block }
+.case-grid h3 { margin:0 0 8px; font-size:clamp(21px,1.85vw,32px) }
+.case-grid p { font-size:16px; line-height:1.55; color:#c0cedb }
+.case-grid .text-link { margin-block:14px; min-height:44px }
+.case-grid .work-services { gap:8px 12px }
+.archive-work { overflow-wrap:anywhere }
+.archive-work[hidden] { display:none }
+#archive { scroll-margin-top:100px }
+.photo-view { padding:0; background:#060c13; border:none; width:100vw; max-width:none; max-height:none; height:100dvh }
+.photo-view[open] { display:grid; grid-template-rows:minmax(0,1fr) auto; align-items:center }
+.photo-view img { width:100%; height:100%; object-fit:contain }
+.photo-view nav { display:flex; align-items:center; gap:20px; justify-content:center; padding:12px }
+.photo-view button { min-width:48px; height:48px; border-radius:50%; background:#192739; font-size:24px }
+.photo-view button:hover { color:var(--accent) }
+.photo-view .dismiss { position:absolute; top:14px; right:14px }
+.photo-view output { font-variant-numeric:tabular-nums }
+.journal .reading-list a { color:white }
+.journal .reading-list a:hover { color:var(--accent) }
+@media(max-width:980px){ .case-grid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:670px){
+  .case-grid { grid-template-columns:1fr; gap:32px }
+  .photo-strip:has(>:nth-child(5)) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .inner .journal { margin-block:30px }
+  .journal summary { font-size:19px }
+}
+@media(scripting:none){
+  .comparison-pair a + a { position:static; clip-path:none }
+  .comparison-pair::after { display:none }
+}
+.inner article.journal h1 { max-width:none; min-height:0; margin:22px 0 28px }
+.inner article.journal>p,.inner article.journal>h2,.inner article.journal>ul { max-width:72ch; margin-inline:auto }
+.inner article.journal>h2 { margin-block:1.6em .65em; text-wrap:balance; max-width:36ch }
+.inner .case-story .intro { margin-inline:0; color:white }
+.journal .photo-names { display:flex; justify-content:space-between; color:#c8d5e2; font-size:15px; gap:16px; line-height:1.4 }
+.photo-names span + span { text-align:right }
+.photo-names + .comparison-pair { margin-top:10px }
+.journal dl { display:grid; grid-template-columns:1fr 1fr; gap:12px; border-top:1px solid var(--line); padding-top:18px }
+.journal dd { margin:0 }
+.journal details[open] { padding-bottom:28px }
+.journal summary { cursor:pointer }
+.journal .text-link { margin-top:20px }
+#archive,#catalog,#development { scroll-margin-top:96px }
+.inner .case-grid img { transition:filter .2s }
+.inner .case-grid a:hover img { filter:brightness(1.15) }
+.inner .case-grid .archive-work .work-services a { line-height:1.5; color:#bccddc }
+.inner .case-grid .archive-work .work-services a:hover { color:var(--accent) }
+.inner .case-grid .archive-work .text-link { color:var(--accent) }
+.inner article.journal { margin-top:0 }
+.journal .drive-logo { display:inline-block; width:44px; height:auto; vertical-align:middle }
+.journal .back-works { display:flex; width:fit-content }
+.journal .reading-list { margin-bottom:50px }
+.journal .reading-list a { line-height:1.35; gap:14px }
+.inner .journal .cta { color:#060d16 }
+.journal .photo-strip:has(>:nth-child(5)) { gap:10px }
+.inner .journal p:empty { display:none }
+@media(max-width:680px) {
+  .journal .photo-names { font-size:13px }
+  .inner .journal summary { min-height:56px; font-size:18px; hyphens:auto }
+}
+@media(prefers-reduced-motion:reduce) { .inner .case-grid img { transition:none } }
+
+.journal .reading-list a svg { min-width:20px }
+.journal details[open]>summary { color:var(--accent) }
+#catalog summary { display:flex; justify-content:space-between; gap:14px; padding:22px 0; font-size:clamp(18px,1.7vw,28px) }
+.inner #catalog details { margin:0; border-bottom:0 }
+.inner #catalog details:last-child { border-bottom:1px solid var(--line) }
+.inner .journal details summary::after { flex:none }
+.inner .journal .toc { max-width:76ch; margin:24px auto; padding:0 }
+.inner .journal .toc summary { padding:16px 0; font-size:19px }
+.inner .journal .toc a { display:block; padding-block:7px }
+.journal .toc ul { list-style:none; margin:0; padding:0 0 16px }
+.journal h2[id] { scroll-margin-top:100px }
+.journal .archive-cost { padding-left:18px; border-left:2px solid var(--accent); color:white }

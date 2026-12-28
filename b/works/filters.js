@@ -4,9 +4,9 @@
   const empty = document.querySelector('.no-works')
   const url = new URL(location.href)
   const normalize = text => text.toLowerCase().replace(/ё/g, 'е').replace(/[\s-]+/g, '')
-  const cards = Array.from(document.querySelectorAll('.portfolio .project'), project => ({
+  const cards = Array.from(document.querySelectorAll('.portfolio .project, .archive-work'), project => ({
     project,
-    names: normalize(project.querySelector('h3').textContent + project.dataset.aliases),
+    names: normalize(project.querySelector('h3').textContent + project.dataset.aliases + project.querySelector('p').textContent),
     types: Array.from(project.querySelectorAll('[data-service]'), link => link.dataset.service)
   }))
 
@@ -19,6 +19,7 @@
   }, { threshold: 0.55 })
   for (const { project } of cards) {
     const photo = project.querySelector('.project-photo')
+    if (!photo) continue
     entrance.observe(photo)
     const toggle = document.createElement('button')
     toggle.className = 'beam-toggle'
@@ -58,17 +59,23 @@
     const terms = car.value.trim().split(/\s+/).map(normalize)
     const selected = service.selectedOptions[0].dataset.name || ''
     let count = 0
+    let comparisons = 0
     for (const { project, names, types } of cards) {
       const matches = terms.every(term => names.includes(term))
       project.hidden = !matches || (service.value !== '' && !types.includes(service.value))
       project.dataset.quote = selected
-      if (!project.hidden) count++
+      if (!project.hidden) {
+        count++
+        if (project.classList.contains("project")) comparisons++
+      }
     }
+    document.querySelector('#archive').hidden = comparisons === count
+    document.querySelector('a[href="#archive"]').hidden = comparisons === count
     empty.hidden = count !== 0
     empty.querySelector('button').dataset.quote = selected
     filters.querySelector('output').textContent = `Найдено: ${count}`
     filters.querySelector('button').disabled = !car.value && !service.value
-    document.querySelector('#viewer .arrows').hidden = count < 2
+    document.querySelector('#viewer .arrows').hidden = comparisons < 2
     for (const field of [car, service]) {
       if (field.value) url.searchParams.set(field.name, field.value)
       else url.searchParams.delete(field.name)

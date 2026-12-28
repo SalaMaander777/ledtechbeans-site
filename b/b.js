@@ -86,7 +86,7 @@ const example = $('#quote-example');
 function openQuote(selected, projectLink) {
   example.hidden = !projectLink;
   example.textContent = projectLink ? 'Пример работы: ' + projectLink.textContent.trim() : '';
-  example.dataset.url = projectLink?.href || '';
+  example.dataset.url = projectLink ? projectLink.href || location.href : '';
   cancelPreview();
   service.value = selected;
   showForm(true);
@@ -96,7 +96,7 @@ $$('[data-quote]').forEach(button => {
   button.onclick = () => {
     const entry = button.closest('.service-entry');
     const selected = entry ? $('h3 span', entry).textContent : button.dataset.quote;
-    openQuote(selected || 'Нужна консультация');
+    openQuote(selected || 'Нужна консультация', button.hasAttribute('data-car-example') ? $('h1') : null);
   };
 });
 form.onsubmit = event => {

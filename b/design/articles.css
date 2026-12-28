@@ -4,10 +4,9 @@
 .keywords button[aria-pressed=true] { color:#101821; background:#e3f0ff }
 .keywords button:hover { box-shadow:inset 0 0 0 1px var(--accent) }
 .reading>div:nth-child(2) { display:contents }
-.reading .cover { position:relative; grid-column:2; grid-row:1/4; width:100%; aspect-ratio:1.18; overflow:hidden; border-radius:16px; background:#101720 }
+.reading .cover { grid-column:2; grid-row:1/4; align-self:start; position:sticky; top:100px; width:100%; aspect-ratio:1.18; overflow:hidden; border-radius:16px; background:#101720 }
 .cover img { width:100%; height:100%; position:absolute; object-fit:cover; opacity:0 }
 .cover img:first-child { opacity:1; object-position:65% center }
-.cover[data-photo="1"] img:nth-child(2),.cover[data-photo="2"] img:nth-child(3) { opacity:1 }
 .cover::after { content:""; position:absolute; inset:0; background:linear-gradient(135deg,transparent 42%,#d1e8ff3d 48%,transparent 53%); transform:translateX(110%) }
 .reading .reading-list { margin:24px 0 12px; counter-reset:issue }
 .reading .reading-list li { counter-increment:issue }
@@ -17,7 +16,7 @@
 .reading .reading-list:not(:has(li:not([hidden]))) { display:none }
 @media (max-width:800px) {
   .inner .reading.workshop { grid-template-columns:minmax(0,1fr); row-gap:0 }
-  .reading .cover { grid-column:1; grid-row:2; margin-top:20px; aspect-ratio:2.45 }
+  .reading .cover { grid-column:1; grid-row:2; position:relative; top:auto; margin-top:20px; aspect-ratio:2.45 }
   .reading .keywords { gap:6px; margin-top:10px }
   .keywords button { padding:0 clamp(8px,2.9vw,15px); font-size:14px }
   .reading .reading-list { margin-top:16px }

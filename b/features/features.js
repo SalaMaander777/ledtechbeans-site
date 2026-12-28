@@ -62,7 +62,7 @@
     search.oninput = () => {
       const query = search.value.toLowerCase().trim()
       for (const article of list.children) {
-        article.hidden = !article.textContent.toLowerCase().includes(query)
+        article.hidden = !(article.textContent + ' ' + (article.dataset.tags || '')).toLowerCase().includes(query)
       }
       feature.querySelector('p').hidden = !!list.querySelector('li:not([hidden])')
     }

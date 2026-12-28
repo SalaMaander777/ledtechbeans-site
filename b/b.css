@@ -521,3 +521,4 @@ section.services{padding-block:clamp(40px,4.5vw,80px)}
   .inner h1{font-size:clamp(28px,8.6vw,46px);overflow-wrap:anywhere}
   .inner main{padding-top:56px}
 }
+.map-feedback {display:flex;width:fit-content;margin-block:12px;min-height:44px;color:var(--accent)}
