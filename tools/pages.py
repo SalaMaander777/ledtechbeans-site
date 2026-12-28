@@ -46,6 +46,8 @@ def page(path, title, content, parent=None, preview=False):
         if path == 'bronirovanie.html':
             for block in ('hero', 'preparation', 'estimate'):
                 content = content.replace('@film-' + block, (site / f'film/{block}.html').read_text().rstrip())
+        if preview and path == 'shop.html':
+            content = content.replace('@products', library.shop_cards())
         if path == 'contacts.html':
             contacts = sections['contacts']
             route = re.search(r'<a [^>]*rtext=.*?</a>', contacts, re.S)[0]
@@ -62,11 +64,8 @@ def page(path, title, content, parent=None, preview=False):
         if path == 'studio.html':
             content = content.replace('@reviews', library.review)
         if path == 'articles.html':
-            reading = library.contents()
+            reading = library.article_links(reversed(library.articles), photos=preview)
             content = content.replace('@articles', reading)
-            if preview:
-                cover = library.article_cover(next(reversed(library.articles)))
-                content = content.replace('@cover', cover)
         if path == 'ystanovka-linz.html':
             for block in ('shutter', 'mounting', 'estimate'):
                 content = content.replace('@' + block, (site / f'installation/{block}.html').read_text().rstrip())
@@ -114,7 +113,7 @@ def page(path, title, content, parent=None, preview=False):
 </head>''')
     if path == 'zamena-linz.html':
         start = start.replace('</head>', '<link rel="stylesheet" href="zamena-linz/lens.css">\n  <script defer src="zamena-linz/lens.js"></script>\n</head>')
-    content = library.local_links(content + library.supplements(path, services))
+    content = library.local_links(content + library.supplements(path, services, preview=preview))
     start = start.replace('</head>', '  <link rel="stylesheet" href="library/library.css">\n  <script defer src="library/photos.js"></script>\n</head>')
     end = footer.replace('href="#top"', 'href="#page-start"').replace('</select>', options + '</select>')
     if 'class="project"' not in content:

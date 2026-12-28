@@ -1,0 +1,9 @@
+<a class="kit-link" href="#@anchor" aria-label="@title, @price ₽. Фото и характеристики">
+  <span class="kit-image"><img src="@photo" alt=""></span>
+  <span class="kit-description">
+    <strong>@name</strong>
+    <span>@light</span>
+  </span>
+  <span class="kit-price">@price ₽</span>
+  <span class="kit-info">Подробнее <svg aria-hidden="true"><use href="#down"/></svg></span>
+</a>

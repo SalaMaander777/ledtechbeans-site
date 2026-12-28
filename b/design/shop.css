@@ -1,36 +1,171 @@
-.inner .kit-order {grid-template-columns:1.3fr 1fr}
+/* Витрина. Снимки и цены берём из карточек студии. */
+.inner main > .kit-showcase:first-child {
+  padding-block:clamp(32px,3.6vw,68px) clamp(28px,3vw,60px);
+}
+.kit-heading {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:clamp(22px,2vw,38px);
+}
+.kit-heading h1 {font-size:clamp(38px,4.4vw,78px)}
+.kit-heading p {margin-top:14px;color:#becad6;font-size:clamp(16px,1.3vw,22px)}
+.kit-heading .text-link {min-height:44px;flex-shrink:0}
+.kit-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:0 clamp(14px,1.75vw,36px);
+}
+.kit-link {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:0 8px;
+  min-width:0;
+}
+.kit-image {
+  grid-column:1/-1;
+  position:relative;
+  aspect-ratio:1.55;
+  overflow:hidden;
+  background:#111d2c;
+  border-radius:12px;
+}
+.kit-image img {width:100%;height:100%;object-fit:cover}
+.kit-description {grid-column:1/-1;padding-block:18px 16px}
+.kit-description strong,.kit-price {
+  display:block;
+  font-size:clamp(24px,2.45vw,46px);
+  line-height:1.16;
+  letter-spacing:-.042em;
+  font-weight:650;
+  white-space:nowrap;
+  color:var(--text);
+}
+.kit-description span {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#c2cfdb;
+  font-size:clamp(15px,1.16vw,21px);
+  margin-top:7px;
+}
+.kit-description span::before {
+  content:"";
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#e6f5ff;
+  box-shadow:0 0 12px #99d3ffc4;
+}
+.kit-link:nth-child(2) .kit-description span::before {
+  background:#ffe2a8;
+  box-shadow:0 0 12px #ffc467b5;
+}
+.kit-link:nth-child(3) .kit-description span::before {width:15px;border-radius:2px}
+.kit-price {font-size:clamp(25px,2.25vw,44px);font-weight:700}
+.kit-info {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--accent);
+  font-size:clamp(14px,1.14vw,20px);
+  font-weight:650;
+  min-height:44px;
+}
+.kit-info svg {width:18px;height:18px}
+.kit-link:last-child {
+  grid-column:1/-1;
+  grid-template-columns:auto 1fr auto auto;
+  column-gap:clamp(22px,2.3vw,50px);
+  border-block:1px solid var(--line);
+  margin-top:clamp(20px,2.2vw,44px);
+  padding-block:clamp(14px,1.25vw,26px);
+}
+.kit-link:last-child .kit-image {width:clamp(100px,9vw,180px);border-radius:8px}
+.kit-link:last-child :is(.kit-image,.kit-description) {grid-column:auto}
+.kit-link:last-child .kit-description {padding:0}
+.kit-link:last-child .kit-description span::before {display:none}
+.kit-link:last-child :is(.kit-description strong,.kit-price) {font-size:clamp(22px,1.8vw,36px)}
+.kit-terms {color:var(--dim);font-size:clamp(14px,1.08vw,18px);margin-top:16px}
+.kit-terms a {color:var(--accent);display:inline-block;margin-left:.35em}
+.kit-link:hover .kit-info,.kit-terms a:hover {color:white}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .kit-image img {transition:transform .55s var(--curve)}
+  .kit-link:hover img {transform:scale(1.055)}
+  .kit-info svg {transition:transform .4s var(--curve)}
+  .kit-link:hover svg {transform:translateY(3px)}
+}
+
+/* Монтаж и увеличенные фрагменты модуля. */
+.inner .kit-order {grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);border-top:1px solid var(--line)}
+.kit-copy [data-preference] {margin:22px 0 10px}
+.kit-copy select {background-color:#0c1724}
+.kit-copy .cta {color:#0e0c09}
+.kit-order figure {margin:0;min-width:0}
 .kit-photo {overflow:hidden;border-radius:16px;background:#101824}
 .kit-photo img {width:100%;aspect-ratio:1.6;object-fit:cover}
 .kit-order:has([value=lens]:checked) img {transform:scale(2.2) translate(14%,-27%)}
 .kit-order:has([value=fins]:checked) img {transform:scale(2.1) translate(-16%,13%)}
-.kit-order fieldset {border:0;margin:0;padding:0}
-.kit-order figure fieldset {display:flex;gap:4px;margin-top:15px}
+.kit-order fieldset {border:0;margin:15px 0 0;padding:0;display:flex;gap:4px}
 .kit-order figure label {position:relative;flex:1;text-align:center;font-size:clamp(14px,1.1vw,19px);padding:12px 0;border-top:2px solid #3a4652;color:#b5c7d8}
 .kit-order figure label:has(:checked),.kit-order figure label:hover {border-color:var(--accent);color:white}
-.kit-order figure input {position:absolute;opacity:0}
+.kit-order figure input {position:absolute;opacity:0;left:0}
 .kit-order label:has(:focus-visible) {outline:2px solid var(--accent);outline-offset:4px}
 .kit-order figure figcaption {margin-top:4px;font-size:14px}
-.kit-copy fieldset {margin-top:20px}
-.kit-copy legend {font-size:clamp(17px,1.25vw,22px);padding:0;margin:0 0 12px}
-.kit-copy label {display:flex;gap:13px;align-items:center;min-height:52px;border-top:1px solid var(--line);color:#c8d2e0;font-size:clamp(17px,1.26vw,22px)}
-.kit-copy label:has(:checked) {color:white;font-weight:700}
-.kit-copy label:last-child {border-bottom:1px solid var(--line)}
-.kit-copy:has([value=install]:checked) .parts-only,
-.kit-copy:not(:has([value=install]:checked)) .with-fitting {display:none}
-.kit-copy p {min-height:4.8em}
-.kit-copy a.cta {display:flex;color:#100d08;min-height:clamp(58px,4.5vw,78px)}
-@media(prefers-reduced-motion:no-preference){
+#catalog details {scroll-margin-top:88px}
+#catalog details:target summary {color:var(--accent)}
+#catalog details>a {display:inline-flex;align-items:center;min-height:48px;margin-top:18px;font-weight:700}
+@media(prefers-reduced-motion:no-preference) {
   .kit-photo img {transition:transform .55s var(--curve)}
 }
-@media(max-width:800px){
-  .inner .kit-order {grid-template-columns:minmax(0,1fr);gap:12px}
-  .kit-copy {display:contents}
-  .kit-order figure {grid-row:2}
-  .kit-copy fieldset {margin-top:6px}
-  .kit-copy p {margin:0 0 16px}
-  .kit-copy .cta {font-size:15px;gap:12px}
-  .kit-order figure label {font-size:clamp(13px,3.45vw,16px)}
+@media(max-width:1000px) {
+  .kit-heading {display:block}
+  .kit-heading .text-link {margin-top:4px}
+  .kit-link:not(:last-child) .kit-info {font-size:0;gap:0}
+  .kit-link:not(:last-child) .kit-info svg {width:22px;height:22px}
 }
-@media(scripting:none){.kit-copy button{display:none}}
-
-#feature {scroll-margin-top:72px}
+@media(max-width:800px) {
+  .inner .kit-order {grid-template-columns:minmax(0,1fr)}
+  .kit-order figure label {font-size:clamp(13px,3.45vw,16px)}
+  .kit-copy select {font-size:16px;padding-inline:8px}
+  .kit-copy .cta {font-size:15px;gap:12px}
+  .kit-description strong {font-size:clamp(18px,2.95vw,24px)}
+  .kit-description span {font-size:14px;gap:7px}
+}
+@media(max-width:680px) {
+  .inner main > .kit-showcase:first-child {padding-block:22px}
+  .kit-heading {margin-bottom:6px}
+  .kit-heading h1 {font-size:clamp(28px,7.1vw,42px)}
+  .kit-heading p {font-size:15px;line-height:1.45;margin-top:10px;text-wrap:balance}
+  .kit-heading .text-link {font-size:15px;gap:8px}
+  .kit-grid {display:block}
+  .kit-grid .kit-link {
+    grid-template-columns:32% minmax(0,1fr) auto;
+    gap:7px 3.4vw;
+    border-top:1px solid var(--line);
+    padding-block:14px;
+  }
+  .kit-grid .kit-image,.kit-grid .kit-link:last-child .kit-image {
+    grid-column:1;
+    grid-row:1/3;
+    width:100%;
+    aspect-ratio:1.14;
+    border-radius:8px;
+  }
+  .kit-grid .kit-description,.kit-grid .kit-link:last-child .kit-description {grid-column:2;padding:0}
+  .kit-grid .kit-description strong,.kit-grid .kit-link:last-child .kit-description strong {font-size:clamp(17px,4.8vw,23px)}
+  .kit-description span {font-size:clamp(12px,3.4vw,15px);margin-top:5px;gap:6px}
+  .kit-description span::before {width:7px;height:7px}
+  .kit-link:nth-child(3) .kit-description span::before {width:10px}
+  .kit-grid .kit-price,.kit-grid .kit-link:last-child .kit-price {grid-column:2;font-size:clamp(20px,5.55vw,26px)}
+  .kit-grid .kit-info {grid-column:3;grid-row:1/3;font-size:0;gap:0}
+  .kit-grid .kit-info svg {width:19px;height:19px}
+  .kit-grid .kit-link:last-child {margin:0;border-top:3px double #53606c}
+  .kit-grid .kit-link:last-child .kit-image {aspect-ratio:1.6}
+  .kit-terms a {margin:0;padding-block:10px}
+  .inner #catalog dl {grid-template-columns:minmax(0,1fr);gap:0}
+  .inner #catalog dd {margin-bottom:12px}
+}
+@media (scripting:none) { .kit-copy [data-preference] {display:none} }

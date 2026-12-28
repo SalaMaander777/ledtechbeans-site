@@ -1,26 +1,152 @@
-.directions .facade { position:relative; overflow:hidden; border-radius:16px }
-.directions .facade img { aspect-ratio:1.75; object-position:center; border-radius:0; transform-origin:52% 53% }
-.facade>svg { width:100%; height:auto; position:absolute; left:0; top:50%; translate:0 -50%; stroke:#ffedbd; stroke-width:5; filter:drop-shadow(0 0 7px #ff8900); pointer-events:none }
-.facade button { position:absolute; color:#fff; z-index:1; bottom:14px; right:14px; display:flex; align-items:center; gap:10px; background:#090c10e6; padding:0 16px; min-height:44px; border-radius:32px }
-.facade button svg { color:var(--accent) }
-.facade:has([aria-pressed=true]) img { transform:scale(1.65) }
-.facade:has([aria-pressed=true])>svg,.facade [aria-pressed=true] path:last-child { opacity:0 }
-.directions figcaption,.geo-line { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px 20px }
-.directions figcaption { margin-top:24px; border-bottom:1px solid var(--line); padding-bottom:14px }
-.directions .text-link { margin:0 }
-.directions address { font-size:clamp(17px,1.3vw,22px) }
-.directions .route-note { width:233px; max-width:100%; padding-left:0; border:0; background:transparent; margin:0; font-variant-numeric:tabular-nums }
-.directions label { color:var(--dim); font-size:14px; cursor:text }
-.directions .number { font-weight:650; letter-spacing:-.04em }
-@media (max-width:800px) {
-  .directions .number { margin-top:10px }
-  .directions h2 { margin-top:16px }
-  .directions .facade img { aspect-ratio:1.56 }
-  .facade button { right:10px; bottom:10px; font-size:14px; padding:0 12px }
-  .geo-line { gap:0 }
+.inner main > .arrival:first-child {
+  --inset:clamp(22px,2.4vw,44px);
+  position:relative;
+  isolation:isolate;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  gap:var(--inset);
+  min-height:clamp(470px,41vw,760px);
+  padding:var(--inset) var(--pad);
+  border-top:none;
+  border-bottom:1px solid var(--line);
+}
+.landmark { grid-area:1 / 2 / 3; min-width:0 }
+.landmark-view { position:absolute; inset:0 0 0 33%; overflow:hidden; z-index:-1; touch-action:pan-y pinch-zoom }
+.landmark-view img { position:absolute; width:100%; height:100%; object-fit:cover; object-position:52% 65% }
+.landmark-view img:nth-child(2) { transform:scale(1.8); transform-origin:52% 52% }
+.landmark-view::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,var(--bg),#060c13d9 10%,transparent 46%),
+             linear-gradient(0deg,#060c13f5,transparent 31%);
+}
+.landmark-controls { display:flex; gap:clamp(12px,1.15vw,22px) }
+.landmark-controls button {
+  background:transparent;
+  color:#d5dbe1;
+  font-size:14px;
+  font-weight:650;
+  text-shadow:0 1px 4px #000;
+}
+.landmark-controls span {
+  display:block;
+  overflow:hidden;
+  width:clamp(82px,7vw,114px);
+  aspect-ratio:1.64;
+  border-radius:9px;
+  margin-bottom:7px;
+  border:2px solid #ffffff59;
+}
+.landmark-controls img { width:100%; height:100%; object-fit:cover }
+.landmark-controls button:nth-child(2) img { transform:scale(2.15); transform-origin:52% 52% }
+.landmark-controls [aria-pressed=true] { color:var(--accent) }
+.landmark-controls [aria-pressed=true] span { border-color:currentColor }
+@media (hover:hover) {
+  .landmark-controls button:hover { background:transparent }
+  .landmark-controls button:hover span { border-color:currentColor }
+}
+.arrival-info { align-self:center; padding-block:3vw 0; grid-column:1; grid-row:1 }
+.inner .arrival h1 { font-size:clamp(44px,5.45vw,98px) }
+.arrival-place { display:flex; align-items:flex-start; gap:12px; margin:clamp(18px,1.7vw,32px) 0 clamp(24px,2.4vw,46px) }
+.arrival-place svg { margin-top:.25em; color:var(--accent) }
+.arrival address { font-size:clamp(17px,1.53vw,27px); margin:0; line-height:1.45; letter-spacing:-.018em }
+.arrival .text-link {
+  margin:0;
+  background:var(--accent);
+  min-height:clamp(54px,4.1vw,74px);
+  padding-inline:1.6em;
+  border-radius:99px;
+  color:#080e14;
+  gap:24px;
+}
+.arrival .text-link:hover { background:#ffbe64 }
+.arrival-geo { display:flex; align-items:center; flex-wrap:wrap; column-gap:14px; margin-top:9px }
+.arrival-geo input {
+  font:550 15px/1.5 Manrope,Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+  width:12.4em;
+  max-width:100%;
+  color:#c4cdd6;
+  margin:0;
+  border:none;
+  padding:0;
+  background:none;
+}
+.arrival-geo button { display:flex; align-items:center; gap:8px; min-height:44px; font-size:14px }
+.arrival-geo button::before {
+  content:"";
+  width:11px;
+  height:12px;
+  border:1.5px solid var(--accent);
+  box-shadow:-3px 3px var(--bg),-4px 4px var(--accent);
+  border-radius:2px;
+}
+.arrival-geo button:hover { color:var(--accent) }
+.arrival-guide {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-size:clamp(15px,1.2vw,22px);
+  color:#e0e6eb;
+  min-height:44px;
+}
+.arrival-guide::before { content:""; width:clamp(26px,3.6vw,72px); height:2px; background:var(--accent) }
+.reach {
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  align-items:center;
+  gap:clamp(26px,3vw,60px);
+  padding-top:clamp(34px,3.3vw,68px);
+}
+.reach h2 { font-size:clamp(18px,1.45vw,27px); margin-bottom:14px; letter-spacing:-.03em }
+.reach .number { font-weight:600; font-size:clamp(24px,2.3vw,44px); display:block; width:fit-content }
+.reach [href^="mailto:"] { display:flex; width:fit-content; min-height:44px; align-items:center; overflow-wrap:anywhere }
+.reach p,.reach [href^="mailto:"] { color:#c3cdd7; font-size:clamp(16px,1.17vw,21px); line-height:1.6 }
+.reach [href^="mailto:"]:hover { color:var(--accent) }
+.reach .cta { background:none; color:var(--accent); border:1px solid var(--accent) }
+.reach .cta:hover { color:#060c13 }
+.arrival ~ .journal { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; max-width:none; margin-block:16px 50px }
+@media (max-width:1050px) {
+  .reach { grid-template-columns:1fr 1fr }
+  .reach .cta { grid-column:1 }
+  .reach>div:nth-child(2) { grid-area:1/2/3; align-self:start }
+  .arrival-place { gap:8px }
+  .arrival address { max-width:18em }
+  .arrival-geo { max-width:370px }
+}
+@media (max-width:760px) {
+  .inner main > .arrival:first-child { display:block; padding:0; min-height:0; border-bottom:0 }
+  .landmark { position:relative }
+  .landmark-view { position:relative; inset:auto; width:100%; aspect-ratio:1.18; max-height:430px }
+  .landmark-view::after { background:linear-gradient(0deg,var(--bg),transparent 33%) }
+  .landmark-controls { position:absolute; inset:auto 0 4px; justify-content:center }
+  .landmark-controls button { font-size:13px }
+  .landmark-controls span { width:min(21vw,88px); aspect-ratio:1.78; margin-bottom:4px }
+  .arrival-info { padding:24px var(--pad) 0 }
+  .inner .arrival h1 { font-size:clamp(36px,11.2vw,54px) }
+  .arrival-place { margin:16px 0 22px }
+  .arrival .text-link { justify-content:center; width:100% }
+  .arrival-geo { justify-content:space-between; gap:0 8px; max-width:none; margin-top:6px }
+  .arrival-geo input { font-size:14px }
+  .arrival-guide { margin:8px var(--pad) 0; font-size:15px; gap:10px }
+  .arrival-guide::before { flex:none; width:22px }
+  .reach { grid-template-columns:minmax(0,1fr); gap:20px; margin-top:24px; padding-top:24px; border-top:1px solid var(--line) }
+  .reach>div:nth-child(2) { grid-area:auto }
+  .reach h2 { margin-bottom:8px }
+  .reach .number { font-size:clamp(24px,7.6vw,34px) }
+  .reach .cta { width:100%; justify-content:center; margin-block:8px }
+  .arrival ~ .journal { margin-block:26px 34px }
+  .arrival ~ .journal h2 { margin-block:0 }
+}
+@media (max-width:354px) {
+  .arrival-geo input { font-size:13px; width:12.4em }
+  .arrival-geo button { font-size:13px }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .facade img { transition:transform .68s var(--curve) }
-  .facade>svg { stroke-dasharray:1; animation:door-trace 1.25s ease both }
-  @keyframes door-trace { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+  .landmark-view img:not([hidden]) { animation:arrive .42s var(--curve) }
+  @keyframes arrive { from { opacity:.48; scale:1.035 } }
+}
+@media (scripting:none) {
+  .reach .cta { display:none }
 }

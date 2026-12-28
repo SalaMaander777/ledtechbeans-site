@@ -1,25 +1,40 @@
-<section id="feature" class="wrap feature workshop directions">
+<section class="feature arrival" id="feature">
+  <div class="landmark" role="group" aria-label="Ориентиры у студии">
+    <div class="landmark-view">
+      <img src="../assets/studio.webp" alt="Серый фасад с оранжевой подсветкой вокруг ворот" fetchpriority="high">
+      <img src="../assets/studio.webp" alt="Дверь в центре ворот под вывеской" hidden>
+      <img src="archive/03e084559b4e0d.webp" alt="Автомобиль в боксе под вывеской студии автосвета" hidden>
+    </div>
+    <div class="landmark-controls" hidden>
+      <button type="button" aria-pressed="true"><span><img src="../assets/studio.webp" alt=""></span>Фасад</button>
+      <button type="button" aria-pressed="false"><span><img src="../assets/studio.webp" alt=""></span>Вход</button>
+      <button type="button" aria-pressed="false"><span><img src="archive/03e084559b4e0d.webp" alt=""></span>Внутри</button>
+    </div>
+  </div>
+  <div class="arrival-info">
+    <h1>Как нас найти</h1>
+    <div class="arrival-place"><svg aria-hidden="true"><use href="#pin"/></svg>@address</div>
+    @route
+    <div class="arrival-geo">
+      <input aria-label="Координаты для навигатора" readonly value="@coordinates">
+      <button type="button" data-copy aria-live="polite">Скопировать</button>
+    </div>
+  </div>
+  <div class="arrival-guide" aria-live="polite">
+    <span>Ищите ворота с оранжевой подсветкой</span>
+    <span hidden>Вход в студию — дверь в центре ворот</span>
+    <span hidden>Внутри бокса — вывеска «Автосвет»</span>
+  </div>
+</section>
+<section class="wrap reach">
   <div>
-    <h1>Контакты</h1>
+    <h2>Связаться с мастером</h2>
     @channels
+  </div>
+  <div>
     <h2>Часы работы</h2>
     @hours
-    <button class="cta" data-quote>Запросить расчёт <svg><use href="#ne"/></svg></button>
   </div>
-  <figure>
-    <div class="facade">
-      <img src="../assets/studio.webp" alt="Вход в студию с оранжевой подсветкой в центре фасада">
-      <svg viewBox="0 0 1000 641" aria-hidden="true"><path d="M409 490 408 175 621 190 622 453" pathLength="1"/></svg>
-      <button hidden aria-pressed="false" aria-label="Увеличить вход"><span>Вход</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path d="M10 7v6"/></svg></button>
-    </div>
-    <figcaption>@address
-      @route
-    </figcaption>
-    <label for="geo">Координаты для навигатора</label>
-    <div class="geo-line">
-      <input id="geo" class="route-note" readonly value="@coordinates">
-      <button class="feature-button" data-copy aria-live="polite">Скопировать координаты</button>
-    </div>
-  </figure>
+  <button class="cta" data-quote>Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button>
   @map
 </section>

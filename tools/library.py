@@ -102,18 +102,54 @@ def article_cover(name):
     return next(pic for block in articles[name]['blocks'] for pic in block['images'])
 
 
-def article_links(names):
+# Кадр и рубрика для фотожурнала. В других подборках остаётся исходная обложка.
+journal_covers = {
+    'sravnenie_biled_2023': (-1, 'Тесты модулей'),
+    'sravnenie_matrix': (4, 'Тесты модулей'),
+    'zamena_linz_v_tuareg': (0, 'Адаптивный свет'),
+    'valeo_intellect': (0, 'Адаптивный свет'),
+    'vw_passat_b6': (-3, 'Адаптивный свет'),
+    'skoda_octavia_a7': (0, 'Адаптивный свет'),
+    'nissan_muranoz51_mbl': (3, 'Проекты студии'),
+    'chevroletexpress4biled': (-2, 'Проекты студии'),
+}
+
+
+def article_links(names, *, photos=False):
     rows = []
     for name in names:
         url = archive['https://ledtechbeams.ru/' + name]
         image = article_cover(name)
+        title = escape(articles[name]['title'])
         tags = '3D 3д сканирование печать' if name in unique[:2] else ''
-        rows.append(f'<li data-cover="{image}" data-tags="{tags}"><a href="{url}">{escape(articles[name]["title"])} <svg aria-hidden="true"><use href="#ne"/></svg></a></li>')
+        group = ''
+        if photos:
+            index, topic = journal_covers.get(name, (0, 'Проекты студии'))
+            image = [pic for block in articles[name]['blocks'] for pic in block['images']][index]
+            group = f' data-topic="{topic}"'
+            title = f'<img loading="lazy" src="{image}" alt=""><span>{title}</span>'
+        rows.append(f'<li data-cover="{image}" data-tags="{tags}"{group}><a href="{url}">{title} <svg aria-hidden="true"><use href="#ne"/></svg></a></li>')
     return '<ul class="reading-list">' + '\n'.join(rows) + '</ul>'
 
 
-def contents():
-    return article_links(reversed(articles))
+def shop_cards():
+    template = (site / 'design/shop-item.html.partial').read_text()
+    labels = {
+        '178287128821': ('5500 К', 'Белый свет · 42 Вт', 0),
+        '333977168771': ('4000 К', 'Тёплый свет · 49 Вт', 1),
+        '622440954512': ('ПРЛ-1 · 5500 К', 'Прямоугольная линза', 0),
+        '567076582012': ('Плата ДХО', 'Исп. 2.1/0.2.3', 0),
+    }
+    cards = []
+    for number, item in enumerate(catalogue['shop'], 1):
+        product_id = item['url'].split('/')[-1].split('-')[1]
+        name, light, photo = labels[product_id]
+        price = f"{item['price']:,}".replace(',', '\u00a0')
+        cards.append(template.replace('@name', name).replace('@light', light)
+                     .replace('@title', escape(item['title'])).replace('@price', price)
+                     .replace('@url', escape(item['url'])).replace('@photo', item['gallery'][photo])
+                     .replace('@anchor', f'kit-{number}'))
+    return ''.join(cards)
 
 
 def examples(item):
@@ -187,7 +223,7 @@ def detail_pages(page, services):
         </article>''', 'works.html')
 
 
-def extra(path):
+def extra(path, *, preview=False):
     slug = path.split('.')[0]
     if slug == 'unique_projects':
         honda = next(x for x in works if x['title'].lower() == 'honda cr-v')
@@ -205,23 +241,24 @@ def extra(path):
     if slug == 'shop':
         html = '<section class="wrap journal" id="catalog"><h2>Каталог студии</h2><p>Цены из каталога LEDTECHBEAMS. Перед заказом уточните стоимость и срок сборки у студии.</p>'
         html += '<details><summary>Условия предзаказа модулей</summary>' + paragraphs(catalogue['notice']) + '</details>'
-        for item in catalogue['shop']:
+        for number, item in enumerate(catalogue['shop'], 1):
+            anchor = f' id="kit-{number}"' if preview else ''
             title = escape(item['title'])
             price = f"{item['price']:,}".replace(',', ' ')
             specs = ''.join(f'<dt>{escape(a["title"])}</dt><dd>{escape(a["value"])}</dd>' for a in item['details'])
-            html += f'''<details><summary>{title} · {price} ₽</summary>{photos(item["gallery"], title)}
+            html += f'''<details{anchor}><summary>{title} · {price} ₽</summary>{photos(item["gallery"], title)}
                 <p><strong>{escape(item['short'])}</strong></p>{paragraphs(item["text"])}<dl>{specs}</dl>
                 <a href="{escape(item["url"])}">Наличие и заказ у студии ↗</a></details>'''
         return html + '</section>'
     return ''
 
 
-def supplements(path, services):
+def supplements(path, services, *, preview=False):
     slug = path.split('.')[0]
     sources = source_sections.copy()
     if path in services:
         sources[slug] = (slug, 'Подробнее об услуге')
-    html = extra(path)
+    html = extra(path, preview=preview)
     if path == 'studio.html':
         html += f'<section class="wrap journal notes"><details><summary>Чем занимается студия</summary>{story("home")}<a href="https://www.drive2.ru/users/shtirliznid/"><img class="drive-logo" loading="lazy" src="archive/80ced4f4b640cf.webp" alt=""> Блог на DRIVE2 ↗</a></details></section>'
     if slug in sources:

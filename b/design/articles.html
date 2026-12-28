@@ -1,35 +1,43 @@
-<section class="wrap feature workshop reading" id="feature">
-  <div>
-    <h1>Статьи и тесты</h1>
-    <label>Модель или тема<input type="search" placeholder="Например, Passat или тест"></label>
-    <div class="keywords" hidden role="group" aria-label="Быстрый поиск">
-      <button data-query="" aria-pressed="true">Все</button>
-      <button data-query="тест" aria-pressed="false">Тесты</button>
-      <button data-query="3D" aria-pressed="false">3D</button>
-      <button data-query="Chevrolet" aria-pressed="false">Chevrolet</button>
-      <button data-query="Passat" aria-pressed="false">Passat</button>
+<section class="night-test" id="feature" aria-labelledby="test-title">
+  <div class="test-copy">
+    <div class="test-kicker"><svg aria-hidden="true"><use href="#beam"/></svg>Дорожный тест</div>
+    <h1 id="test-title">Тёплый или холодный свет?</h1>
+    <p id="test-tip">Сдвиньте границу и сравните ближний свет двух модулей MATRIX BI-LED на одном участке дороги.</p>
+  </div>
+  <div class="test-frame">
+    <img src="archive/1ecdfd671b5c27.webp" alt="MATRIX BI-LED 5500 К на ночной дороге">
+    <img src="archive/576f177414f41c.webp" alt="Та же дорога в свете MATRIX BI-LED 4000 К">
+    <div class="test-guide" aria-hidden="true">
+      <svg viewBox="0 0 32 24"><path d="m11 6-6 6 6 6m10-12 6 6-6 6"/></svg>
+    </div>
+    <input type="range" min="0" max="100" value="50" aria-label="Доля кадра со светом 4000 К" aria-describedby="test-tip">
+    <div class="test-colours" aria-hidden="true"><span>4000 К</span><span>5500 К</span></div>
+  </div>
+  <a class="cta" href="read-sravnenie_biled_2023.html">Читать большой тест <svg aria-hidden="true"><use href="#ne"/></svg></a>
+</section>
+<section class="wrap editions" id="publications" aria-labelledby="publications-title">
+  <div class="editions-header">
+    <h2 id="publications-title">Статьи и тесты</h2>
+    <div class="edition-tools" hidden>
+      <div class="keywords" role="group" aria-label="Быстрый поиск">
+        <button data-query="" aria-pressed="true">Все</button>
+        <button data-query="тест" aria-pressed="false">Тесты</button>
+        <button data-query="3D" aria-pressed="false">3D</button>
+        <button data-query="Chevrolet" aria-pressed="false">Chevrolet</button>
+        <button data-query="Passat" aria-pressed="false">Passat</button>
+      </div>
+      <label>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <input type="search" placeholder="Модель или тема" aria-label="Модель или тема">
+      </label>
     </div>
   </div>
-  <div>
-    <div class="cover" aria-hidden="true"><img src="@cover" alt=""></div>
-    @articles
-    <p hidden role="status">Совпадений нет. Попробуйте другую модель или тему.</p>
-  </div>
-  <div class="archive">
-    <a href="https://www.youtube.com/channel/UCnAxnQI9i41OApZSpf0Cyzg/featured">Видео на YouTube ↗</a>
-  </div>
-</section>
-<section class="wrap process">
-  <div>
-    <h2>Как выглядит свет на дороге</h2>
-    <p>В дорожном тесте использовали разные модули. Передвигайте границу между двумя снимками, чтобы сравнить оттенки на одном участке.</p>
-    <a href="matrix.html#road">Сравнить 4000 К и 5500 К ↗</a>
-  </div>
-  <a href="matrix.html#road"><img src="4000.webp" loading="lazy" alt="Дорога в свете фар 4000 К. Открыть сравнение"></a>
-</section>
-<section class="wrap estimate">
-  <h2>Проекты студии</h2>
-  <div><a href="unique_projects.html">Адаптивный свет Touareg NF ↗</a><br>
+  @articles
+  <p hidden role="status">Совпадений нет. Попробуйте другую модель или тему.</p>
+  <div class="edition-links">
+    <a href="unique_projects.html">Адаптивный свет Touareg NF ↗</a>
     <a href="works.html">Фотографии до и после работы ↗</a>
+    <a href="matrix.html#road">Ещё одно сравнение света ↗</a>
+    <a href="https://www.youtube.com/channel/UCnAxnQI9i41OApZSpf0Cyzg/featured">Видео на YouTube ↗</a>
   </div>
 </section>
