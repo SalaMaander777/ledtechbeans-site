@@ -31,8 +31,11 @@ for path, (name, _) in services.items():
 designs = {file.name: file for file in (site / 'design').glob('*.html')}
 
 
+approved = {"contacts.html", "articles.html", "shop.html"}
+
+
 def page(path, title, content, parent=None, preview=False):
-    if not preview and path in designs:
+    if not preview and path in designs and path not in approved:
         page(path, title, content, parent, preview=True)
     active = parent or path
     current = 'location' if parent else 'page'
@@ -40,13 +43,14 @@ def page(path, title, content, parent=None, preview=False):
     start = re.sub(r'<title>.*?</title>', f'<title>{title} | LEDTECHBEAMS</title>', start)
     start = re.sub(r'  <(?:meta name="description"|link rel="preload" href="audi).*?\n', '', start)
     start = start.replace('<body>', '<body class="inner">').replace('<header>', '<header class="solid">')
-    feature = designs[path] if preview else site / 'features' / path
+    use_design = preview or path in approved
+    feature = designs[path] if use_design else site / 'features' / path
     if content == '@page':
         content = feature.read_text().strip()
         if path == 'bronirovanie.html':
             for block in ('hero', 'preparation', 'estimate'):
                 content = content.replace('@film-' + block, (site / f'film/{block}.html').read_text().rstrip())
-        if preview and path == 'shop.html':
+        if path == 'shop.html':
             content = content.replace('@products', library.shop_cards())
         if path == 'contacts.html':
             contacts = sections['contacts']
@@ -64,7 +68,7 @@ def page(path, title, content, parent=None, preview=False):
         if path == 'studio.html':
             content = content.replace('@reviews', library.review)
         if path == 'articles.html':
-            reading = library.article_links(reversed(library.articles), photos=preview)
+            reading = library.article_links(reversed(library.articles), photos=True)
             content = content.replace('@articles', reading)
         if path == 'ystanovka-linz.html':
             for block in ('shutter', 'mounting', 'estimate'):
@@ -113,7 +117,7 @@ def page(path, title, content, parent=None, preview=False):
 </head>''')
     if path == 'zamena-linz.html':
         start = start.replace('</head>', '<link rel="stylesheet" href="zamena-linz/lens.css">\n  <script defer src="zamena-linz/lens.js"></script>\n</head>')
-    content = library.local_links(content + library.supplements(path, services, preview=preview))
+    content = library.local_links(content + library.supplements(path, services, preview=use_design))
     start = start.replace('</head>', '  <link rel="stylesheet" href="library/library.css">\n  <script defer src="library/photos.js"></script>\n</head>')
     end = footer.replace('href="#top"', 'href="#page-start"').replace('</select>', options + '</select>')
     if 'class="project"' not in content:
@@ -124,7 +128,7 @@ def page(path, title, content, parent=None, preview=False):
     assert len(ids) == len(set(ids)), f'Повтор идентификатора на {path}'
     assert document.count('<h1') == 1, path
     assert 'noindex,nofollow' in document, path
-    if preview:
+    if use_design:
         slug = feature.stem
         assets = []
         if 'class="wrap installation-cost"' in content:
@@ -134,11 +138,17 @@ def page(path, title, content, parent=None, preview=False):
         if feature.with_suffix('.js').exists():
             assets.append(f'<script defer src="design/{slug}.js"></script>')
         document = document.replace('</head>', '  ' + '\n  '.join(assets) + '\n</head>')
+    if preview:
         for name, source in designs.items():
+            if name in approved:
+                continue
             document = document.replace(f'href="{name}', f'href="{source.stem}-preview.html')
         path = f'{slug}-preview.html'
     document = re.sub(r'[ \t]+$', '', document, flags=re.M)
     (site / path).write_text(document)
+    if path in approved:
+        # Сохраняем ссылки из согласования, включая якоря и параметры поиска.
+        (site / f"{feature.stem}-preview.html").write_text(document)
 
 
 def link(path, label):

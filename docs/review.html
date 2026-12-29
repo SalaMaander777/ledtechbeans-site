@@ -25,12 +25,9 @@
       <option value="led-preview.html">09 · Установка ДХО</option>
       <option value="remont-preview.html">10 · Ремонт фар</option>
       <option value="polirovka-preview.html">11 · Полировка</option>
-      <option value="contacts-preview.html">12 · Контакты</option>
       <option value="regions-preview.html">13 · Регионам</option>
       <option value="matrix-preview.html">14 · MATRIX BI-LED</option>
-      <option value="shop-preview.html">15 · Магазин</option>
       <option value="studio-preview.html">16 · О студии</option>
-      <option value="articles-preview.html">17 · Статьи и тесты</option>
       <option value="training-preview.html">18 · Обучение</option>
     </optgroup>
     <optgroup label="Текущие страницы">
@@ -44,11 +41,11 @@
     <option value="led.html">ДХО · линия огней</option>
     <option value="remont.html">Ремонт · фотографии</option>
     <option value="polirovka.html">Полировка · лупа</option>
-    <option value="contacts.html">Контакты · координаты</option>
+    <option value="contacts.html">12 · Контакты · утверждено</option>
     <option value="regions.html">Регионам · отправка</option>
-    <option value="shop.html">Магазин · выбор комплекта</option>
+    <option value="shop.html">15 · Магазин · утверждено</option>
     <option value="studio.html">Студия · фототур</option>
-    <option value="articles.html">Статьи · 9 публикаций</option>
+    <option value="articles.html">17 · Статьи и тесты · утверждено</option>
     <option value="training.html">Обучение · вопрос</option>
     <option value="services.html">Услуги · интерактивная фара</option>
     <option value="zamena-linz.html">Замена линз · Volvo</option>
@@ -76,7 +73,7 @@
     document.querySelector('#direct').href = '../b/' + current
   }
   function restorePage() {
-    const selected = location.hash.slice(1)
+    const selected = location.hash.slice(1).replace(/^(shop|articles|contacts)-preview\.html$/, '$1.html')
     pages.value = choices.includes(selected) ? selected : choices[0]
     updateLinks()
     frame.contentWindow.location.replace(document.querySelector('#direct').href)
