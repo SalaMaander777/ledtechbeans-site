@@ -1,22 +1,24 @@
-.shipping fieldset { border:0; padding:0; position:relative }
-.shipping legend { padding:0; font-size:clamp(24px,2.2vw,40px) }
-.shipping .parcel { background:radial-gradient(ellipse,#25334488,transparent 68%); padding-block:12px }
-.parcel svg { width:100%; height:auto; display:block; max-width:570px; margin:auto }
-.parcel .label { opacity:0 }
-.parcel .left { transform-origin:115px 110px }
-.parcel .right { transform-origin:423px 110px }
-.parcel .flap { transform:scaleX(.56) }
-.shipping:has(progress[value="1"]) .flap { transform:scaleX(.25) }
-.shipping:has(progress[value="2"]) .flap { transform:scaleX(-.28) }
-.shipping:has(progress[value="3"]) .flap { transform:scaleX(-.59) }
-.shipping:has(progress[value="4"]) .flap { transform:scaleX(-1) }
-.shipping:has(progress[value="4"]) .label { opacity:1 }
-.shipping .timeline-status { display:flex; align-items:center; gap:18px; margin:0 0 14px }
-.shipping output { flex:none; font-variant-numeric:tabular-nums }
-.shipping progress { height:8px }
-.shipping .switch-line { padding-block:13px }
-@media (prefers-reduced-motion:no-preference) {
-  .parcel .flap { transition:transform .55s var(--curve) }
-  .parcel .label { transition:opacity .2s }
-  .shipping:has(progress[value="4"]) .label { transition-delay:.25s }
+.delivery img {
+  width:100%;
+  aspect-ratio:1.6;
+  object-fit:cover;
+  border-radius:14px;
+}
+.delivery-steps a { gap:12px; font-weight:650 }
+.delivery-terms {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  gap:4vw;
+  padding-block:clamp(40px,5vw,90px);
+  border-top:1px solid var(--line);
+}
+.delivery-terms h2 { font-size:clamp(30px,3.15vw,58px) }
+.delivery-terms p {
+  color:#bfccd9;
+  font-size:clamp(16px,1.22vw,21px);
+  line-height:1.6;
+}
+.delivery-terms p + p { margin-top:18px }
+@media(max-width:800px){
+  .delivery-terms { grid-template-columns:minmax(0,1fr); gap:20px }
 }
