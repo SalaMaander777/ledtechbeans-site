@@ -21,7 +21,6 @@
   <button aria-label="Предыдущая страница">←</button>
   <select aria-label="Страница">
     <optgroup label="Макеты на рассмотрении">
-      <option value="studio-preview.html">16 · Команда и эмблема LTB</option>
       <option value="zapotevanie-preview.html">08 · Герметичность фар</option>
       <option value="led-preview.html">09 · Установка ДХО</option>
     </optgroup>
@@ -39,7 +38,7 @@
     <option value="contacts.html">12 · Контакты · утверждено</option>
     <option value="regions.html">13 · Регионам · утверждено</option>
     <option value="shop.html">15 · Магазин · утверждено</option>
-    <option value="studio.html">16 · О студии · принято на этом этапе</option>
+    <option value="studio.html">16 · О студии · утверждено</option>
     <option value="articles.html">17 · Статьи и тесты · утверждено</option>
     <option value="training.html">18 · Обучение · заглушка</option>
     <option value="services.html">Услуги · интерактивная фара</option>
@@ -68,7 +67,7 @@
     document.querySelector('#direct').href = '../b/' + current
   }
   function restorePage() {
-    const selected = location.hash.slice(1).replace(/^(shop|articles|contacts|training|polirovka|regions|remont|matrix)-preview\.html$/, '$1.html')
+    const selected = location.hash.slice(1).replace(/^(shop|articles|contacts|training|polirovka|regions|remont|matrix|studio)-preview\.html$/, '$1.html')
     pages.value = choices.includes(selected) ? selected : choices[0]
     updateLinks()
     frame.contentWindow.location.replace(document.querySelector('#direct').href)

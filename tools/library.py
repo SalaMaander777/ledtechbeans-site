@@ -233,8 +233,6 @@ def extra(path, *, preview=False):
           <a href="read-valeo_intellect.html"><img loading="lazy" src="works/xc60.jpg" alt="">Volvo XC60 · сканирование и печать переходника ↗</a>
           <a href="read-zamena_linz_v_tuareg.html"><img loading="lazy" src="../assets/vw.webp" alt="">Touareg NF · печатный прототип радиатора ↗</a>
         </div></section>'''
-    if slug == 'studio':
-        return f'<section class="wrap journal"><h2>В мастерской</h2>{photos(catalogue["photos"], "Студия LEDTECHBEAMS")}</section>'
     if slug == 'contacts':
         return f'<section class="wrap journal"><h2>Отзывы клиентов</h2>{review}</section>'
     if slug == 'shop':
@@ -252,22 +250,16 @@ def extra(path, *, preview=False):
     return ''
 
 
-def studio_team():
-    source, title = source_sections['studio']
-    return f'<section class="wrap journal notes" id="team"><details><summary>{title}</summary>{story(source)}</details></section>'
-
-
-def supplements(path, services, *, preview=False, proposal=False):
+def supplements(path, services, *, preview=False):
     slug = path.split('.')[0]
     sources = source_sections.copy()
     if path in services:
         sources[slug] = (slug, 'Подробнее об услуге')
-    html = '' if proposal and slug == 'studio' else extra(path, preview=preview)
+    html = extra(path, preview=preview)
     if path == 'studio.html':
-        if proposal:
-            html = f'<section class="wrap journal notes"><details><summary>В мастерской</summary>{photos(catalogue["photos"], "Студия LEDTECHBEAMS")}</details></section>'
-            images = [img for block in catalogue['pages']['about_us']['blocks'] for img in block['images']]
-            html += f'<section class="wrap journal notes"><details><summary>Архив разработок студии</summary>{photos(images, "Разработки LEDTECHBEAMS")}</details></section>'
+        html = f'<section class="wrap journal notes"><details><summary>В мастерской</summary>{photos(catalogue["photos"], "Студия LEDTECHBEAMS")}</details></section>'
+        images = [img for block in catalogue['pages']['about_us']['blocks'] for img in block['images']]
+        html += f'<section class="wrap journal notes"><details><summary>Архив разработок студии</summary>{photos(images, "Разработки LEDTECHBEAMS")}</details></section>'
         html += f'<section class="wrap journal notes"><details><summary>Чем занимается студия</summary>{story("home")}<a href="https://www.drive2.ru/users/shtirliznid/"><img class="drive-logo" loading="lazy" src="archive/80ced4f4b640cf.webp" alt=""> Блог на DRIVE2 ↗</a></details></section>'
         sources.pop(slug)  # Блок команды уже стоит перед отзывами.
     if preview and slug == 'regions':
