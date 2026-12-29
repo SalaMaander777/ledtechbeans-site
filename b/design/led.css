@@ -1,25 +1,66 @@
-.drl-stage { position:relative; isolation:isolate; border-radius:16px; overflow:hidden; background:radial-gradient(ellipse at 50% 80%,#1c3851,#05080d 74%); padding:4% 3% 52px }
-.drl-stage svg { width:100%; height:auto; display:block; mix-blend-mode:screen }
-.drl-stage image { filter:brightness(.68) }
-.drl-stage path { display:none; stroke:white; stroke-width:10; stroke-linecap:round; fill:none; filter:drop-shadow(0 0 4px #cffaff) drop-shadow(0 0 12px #4aadff) drop-shadow(0 0 26px #399aff) }
-.drl:has([value=low]:checked) .low, .drl:has([value=high]:checked) .high { display:block }
-.drl-right { transform:translate(200%,0) scale(-1,1) }
-.drl-stage:has(input:checked) .drl-left { transform:translate(0,25%) scale(.48) }
-.drl-stage:has(input:checked) .drl-right { transform:translate(100%,25%) scale(-.48,.48) }
-.drl-pair { display:flex; align-items:center; justify-content:center; min-height:44px; position:absolute; inset:auto 0 6px; gap:10px; font-size:15px }
-.inner .drl .modes { margin:18px auto 0; flex-wrap:nowrap; gap:6px }
-.drl figcaption { text-align:center; font-size:14px; text-wrap:balance }
+.inner .drl { grid-template-columns:37% minmax(0,1fr); gap:1% }
+.inner .drl h1 { font-size:clamp(46px,5.45vw,96px); line-height:1.02; letter-spacing:-.055em }
+.drl-copy p { margin-block:24px; max-width:36ch; text-wrap:pretty }
+.drl-demo { margin:0 calc(-.7 * var(--pad)) 0 -3%; pointer-events:none }
+.drl-stage {
+  position:relative;
+  aspect-ratio:2.05;
+  overflow:hidden;
+  mask-image:radial-gradient(ellipse 51% 51% at 50% 50%,#000 54%,transparent 100%);
+}
+.drl-stage img {
+  position:absolute;
+  width:112%; max-width:none; height:auto;
+  left:-8.6%; top:-14%;
+}
+/* Кузов остаётся неподвижным. В каждом режиме виден только свет нужной секции. */
+.drl-stage img:first-child {
+  filter:grayscale(.72) brightness(.42) contrast(1.18);
+  mask-image:radial-gradient(ellipse 13% 9% at 30% 51%,#0004 45%,black),
+             radial-gradient(ellipse 15% 10% at 72% 51%,#0004 44%,black);
+  mask-composite:intersect;
+}
+.drl-white { filter:saturate(.27) contrast(1.26) brightness(1.1) }
+.drl-left {
+  mask-image:radial-gradient(ellipse 6.5% 10% at 25.2% 48.9%,black 39%,transparent),
+             radial-gradient(ellipse 9% 9% at 34% 53.8%,black 35%,transparent);
+}
+.drl-right {
+  mask-image:radial-gradient(ellipse 6.7% 10% at 78% 49.5%,black 37%,transparent),
+             radial-gradient(ellipse 10% 12% at 64.2% 54.5%,black 29%,transparent);
+}
+.drl-amber {
+  opacity:0;
+  transform:translate(-.62%,-1.42%);
+  mask-image:radial-gradient(ellipse 9% 15% at 78% 51%,black 29%,transparent),
+             radial-gradient(ellipse 13% 16% at 66% 55%,black 24%,transparent);
+}
+.drl-demo figcaption { display:grid; margin:0; text-align:center; font-size:clamp(14px,1.12vw,19px) }
+.drl-demo figcaption span { grid-area:1/1 }
+.drl-demo figcaption span+span { color:var(--accent); opacity:0 }
+.drl-process p { margin-bottom:0 }
+.drl-process a { margin-top:16px }
+
 @media(prefers-reduced-motion:no-preference) {
-  .drl-stage g { transition:transform .52s cubic-bezier(.25,.7,.12,1) }
-  .drl-stage path { stroke-dasharray:1; animation:draw-drl .68s ease-out }
-  @keyframes draw-drl { from {stroke-dashoffset:1} to {stroke-dashoffset:0} }
+  .drl-demo.is-loading .drl-white { opacity:0 }
+  .drl-demo.is-lit :is(.drl-white,.drl-amber,figcaption span) { animation-duration:5s; animation-timing-function:ease-in-out }
+  .drl-demo.is-lit .drl-left { animation-name:drl-on }
+  .drl-demo.is-lit .drl-right { animation-name:drl-switch }
+  .drl-demo.is-lit .drl-amber { animation-name:drl-turn }
+  .drl-demo.is-lit figcaption span:first-child { animation-name:drl-day-caption }
+  .drl-demo.is-lit figcaption span:last-child { animation-name:drl-turn-caption }
+  @keyframes drl-on { 0%,7% {opacity:0} 21%,100% {opacity:1} }
+  @keyframes drl-switch { 0%,7%,39%,72% {opacity:0} 21%,35%,83%,100% {opacity:1} }
+  @keyframes drl-turn { 0%,39%,49%,56%,66%,100% {opacity:0} 41%,47%,58%,64% {opacity:1} }
+  @keyframes drl-day-caption { 0%,34%,79%,100% {opacity:1} 39%,73% {opacity:0} }
+  @keyframes drl-turn-caption { 0%,37%,76%,100% {opacity:0} 42%,71% {opacity:1} }
 }
 @media(max-width:800px) {
-  .inner .drl { gap:14px }
-  .drl>div { display:contents }
-  .drl .return { margin-bottom:-10px; justify-self:start }
-  .drl figure { grid-row:3 }
-  .drl p { margin:0 }
-  .drl .modes label { font-size:clamp(13px,3.9vw,15px); padding-inline:3.2vw }
+  .inner main>.drl:first-child { grid-template-columns:minmax(0,1fr); gap:0; padding-block:30px 42px }
+  .drl-copy { display:contents }
+  .drl-copy .return { display:none }
+  .inner .drl h1 { font-size:clamp(32px,10vw,58px) }
+  .drl-demo { grid-row:2; margin:12px calc(-1 * var(--pad)) 0 }
+  .drl-copy p { max-width:48ch; margin:18px 0 22px }
+  .drl .cta { font-size:clamp(14px,4vw,17px) }
 }
-.drl label { margin:0 }

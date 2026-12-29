@@ -82,7 +82,7 @@ def page(path, title, content, parent=None, preview=False):
                 content = content.replace('@paint-' + block, (site / f'paint/{block}.html').read_text().rstrip())
         if path in services:
             name, photo = services[path]
-            label = 'Узнать стоимость и срок' if use_design and path == 'zapotevanie.html' else 'Запросить расчёт'
+            label = 'Узнать стоимость и срок' if use_design and path in ('zapotevanie.html', 'led.html') else 'Запросить расчёт'
             button = f'<button class="cta" data-quote="{name}">{label} {arrow}</button>'
             content = content.replace('@quote', button).replace('@service', name).replace('@photo', photo)
         start = start.replace('</head>', """  <link rel="stylesheet" href="features/features.css">
@@ -143,7 +143,7 @@ def page(path, title, content, parent=None, preview=False):
             if not asset.exists():
                 continue
             url = str(asset.relative_to(site))
-            if slug in ('matrix', 'studio', 'zapotevanie'):
+            if slug in ('matrix', 'studio', 'zapotevanie', 'led'):
                 url += f'?v={crc32(asset.read_bytes()):08x}'
             if suffix == '.css':
                 assets.append(f'<link rel="stylesheet" href="{url}">')
@@ -152,7 +152,8 @@ def page(path, title, content, parent=None, preview=False):
         document = document.replace('</head>', '  ' + '\n  '.join(assets) + '\n</head>')
     if preview:
         for name, source in designs.items():
-            if name in approved:
+            # Отклонённый вариант ремонта с Pajero снят с просмотра.
+            if name in approved or name == 'remont.html':
                 continue
             document = document.replace(f'href="{name}', f'href="{source.stem}-preview.html')
         path = f'{slug}-preview.html'
