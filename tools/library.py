@@ -265,14 +265,14 @@ def supplements(path, services, *, preview=False):
     html = extra(path, preview=preview)
     if path == 'studio.html':
         html += f'<section class="wrap journal notes"><details><summary>Чем занимается студия</summary>{story("home")}<a href="https://www.drive2.ru/users/shtirliznid/"><img class="drive-logo" loading="lazy" src="archive/80ced4f4b640cf.webp" alt=""> Блог на DRIVE2 ↗</a></details></section>'
-    if preview and slug == 'studio':
         sources.pop(slug)  # Блок команды уже стоит перед отзывами.
     if preview and slug == 'regions':
         # В макете инструкция раскрыта сразу в основном содержимом.
         sources.pop(slug)
     if slug in sources:
         source, title = sources[slug]
-        html += f'<section class="wrap journal notes"><details><summary>{title}</summary>{story(source)}</details></section>'
+        anchor = ' id="history"' if slug == 'matrix' else ''
+        html += f'<section class="wrap journal notes"><details{anchor}><summary>{title}</summary>{story(source)}</details></section>'
 
     if path in services:
         projects = [item for item in works if slug in examples(item)]

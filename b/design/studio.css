@@ -1,8 +1,8 @@
 .inner main>.visit:first-child {padding:clamp(26px,3.5vw,72px) var(--pad);grid-template-columns:minmax(0,40fr) minmax(0,55fr);gap:4vw;background:linear-gradient(150deg,#06090d,#0c131b 68%,var(--bg))}
 .visit small {color:var(--accent);display:flex;align-items:center;gap:7px;font-size:16px}
 .visit small svg {width:18px}
-.inner .visit h1 {font-size:clamp(31px,4.5vw,84px);margin-block:18px 24px}
-.visit-copy p {max-width:43ch}
+.inner .visit h1 {font-size:clamp(30px,4.15vw,78px);letter-spacing:-.025em;line-height:1.13;margin-block:18px 24px}
+.visit-copy p {max-width:49ch;text-wrap:pretty}
 .visit-controls {display:flex;align-items:center;gap:20px;margin:clamp(14px,2vw,36px) 0 16px}
 .visit-controls output {font-variant-numeric:tabular-nums;letter-spacing:.08em}
 .visit-controls button {border-radius:50%;width:46px;height:46px;font-size:21px;border:1px solid #8291a1}
@@ -20,7 +20,7 @@
 @media(max-width:800px){
   .inner main>.visit:first-child {grid-template-columns:minmax(0,1fr);gap:12px;padding-block:20px 32px}
   .visit-copy {display:contents}
-  .inner .visit h1 {font-size:clamp(26px,7.45vw,52px);text-wrap:initial;margin:0}
+  .inner .visit h1 {font-size:clamp(25px,7.2vw,50px);text-wrap:balance;margin:0}
   .visit-copy p {margin:0;max-width:55ch}
   .visit-slider {display:contents}
   .visit-slider div {grid-row:3}
@@ -35,4 +35,8 @@
 .visit:not(.visiting) :is(.visit-thumbs,.visit-controls) {display:none}
 
 #feature {scroll-margin-top:72px}
-#feedback {scroll-margin-top:72px}
+#feedback, #team {scroll-margin-top:72px}
+.inner #team {max-width:none}
+#team p, #team .photo-strip {margin-inline:0}
+#team p {text-wrap:pretty}
+#team summary {letter-spacing:normal;text-wrap:initial}

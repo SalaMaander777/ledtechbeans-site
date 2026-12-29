@@ -5,6 +5,9 @@
 .module-intro small { color:var(--accent); font-size:clamp(14px,1.12vw,20px) }
 .inner .module-lab h1 { font-size:clamp(36px,4.45vw,83px); margin-block:16px 24px }
 .module-intro p { max-width:39ch }
+#history { scroll-margin-top:80px }
+.module-lab figure a { justify-content:center; font-weight:600 }
+.module-lab figure a:hover { text-decoration:underline }
 .module-lab figure { display:grid; justify-items:center; text-align:center }
 .module-lab .model { min-height:clamp(330px,33vw,630px) }
 .module-lab .parts[hidden] { display:none }

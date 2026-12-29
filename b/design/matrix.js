@@ -4,6 +4,14 @@
   const controls = figure.querySelector('.parts')
   const buttons = controls.querySelectorAll('button')
   const caption = figure.querySelector('figcaption')
+  const historyArticle = document.getElementById('history')
+  function showHistory() {
+    historyArticle.open = true
+    requestAnimationFrame(() => historyArticle.scrollIntoView({behavior:'instant'}))
+  }
+  figure.querySelector('a[href="#history"]').addEventListener('click', showHistory)
+  if (location.hash === '#history') showHistory()
+
   let model
   try {
     const {build} = await import('../optics.js?v=4')
