@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LTB · Эмблема LEDTECHBEAMS</title>
+<style>
+  body {
+    margin: 0;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: radial-gradient(ellipse at 50% 42%, #20242b, #0b0d11 53%, #050609);
+  }
+  canvas, img { grid-area: 1 / 1; }
+  canvas { width: min(100vw, 88vh, 820px); aspect-ratio: 1; touch-action: pinch-zoom; }
+  img { width: min(65vw, 48vh); }
+</style>
+<body>
+  <canvas role="img" aria-label="Объёмная эмблема LTB"></canvas>
+  <img hidden src="../assets/logo.webp" alt="LEDTECHBEAMS">
+  <script type="module" src="design/logo.js"></script>
+</body>
+</html>
