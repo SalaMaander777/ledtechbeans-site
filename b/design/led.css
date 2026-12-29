@@ -27,7 +27,7 @@
   position:absolute;
   z-index:-1;
   left:50%;
-  bottom:calc(34px - .067 * var(--frame));
+  bottom:calc(56px - .067 * var(--frame));
   width:var(--frame);
   aspect-ratio:1672 / 941;
   max-width:none;
@@ -41,29 +41,81 @@
              radial-gradient(ellipse 5.3% 3.3% at 65.3% 60%,#0002 67%,black);
   mask-composite:intersect;
 }
+.drl-night { position:absolute; inset:0; background:#01040a; opacity:.16 }
 /* Секции и блики используют те же координаты, что и кузов. */
 .drl-light {
   position:absolute;
   inset:55% 28% 35% 60%;
-  filter:drop-shadow(0 0 5px #aadaff) drop-shadow(0 0 14px #73baff99);
+  --glow:#76baff;
+  --core:#e0f7ff;
 }
 .drl-left { left:28%; right:60% }
 .drl-light::before {
   content:"";
   position:absolute;
   inset:0;
+  z-index:1;
   background:url(../audi.webp) 68.1818% 61.1111% / 833.3333% 1000% no-repeat;
   clip-path:polygon(13% 53%,60% 44%,70% 30%,77% 31%,74% 53%,23% 69%);
-  filter:brightness(1.4);
+  filter:brightness(1.45);
 }
 .drl-left::before { background-position-x:31.8182%; clip-path:polygon(87% 53%,40% 44%,30% 30%,23% 31%,26% 53%,77% 69%) }
-.drl-amber {
-  opacity:0;
-  filter:drop-shadow(0 0 5px #ff8500) drop-shadow(0 0 14px #ff7b00b0);
+/* Рассеянный ореол на стекле и короткий блик в объективе. */
+.drl-light::after, .drl-light i {
+  content:"";
+  position:absolute;
+  inset:-46% -34%;
+  background:radial-gradient(ellipse 40% 20%,var(--core),transparent 80%),
+             radial-gradient(ellipse closest-side,var(--glow),transparent);
+  mix-blend-mode:screen;
+  opacity:.46;
 }
-.drl-amber::before { filter:grayscale(1) brightness(.75) sepia(1) saturate(8) hue-rotate(-18deg) }
+.drl-light:not(.drl-amber) i {
+  z-index:2;
+  inset:-35% -75%;
+  background:radial-gradient(ellipse 49% 1.1%,white,transparent),
+             radial-gradient(ellipse 24% 3%,#c2ecffbd,transparent),
+             radial-gradient(ellipse 4% 8%,#fff,transparent);
+  transform:scale(.65);
+  opacity:.48;
+}
+.drl-amber {
+  --glow:#ff6200;
+  --core:#ffb425;
+  opacity:0;
+}
+.drl-light.drl-amber {
+  inset:62% 30.9% 36% 64.1%;
+  transform:rotate(-4deg);
+  filter:drop-shadow(0 0 3px #ff7600);
+}
+.drl-amber::before { content:none }
+.drl-amber::after { inset:-170% -60%; opacity:.55 }
+.drl-amber i {
+  inset:30% 0;
+  z-index:1;
+  opacity:1;
+  border-radius:1px;
+  transform-origin:left;
+  background:repeating-linear-gradient(90deg,transparent 0 10%,#f67200 9% 11%),
+             linear-gradient(#ff9100,#fff6ac 48%,#ffb000);
+}
+.drl-road {
+  position:absolute;
+  top:84%;
+  width:20%;
+  height:16%;
+  left:56%;
+  background:url(../audi.webp) 70% bottom/500% 625% no-repeat;
+  mask-image:radial-gradient(ellipse 42% 62% at 50% 65%,#000c,transparent);
+  filter:brightness(2.6) saturate(.82);
+  mix-blend-mode:screen;
+}
+.drl-road.drl-left { left:24%; background-position-x:30% }
+.drl-road.drl-amber { filter:brightness(3) grayscale(1) sepia(1) saturate(8) hue-rotate(-22deg) }
 .drl-demo figcaption { text-shadow:0 1px 6px #000; display:grid; line-height:28px; font-size:clamp(16px,1.4vw,24px); font-weight:650 }
 .drl-demo figcaption span { grid-area:1/1 }
+.drl-demo small { color:#bfccda; font-size:13px; line-height:22px; font-weight:500 }
 .drl-demo figcaption span+span { color:var(--accent); opacity:0 }
 .drl-copy { display:flex; align-items:center; justify-content:space-between; gap:3vw; max-width:1080px; margin:32px auto 0; width:calc(100% - 2 * var(--pad)); text-align:left }
 .drl-copy p { max-width:62ch; color:#c3cdd7; font-size:clamp(16px,1.25vw,20px); line-height:1.55; text-wrap:pretty }
@@ -72,16 +124,30 @@
 .drl-process a { margin-top:16px }
 
 @media(prefers-reduced-motion:no-preference) {
-  .drl-demo.is-loading .drl-light { opacity:0 }
-  .drl-demo.is-lit :is(.drl-light,figcaption span) { animation-duration:5s; animation-timing-function:ease-in-out }
+  .drl-demo.is-loading :is(.drl-light,.drl-road) { opacity:0 }
+  .drl-demo.is-loading .drl-night { opacity:.94 }
+  .drl-demo.is-lit :is(.drl-light,.drl-road,.drl-night,.drl-light i,figcaption span) { animation-duration:5s; animation-timing-function:ease-in-out }
   .drl-demo.is-lit .drl-left { animation-name:drl-on }
   .drl-demo.is-lit .drl-right { animation-name:drl-switch }
   .drl-demo.is-lit .drl-amber { animation-name:drl-turn }
   .drl-demo.is-lit figcaption span:first-child { animation-name:drl-day-caption }
-  .drl-demo.is-lit figcaption span:last-child { animation-name:drl-turn-caption }
-  @keyframes drl-on { 0%,7% {opacity:0} 21%,100% {opacity:1} }
-  @keyframes drl-switch { 0%,7%,39%,72% {opacity:0} 21%,35%,83%,100% {opacity:1} }
-  @keyframes drl-turn { 0%,39%,49%,56%,66%,100% {opacity:0} 41%,47%,58%,64% {opacity:1} }
+  .drl-demo.is-lit figcaption span:last-of-type { animation-name:drl-turn-caption }
+  .drl-demo.is-lit .drl-night { animation-name:drl-reveal }
+  .drl-demo.is-lit .drl-light:not(.drl-amber) i { animation-name:drl-flare }
+  .drl-demo.is-lit .drl-amber i { animation-name:drl-sweep; animation-timing-function:linear }
+  @keyframes drl-reveal { 0%,7% {opacity:.94} 26% {opacity:.32} 84%,100% {opacity:.16} }
+  @keyframes drl-flare {
+    0%,7% {opacity:0; transform:scale(.3)}
+    14%,80% {opacity:1; transform:scale(1.24)}
+    26%,71%,95%,100% {opacity:.48; transform:scale(.65)}
+  }
+  @keyframes drl-sweep {
+    0%,39%,55%,56% {transform:scaleX(0)}
+    44%,54%,61%,100% {transform:scaleX(1)}
+  }
+  @keyframes drl-on { 0%,7% {opacity:0} 14%,100% {opacity:1} }
+  @keyframes drl-switch { 0%,7%,39%,72% {opacity:0} 14%,35%,80%,100% {opacity:1} }
+  @keyframes drl-turn { 0%,39%,51%,56%,68%,100% {opacity:0} 42%,49%,59%,66% {opacity:1} }
   @keyframes drl-day-caption { 0%,34%,79%,100% {opacity:1} 39%,73% {opacity:0} }
   @keyframes drl-turn-caption { 0%,37%,76%,100% {opacity:0} 42%,71% {opacity:1} }
 }
