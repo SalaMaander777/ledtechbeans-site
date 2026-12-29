@@ -5,30 +5,48 @@
 }
 .inner .defog h1 { font-size:clamp(44px,5.6vw,98px); line-height:1.02; letter-spacing:-.055em }
 .defog-copy p { max-width:36ch; margin-block:24px; text-wrap:pretty }
-.defog-lamp { position:relative; isolation:isolate; background-color:#060d14; background-image:radial-gradient(ellipse,#213349,transparent 70%) }
-.defog-lamp img { display:block; width:100%; height:auto; mix-blend-mode:screen; mask-image:linear-gradient(black 81%,transparent) }
-.defog-lamp canvas,.defog-lamp::before,.defog-lamp::after {
-  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+.defog-lamp {
+  aspect-ratio:7/4;
+  position:relative;
+  margin-right:calc(-1 * var(--pad));
+  mix-blend-mode:screen;
 }
-.defog-lamp::before,.defog-lamp::after {
-  content:""; transform-origin:32.5% 44%; z-index:1; mix-blend-mode:screen;
-  background:radial-gradient(ellipse 22% 44% at 32.5% 44%,white 4%,#e5fbffed 13%,#8acfff99 26%,#458fff40 47%,transparent);
+.defog-lamp :is(img,video) {
+  display:block;
+  width:100%;
+  height:auto;
+  mask-image:linear-gradient(transparent,#000 12%,#000 76%,transparent 99%);
 }
-.defog-lamp::after { background:radial-gradient(ellipse 32% 1.5% at 32.5% 44%,#fff,#a3dbff55 45%,transparent) }
-.defog-lamp canvas { z-index:2 }
+.defog-caption {
+  position:absolute;
+  inset:auto 0 -14px 0;
+  display:grid;
+  justify-content:center;
+  color:#c3cdd7;
+  text-align:center;
+  font-size:clamp(14px,1.12vw,19px);
+}
+.defog-caption span { grid-area:1/1; opacity:0 }
+.defog-lamp[data-stage="wet"] span:first-child,
+.defog-lamp[data-stage="drying"] span:nth-child(2),
+.defog-lamp:not([data-stage]) span:last-child { opacity:1 }
+@media(prefers-reduced-motion:no-preference) {
+  .defog-caption span { transition:opacity .18s ease-out }
+}
+.defog-lamp video { position:absolute; inset:0; pointer-events:none }
+@media(scripting:enabled) and (prefers-reduced-motion:no-preference) {
+  .defog-lamp:has(video) img { display:none }
+}
 .inner .moisture { align-items:start }
 .moisture h2 { max-width:15ch }
 .moisture p { margin-bottom:0 }
-@media(prefers-reduced-motion:no-preference) {
-  .defog-lamp.defog-active::before,.defog-lamp.defog-active::after { animation:ignite 1.35s .4s backwards }
-  @keyframes ignite { from {opacity:0} 60% {opacity:1; transform:scale(1.08); transform-origin:32.5% 44%} }
-}
 @media(max-width:800px) {
   .inner main>.defog:first-child { grid-template-columns:minmax(0,1fr); gap:0; padding-block:30px 42px }
   .defog-copy { display:contents }
   .defog-copy .return { display:none }
   .inner .defog h1 { font-size:clamp(30px,8.7vw,58px) }
-  .defog-lamp { grid-row:2; width:min(100%,520px); margin:22px auto 0 }
+  .defog-lamp { grid-row:2; margin:16px calc(-1 * var(--pad)) 18px 0 }
+  .defog-caption { right:var(--pad); bottom:-12px }
   .defog-copy p { margin:14px 0 20px; max-width:46ch }
   .defog .cta { font-size:clamp(14px,4vw,17px) }
 }

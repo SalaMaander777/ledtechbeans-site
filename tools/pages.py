@@ -143,7 +143,7 @@ def page(path, title, content, parent=None, preview=False):
             if not asset.exists():
                 continue
             url = str(asset.relative_to(site))
-            if slug in ('matrix', 'studio'):
+            if slug in ('matrix', 'studio', 'zapotevanie'):
                 url += f'?v={crc32(asset.read_bytes()):08x}'
             if suffix == '.css':
                 assets.append(f'<link rel="stylesheet" href="{url}">')

@@ -30,8 +30,8 @@
   <link rel="stylesheet" href="library/library.css">
   <script defer src="library/photos.js"></script>
   <link rel="stylesheet" href="installation/estimate.css">
-  <link rel="stylesheet" href="design/zapotevanie.css">
-  <script defer src="design/zapotevanie.js"></script>
+  <link rel="stylesheet" href="design/zapotevanie.css?v=8b8b07df">
+  <script defer src="design/zapotevanie.js?v=dc8b69eb"></script>
 </head>
 <body class="inner">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -68,8 +68,16 @@
     <button class="cta" data-quote="Восстановление герметичности фар">Узнать стоимость и срок <svg aria-hidden="true"><use href="#ne"/></svg></button>
   </div>
   <div class="defog-lamp">
-    <img src="services/lamp.webp" width="1774" height="887" alt="Фара с прозрачным стеклом и включённой линзой" fetchpriority="high">
-    <canvas width="1500" height="750" aria-hidden="true"></canvas>
+    <img loading="lazy" src="design/defog/clear.jpg" width="1400" height="800" alt="Фара с прозрачным стеклом и включённой линзой">
+    <video muted playsinline preload="none" width="1400" height="800" aria-hidden="true" disablepictureinpicture>
+      <source src="design/defog/glass.mp4" type="video/mp4">
+      <source src="design/defog/glass.webm" type="video/webm">
+    </video>
+    <div class="defog-caption" aria-hidden="true">
+      <span>Конденсат на стекле</span>
+      <span>Просушка фары</span>
+      <span>После герметизации</span>
+    </div>
   </div>
 </section>
 <section class="wrap process moisture" id="process">
