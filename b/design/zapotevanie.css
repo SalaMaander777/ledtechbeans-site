@@ -1,48 +1,34 @@
-.inspector { position:relative; background:radial-gradient(ellipse,#1f3045,transparent 71%) }
-.inspector img { width:100%; height:auto; display:block; mix-blend-mode:screen }
-.inspector svg { position:absolute; inset:0; width:100%; height:100%; stroke-width:3 }
-.inspector :is(.edge,.housing,.pane) { opacity:0; stroke:var(--accent); filter:drop-shadow(0 0 6px #ff9700) }
-.inspector .housing { fill:#ffad453b }
-.inspector .pane { stroke:#b9edff; filter:none }
-.survey:has(#joint[open]) .edge,.survey:has(#glass[open]) .pane,.survey:has(#case[open]) .housing { opacity:1 }
-.inspector button {
-  position:absolute; translate:-50% -50%; width:44px; height:44px; display:grid; place-items:center;
-  font-size:16px; font-weight:750; color:white; isolation:isolate;
+.inner .defog {
+  grid-template-columns: 40% minmax(0,1fr);
+  gap: 2%;
+  padding-block: clamp(48px,7vw,132px);
 }
-.inspector button::before {
-  content:""; position:absolute; inset:6px; z-index:-1; border:1px solid #d6eaff;
-  border-radius:50%; background:#081421eb; box-shadow:0 2px 14px #020915;
+.inner .defog h1 { font-size:clamp(44px,5.6vw,98px); line-height:1.02; letter-spacing:-.055em }
+.defog-copy p { max-width:36ch; margin-block:24px; text-wrap:pretty }
+.defog-lamp { position:relative; isolation:isolate; background-color:#060d14; background-image:radial-gradient(ellipse,#213349,transparent 70%) }
+.defog-lamp img { display:block; width:100%; height:auto; mix-blend-mode:screen; mask-image:linear-gradient(black 81%,transparent) }
+.defog-lamp canvas,.defog-lamp::before,.defog-lamp::after {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
 }
-.inspector button:nth-of-type(1) { left:74%; top:71% }
-.inspector button:nth-of-type(2) { left:49%; top:42% }
-.inspector button:nth-of-type(3) { left:21.5%; top:8% }
-.inspector button[aria-expanded=true] { color:#070f18 }
-.inspector button[aria-expanded=true]::before { background:var(--accent); border-color:var(--accent); box-shadow:0 0 21px #ffa638ad }
-.inspector button:hover::before { border:2px solid var(--accent) }
-.inspection summary { font-size:clamp(16px,1.35vw,23px); gap:12px; padding-block:14px; justify-content:start }
-.inspection summary::after { margin-left:auto }
-.inspection summary b { display:grid; place-items:center; border:1px solid; border-radius:50%; width:26px; height:26px; font-size:14px; flex:none }
-.inspection details p { margin:0 0 14px 38px; max-width:52ch }
-.inspection .cta { margin-top:24px }
-.moisture figure { background:radial-gradient(ellipse,#192e44,#0b141f); border-radius:16px; overflow:hidden }
-.moisture svg { width:100%; height:auto; display:block; margin-top:12px }
-.moisture figcaption { padding:8px 18px 20px; font-size:15px; color:#becfdf }
-.moisture li:first-child p { margin-bottom:0 }
+.defog-lamp::before,.defog-lamp::after {
+  content:""; transform-origin:32.5% 44%; z-index:1; mix-blend-mode:screen;
+  background:radial-gradient(ellipse 22% 44% at 32.5% 44%,white 4%,#e5fbffed 13%,#8acfff99 26%,#458fff40 47%,transparent);
+}
+.defog-lamp::after { background:radial-gradient(ellipse 32% 1.5% at 32.5% 44%,#fff,#a3dbff55 45%,transparent) }
+.defog-lamp canvas { z-index:2 }
+.inner .moisture { align-items:start }
+.moisture h2 { max-width:15ch }
+.moisture p { margin-bottom:0 }
 @media(prefers-reduced-motion:no-preference) {
-  .survey:has(#joint[open]) .edge { stroke-dasharray:1; animation:inspect-edge 1.25s ease-out }
-  @keyframes inspect-edge { from { stroke-dashoffset:1 } }
-  .inspector :is(.pane,.housing) { transition:opacity .35s }
-  .moisture.visible .water { animation:flow 1.4s linear 3 }
-  @keyframes flow { to { stroke-dashoffset:-78 } }
+  .defog-lamp.defog-active::before,.defog-lamp.defog-active::after { animation:ignite 1.35s .4s backwards }
+  @keyframes ignite { from {opacity:0} 60% {opacity:1; transform:scale(1.08); transform-origin:32.5% 44%} }
 }
 @media(max-width:800px) {
-  .inspection { display:contents }
-  .inspection .return { display:none }
-  .inner .survey { gap:0 }
-  .inspector { grid-row:2; margin:16px auto 0; width:min(100%,540px) }
-  .inspection .cta { margin-top:18px }
-  .inspection summary { padding-block:11px; gap:8px }
-  .inspection details p { margin-left:34px }
-  .inspection>p { margin:8px 0; font-size:15px }
+  .inner main>.defog:first-child { grid-template-columns:minmax(0,1fr); gap:0; padding-block:30px 42px }
+  .defog-copy { display:contents }
+  .defog-copy .return { display:none }
+  .inner .defog h1 { font-size:clamp(30px,8.7vw,58px) }
+  .defog-lamp { grid-row:2; width:min(100%,520px); margin:22px auto 0 }
+  .defog-copy p { margin:14px 0 20px; max-width:46ch }
+  .defog .cta { font-size:clamp(14px,4vw,17px) }
 }
-@media(scripting:none) { .inspector button { display:none } }

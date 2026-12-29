@@ -82,7 +82,8 @@ def page(path, title, content, parent=None, preview=False):
                 content = content.replace('@paint-' + block, (site / f'paint/{block}.html').read_text().rstrip())
         if path in services:
             name, photo = services[path]
-            button = f'<button class="cta" data-quote="{name}">Запросить расчёт {arrow}</button>'
+            label = 'Узнать стоимость и срок' if use_design and path == 'zapotevanie.html' else 'Запросить расчёт'
+            button = f'<button class="cta" data-quote="{name}">{label} {arrow}</button>'
             content = content.replace('@quote', button).replace('@service', name).replace('@photo', photo)
         start = start.replace('</head>', """  <link rel="stylesheet" href="features/features.css">
   <link rel="stylesheet" href="features/pages.css">
