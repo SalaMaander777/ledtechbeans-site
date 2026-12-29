@@ -1,46 +1,25 @@
-.inner main>.optical-bench:first-child {
-  grid-template-columns:36% minmax(0,1fr);
-  padding:clamp(50px,6vw,108px) var(--pad);
-  background:radial-gradient(ellipse at 70% 40%,#15293e,transparent 55%),linear-gradient(#030609,#080b10 80%,var(--bg));
-  overflow:hidden;
+.inner main > .module-lab:first-child {
+  grid-template-columns:minmax(0, 36fr) minmax(0, 64fr);
+  background:radial-gradient(ellipse at 69% 38%, #243343, transparent 52%);
 }
-.optical-bench small {font-size:clamp(14px,1.12vw,20px);color:var(--accent)}
-.inner .optical-bench h1 {font-size:clamp(37px,4.4vw,80px);margin-block:13px 22px}
-.bench-intro p {max-width:36ch}
-.bench-model {position:relative;isolation:isolate;aspect-ratio:1400/650;margin:0 -3% 24px}
-.bench-model::before {
-  content:"";position:absolute;inset:-14%;z-index:-1;
-  background:linear-gradient(#87bdf51f 1px,transparent 1px),linear-gradient(90deg,#87bdf51f 1px,transparent 1px);
-  background-size:5% 10.77%;mask-image:radial-gradient(ellipse,black 28%,transparent 72%);
+.module-intro small { color:var(--accent); font-size:clamp(14px,1.12vw,20px) }
+.inner .module-lab h1 { font-size:clamp(36px,4.45vw,83px); margin-block:16px 24px }
+.module-intro p { max-width:39ch }
+.module-lab figure { display:grid; justify-items:center; text-align:center }
+.module-lab .model { height:clamp(330px,33vw,630px) }
+.module-lab .parts[hidden] { display:none }
+.module-lab .parts { flex-wrap:wrap; border-radius:26px }
+.module-lab .parts button { font-size:clamp(14px,1.15vw,21px); padding:12px 1.35vw }
+.module-lab figcaption { min-height:3.3em; max-width:47ch; text-wrap:balance }
+@media (max-width:950px) {
+  .inner main > .module-lab:first-child {
+    grid-template-columns:minmax(0,1fr);
+    background:radial-gradient(ellipse at 50% 57%, #243343, transparent 55%);
+    gap:16px;
+  }
+  .inner .module-lab h1 { font-size:clamp(32px,9vw,55px); margin-block:8px 12px }
+  .module-intro p { max-width:52ch; margin-block:6px }
+  .module-lab .model { height:clamp(215px,68vw,420px) }
+  .module-lab .parts button { padding:12px 2.25vw; font-size:clamp(12px,3.28vw,16px) }
+  .module-lab figcaption { font-size:15px }
 }
-.bench-model img,.bench-model svg {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;stroke:none}
-.bench-model svg {overflow:visible;mix-blend-mode:screen}
-.optical-bench fieldset {display:flex;padding:0;border:none;margin:0;gap:5px}
-.optical-bench label {position:relative;flex:1;text-align:center;padding:14px 2px;border-top:2px solid #394b5d;color:#c0cbd6;font-size:clamp(14px,1.15vw,21px)}
-.optical-bench label:has(:checked),.optical-bench label:hover {border-color:var(--accent);color:white}
-.optical-bench label:has(:focus-visible) {outline:2px solid var(--accent);outline-offset:3px}
-.optical-bench label input {position:absolute;opacity:0}
-.optical-bench figcaption {min-height:4.5em;font-size:clamp(15px,1.17vw,20px);max-width:58ch}
-.optical-bench:not(:has([value=unit]:checked)) :is(.bench-unit,.bench-model img+img),
-.optical-bench:has([value=unit]:checked) .bench-model img:first-child,
-.optical-bench:not(:has([value=light]:checked)) .bench-light,
-.optical-bench:not(:has([value=heat]:checked)) .bench-heat {display:none}
-@media(prefers-reduced-motion:no-preference){
-  .bench-model .energy {stroke-dasharray:10 6;animation:flow 1.6s linear 2}
-  @keyframes flow {to{stroke-dashoffset:-160}}
-  .bench-model img,.bench-model g {animation:focal .38s ease-out}
-  @keyframes focal {from{opacity:.76;transform:translateY(5px)}}
-}
-@media(max-width:800px){
-  .inner main>.optical-bench:first-child {grid-template-columns:100%;gap:10px;padding-block:28px 16px}
-  .bench-intro {display:contents}
-  .inner .optical-bench h1 {font-size:clamp(35px,10.9vw,58px);margin:0}
-  .bench-intro p {margin:0}
-  .optical-bench figure {grid-row:4}
-  .bench-model {margin:5px -5% 14px}
-  .optical-bench label {font-size:clamp(12px,3.52vw,16px)}
-  .optical-bench figcaption {margin-top:5px;min-height:6em}
-}
-
-#feature {scroll-margin-top:72px}
-#road {scroll-margin-top:72px}
