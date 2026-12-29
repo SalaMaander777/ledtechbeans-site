@@ -1,12 +1,12 @@
 import * as T from '../three.js';
 
-const canvas = document.querySelector('canvas');
+const canvas = document.querySelector('[data-emblem]');
 const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
 if (context) {
   start();
 } else {
   canvas.hidden = true;
-  document.querySelector('img').hidden = false;
+  canvas.nextElementSibling.hidden = false;
 }
 
 // Reflections of long studio lights in the polished edges.

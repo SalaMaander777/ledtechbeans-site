@@ -1,0 +1,61 @@
+.studio-intro, .studio-projects > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4vw;
+  align-items: center;
+}
+.team-photo {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+.studio-intro > div {text-align: center}
+.studio-intro canvas {
+  display: block;
+  width: clamp(190px, 20vw, 330px);
+  aspect-ratio: 1;
+  height: auto;
+  margin: -3vw auto -1vw;
+  touch-action: pan-y pinch-zoom;
+}
+.studio-intro [hidden] {display: none}
+.studio-intro .cta {margin-inline: auto}
+.studio-intro div img {margin: 0 auto 20px; width: 56%}
+.inner .studio-links ~ .journal {margin-block: 0}
+.studio-links ~ .journal details {margin-bottom: 0; border-bottom: 0}
+.inner .studio-intro h1 {
+  font-size: clamp(32px, 3.55vw, 68px);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+.studio-intro p, .studio-projects p {
+  font-size: clamp(16px, 1.3vw, 23px);
+  line-height: 1.55;
+  color: #c9cfd6;
+  text-wrap: pretty;
+}
+.studio-intro p {max-width: 39ch; margin: 18px auto 24px}
+.studio-projects, .studio-links {border-top: 1px solid var(--line); padding-block: clamp(32px, 4vw, 72px)}
+.studio-projects > div {align-items: start; margin-top: 32px}
+.studio-projects img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.studio-projects a {font-size: clamp(20px, 1.9vw, 34px); font-weight: 700}
+.studio-projects a:hover {color: var(--accent)}
+.studio-projects p {margin-top: 12px}
+.studio-links {display: flex; flex-wrap: wrap; align-items: center; gap: 18px 4vw}
+.studio-links a {color: var(--accent); font-weight: 650}
+.studio-links a:hover {color: white}
+@media (max-width: 740px) {
+  .inner main > .studio-intro:first-child {padding-block: 20px 36px}
+  .studio-intro, .studio-projects > div {grid-template-columns: minmax(0, 1fr); gap: 28px}
+  .studio-intro {gap: 0}
+  .team-photo {max-height: 390px; object-fit: contain}
+  .studio-intro canvas {width: 160px; margin: -4px auto -10px}
+  .studio-intro p {margin: 14px auto 20px}
+}
