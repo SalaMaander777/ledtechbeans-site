@@ -31,7 +31,7 @@ for path, (name, _) in services.items():
 designs = {file.name: file for file in (site / 'design').glob('*.html')}
 
 
-approved = {"contacts.html", "articles.html", "shop.html"}
+approved = {"contacts.html", "articles.html", "shop.html", "regions.html"}
 # Прежние адреса ведут к выбранной исходной странице и временной заглушке.
 preview_aliases = {"polirovka.html", "training.html"}
 
@@ -70,6 +70,8 @@ def page(path, title, content, parent=None, preview=False):
             road = (site / 'zamena-linz/comparison.html').read_text().replace('src="../', 'src="')
             content = content.replace('@road', road)
         if path == 'studio.html':
+            if use_design:
+                content = content.replace('@team', library.studio_team())
             content = content.replace('@reviews', library.review)
         if path == 'articles.html':
             reading = library.article_links(reversed(library.articles), photos=True)
@@ -138,7 +140,8 @@ def page(path, title, content, parent=None, preview=False):
         if 'class="wrap installation-cost"' in content:
             assets.append('<link rel="stylesheet" href="installation/estimate.css">')
         if feature.with_suffix('.css').exists():
-            assets.append(f'<link rel="stylesheet" href="design/{slug}.css">')
+            version = '?v=2' if slug == 'matrix' else ''
+            assets.append(f'<link rel="stylesheet" href="design/{slug}.css{version}">')
         if feature.with_suffix('.js').exists():
             assets.append(f'<script defer src="design/{slug}.js"></script>')
         document = document.replace('</head>', '  ' + '\n  '.join(assets) + '\n</head>')

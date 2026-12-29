@@ -6,7 +6,7 @@
 .inner .module-lab h1 { font-size:clamp(36px,4.45vw,83px); margin-block:16px 24px }
 .module-intro p { max-width:39ch }
 .module-lab figure { display:grid; justify-items:center; text-align:center }
-.module-lab .model { height:clamp(330px,33vw,630px) }
+.module-lab .model { min-height:clamp(330px,33vw,630px) }
 .module-lab .parts[hidden] { display:none }
 .module-lab .parts { flex-wrap:wrap; border-radius:26px }
 .module-lab .parts button { font-size:clamp(14px,1.15vw,21px); padding:12px 1.35vw }
@@ -19,7 +19,7 @@
   }
   .inner .module-lab h1 { font-size:clamp(32px,9vw,55px); margin-block:8px 12px }
   .module-intro p { max-width:52ch; margin-block:6px }
-  .module-lab .model { height:clamp(215px,68vw,420px) }
+  .module-lab .model { min-height:clamp(215px,68vw,420px) }
   .module-lab .parts button { padding:12px 2.25vw; font-size:clamp(12px,3.28vw,16px) }
   .module-lab figcaption { font-size:15px }
 }
