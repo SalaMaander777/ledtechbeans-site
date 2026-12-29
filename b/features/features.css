@@ -35,7 +35,7 @@
 .shipping input { flex-shrink: 0 }
 @media (scripting: none) {
   .feature [data-replay], .feature .studio-tour button, .feature [data-copy], .feature .timeline-status,
-  .repair-photos label, .clarity label, .kit label, .kit button, .reading label, .study .switch-line { display: none }
+  .repair-photos label, .clarity label, .kit label, .kit button, .reading label { display: none }
 }
 .swatches { border: 0; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 0 16px }
 .swatches legend { font-weight: 700; margin-bottom: 6px }

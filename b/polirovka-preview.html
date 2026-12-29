@@ -29,9 +29,6 @@
   <script defer src="features/features.js"></script>
   <link rel="stylesheet" href="library/library.css">
   <script defer src="library/photos.js"></script>
-  <link rel="stylesheet" href="installation/estimate.css">
-  <link rel="stylesheet" href="design/polirovka.css">
-  <script defer src="design/polirovka.js"></script>
 </head>
 <body class="inner">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -48,42 +45,33 @@
     <a href="services.html" aria-current="location"><span>Услуги</span></a>
     <a href="unique_projects.html"><span>Уникальные решения</span></a>
     <a href="works.html"><span>Работы</span></a>
-    <a href="matrix-preview.html"><span>MATRIX BI-LED</span></a>
+    <a href="matrix.html"><span>MATRIX BI-LED</span></a>
     <a href="shop.html"><span>Магазин</span></a>
     <a href="articles.html"><span>Статьи</span></a>
-    <a href="regions-preview.html"><span>Регионам</span></a>
-    <a href="training-preview.html"><span>Обучение</span></a>
-    <a href="studio-preview.html"><span>О студии</span></a>
+    <a href="regions.html"><span>Регионам</span></a>
+    <a href="training.html"><span>Обучение</span></a>
+    <a href="studio.html"><span>О студии</span></a>
     <a href="contacts.html"><span>Контакты</span></a>
   </nav>
   <a class="call" href="tel:+79300352075" aria-label="Позвонить +7 (930) 035-20-75"><svg aria-hidden="true"><use href="#phone"/></svg><span>+7 (930) 035-20-75</span></a>
   <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
 </div></header>
 <main id="page-start">
-<section id="feature" class="wrap feature workshop paired">
+<section id="feature" class="wrap feature workshop clarity">
   <div>
     <a class="return" href="services.html">← Все услуги</a>
     <h1>Восстановление прозрачности стекол фар</h1>
-    <p>На Hyundai Santa Fe восстановили стёкла и заменили ксенон на MATRIX BI-LED. Сравните один участок на двух снимках. Яркость света изменилась в том числе из-за замены модулей.</p>
+    <p>Рассмотрите стекло Hyundai Santa Fe под лупой. На этом автомобиле восстановили стёкла и заменили ксенон на MATRIX BI-LED. Снимки показывают общий результат двух работ.</p>
     <button class="cta" data-quote="Восстановление прозрачности стекол фар">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button>
-    <a href="works.html?car=Santa+Fe&amp;service=polirovka">Вся работа с Hyundai Santa Fe ↗</a>
+    <label>Участок фотографии<input type="range" min="0" max="100" value="35"></label>
+    <a href="works.html?car=Santa+Fe&amp;service=polirovka">Сравнить с исходным состоянием ↗</a>
   </div>
-  <figure>
-    <div class="scan-source">
-      <img src="works/santa-fe-after.jpg" width="1680" height="945" alt="Hyundai Santa Fe после работ">
-      <span></span>
-    </div>
-    <div class="scan-details">
-      <div><img src="works/santa-fe-before.jpg" width="1680" height="945" alt="Стекло до работ"><span>До</span></div>
-      <div><img src="works/santa-fe-after.jpg" width="1680" height="945" alt="Стекло после работ"><span>После</span></div>
-    </div>
-    <label hidden>Передвигайте рамку вдоль фары
-      <input type="range" min="0" max="100" value="50">
-    </label>
-    <figcaption>Ракурсы и условия съёмки немного различаются.</figcaption>
-  </figure>
+  <div class="magnifier">
+    <img src="works/santa-fe-after.jpg" alt="Hyundai Santa Fe после восстановления стёкол">
+    <div></div>
+  </div>
 </section>
-<section id="process" class="wrap process">
+<section class="wrap process">
   <div>
     <h2>Что можно отполировать</h2>
     <img src="../assets/light.webp" style="object-position:56% 50%" alt="">
@@ -95,25 +83,10 @@
     <li><h3>Обсуждаем защиту</h3><p>После обработки осматриваем стекло при боковом свете. Отдельно можно обсудить оклейку прозрачной плёнкой.</p></li>
   </ol>
 </section>
-<section id="estimate" class="wrap installation-cost" aria-labelledby="estimate-title">
-  <h2 id="estimate-title">Стоимость и срок обработки</h2>
-  <div class="cost-columns">
-    <div>
-      <h3><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M13 24V8h5a5 5 0 0 1 0 10h-8m0 3h8"/></svg>Стоимость</h3>
-      <p class="cost-value" data-minimum-price>Рассчитывается индивидуально</p>
-      <p>Цена зависит от глубины царапин, состояния старого покрытия и выбора защиты.</p>
-    </div>
-    <div>
-      <h3><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M16 7v9l6 4"/></svg>Срок обработки</h3>
-      <p class="cost-value">От нескольких часов до&nbsp;нескольких дней</p>
-      <p>После осмотра мастер уточнит объём шлифовки и время на полировку.</p>
-    </div>
-  </div>
-  <div class="cost-request">
-    <div>
-      <h3>Запросите расчёт для&nbsp;вашего автомобиля</h3>
-      <p>Укажите марку, модель и год выпуска. В переписке приложите фото сухой фары под углом.</p>
-    </div>
+<section class="wrap estimate">
+  <h2>Стоимость и срок</h2>
+  <div>
+    <p>Пришлите в переписке фотографию сухой фары под углом. Срок и цена зависят от глубины повреждений, состояния старого покрытия и выбранной защиты.</p>
     <button class="cta" data-quote="Восстановление прозрачности стекол фар">Запросить расчёт <svg aria-hidden="true"><use href="#ne"/></svg></button>
   </div>
 </section><section class="wrap journal notes"><details><summary>Подробнее об услуге</summary><div class="photo-strip"><a href="archive/63ea053cd14f79.webp"><img loading="lazy" decoding="async" src="archive/63ea053cd14f79.webp" alt="LEDTECHBEAMS · снимок 1"></a><a href="archive/950d469b00ba3b.webp"><img loading="lazy" decoding="async" src="archive/950d469b00ba3b.webp" alt="LEDTECHBEAMS · снимок 2"></a></div>

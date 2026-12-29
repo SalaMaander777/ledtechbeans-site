@@ -104,7 +104,4 @@
 .reading a { margin-right:18px }
 .reading+.process a:has(img) { display:block }
 .reading+.process img { margin:0 }
-.study textarea { margin-top:12px; line-height:1.55 }
-.study .switch-line { border-top:1px solid var(--line); padding-block:14px; gap:16px }
-.study .message-link { font-size:20px; font-weight:700 }
-.study+.process img { margin:0 }
+.inner .training-placeholder { display:grid; grid-template-columns:1fr; min-height:65svh; text-align:center; border:0 }

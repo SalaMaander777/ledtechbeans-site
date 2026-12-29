@@ -71,25 +71,6 @@
     search.oninput()
   }
 
-  const message = feature.querySelector('textarea')
-  if (message) {
-    const telegram = feature.querySelector('.message-link')
-    const destination = telegram.href
-    let suffix = ''
-    function updateLink() {
-      telegram.href = destination + '?text=' + encodeURIComponent(message.value)
-    }
-    feature.onchange = event => {
-      if (event.target.type !== 'checkbox') return
-      const topics = Array.from(feature.querySelectorAll(':checked'), field => field.value)
-      if (suffix) message.value = message.value.replace(suffix, '')
-      suffix = topics.length ? '\nМеня интересуют ' + topics.join(', ') + '.' : ''
-      message.value += suffix
-      updateLink()
-    }
-    message.oninput = updateLink
-    updateLink()
-  }
   const damage = document.querySelector('.repair-photos select')
   if (damage) {
     const tips = feature.querySelectorAll('.photo-guide p')

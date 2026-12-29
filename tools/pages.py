@@ -32,6 +32,8 @@ designs = {file.name: file for file in (site / 'design').glob('*.html')}
 
 
 approved = {"contacts.html", "articles.html", "shop.html"}
+# Прежние адреса ведут к выбранной исходной странице и временной заглушке.
+preview_aliases = {"polirovka.html", "training.html"}
 
 
 def page(path, title, content, parent=None, preview=False):
@@ -47,6 +49,8 @@ def page(path, title, content, parent=None, preview=False):
     feature = designs[path] if use_design else site / 'features' / path
     if content == '@page':
         content = feature.read_text().strip()
+        if '@phone' in content:
+            content = content.replace('@phone', re.search(r'href="(tel:[^"]+)"', head)[1])
         if path == 'bronirovanie.html':
             for block in ('hero', 'preparation', 'estimate'):
                 content = content.replace('@film-' + block, (site / f'film/{block}.html').read_text().rstrip())
@@ -146,7 +150,7 @@ def page(path, title, content, parent=None, preview=False):
         path = f'{slug}-preview.html'
     document = re.sub(r'[ \t]+$', '', document, flags=re.M)
     (site / path).write_text(document)
-    if path in approved:
+    if path in approved or path in preview_aliases:
         # Сохраняем ссылки из согласования, включая якоря и параметры поиска.
         (site / f"{feature.stem}-preview.html").write_text(document)
 
