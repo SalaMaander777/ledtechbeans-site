@@ -28,7 +28,6 @@
 .studio-tour button { min-width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50% }
 .feature progress { width: 100%; accent-color: var(--accent) }
 .feature .message-link { display: flex; gap: 8px }
-.feature .route-note { overflow-wrap: anywhere }
 .feature.reading { display: block; padding: 0; border: 0; min-width: 0 }
 .feature .reading-list { margin: 16px 0 }
 .feature .reading-list a { display: flex; color: inherit }

@@ -3,15 +3,17 @@
   if (!feature) return
   const copy = feature.querySelector('[data-copy]')
   if (copy) {
-    const coordinates = feature.querySelector('input')
+    const label = copy.textContent
+    let reset
     copy.onclick = async () => {
       try {
-        await navigator.clipboard.writeText(coordinates.value)
+        await navigator.clipboard.writeText(copy.dataset.copy)
         copy.textContent = 'Координаты скопированы'
       } catch {
-        coordinates.select()
-        copy.textContent = 'Скопируйте выделенные координаты'
+        copy.textContent = 'Не удалось скопировать'
       }
+      clearTimeout(reset)
+      reset = setTimeout(() => { copy.textContent = label }, 2500)
     }
   }
 
