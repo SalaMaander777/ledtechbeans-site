@@ -21,7 +21,6 @@
   <button aria-label="Предыдущая страница">←</button>
   <select aria-label="Страница">
     <optgroup label="Макеты на рассмотрении">
-      <option value="zapotevanie-preview.html">08 · Герметичность фар</option>
       <option value="led-preview.html">09 · Установка ДХО</option>
     </optgroup>
     <optgroup label="Текущие страницы">
@@ -31,7 +30,7 @@
     <option value="ystanovka-linz.html">Установка линз · фара и шторка</option>
     <option value="bronirovanie.html">Защита · слои</option>
     <option value="pokraska.html">Покраска · цвет маски</option>
-    <option value="zapotevanie.html">Герметичность · места проверки</option>
+    <option value="zapotevanie.html">08 · Герметичность · утверждено</option>
     <option value="led.html">ДХО · линия огней</option>
     <option value="remont.html">10 · Ремонт · текущая страница</option>
     <option value="polirovka.html">11 · Полировка · утверждена с лупой</option>
@@ -67,7 +66,7 @@
     document.querySelector('#direct').href = '../b/' + current
   }
   function restorePage() {
-    const selected = location.hash.slice(1).replace(/^(shop|articles|contacts|training|polirovka|regions|remont|matrix|studio)-preview\.html$/, '$1.html')
+    const selected = location.hash.slice(1).replace(/^(zapotevanie|shop|articles|contacts|training|polirovka|regions|remont|matrix|studio)-preview\.html$/, '$1.html')
     pages.value = choices.includes(selected) ? selected : choices[0]
     updateLinks()
     frame.contentWindow.location.replace(document.querySelector('#direct').href)

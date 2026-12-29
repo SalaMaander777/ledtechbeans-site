@@ -31,7 +31,7 @@ for path, (name, _) in services.items():
 
 designs = {file.name: file for file in (site / 'design').glob('*.html')}
 designs["studio.html"] = site / "design/emblem/studio.html"
-approved = {"contacts.html", "articles.html", "shop.html", "regions.html", "studio.html", "matrix.html"}
+approved = {"zapotevanie.html", "contacts.html", "articles.html", "shop.html", "regions.html", "studio.html", "matrix.html"}
 # Прежние адреса ведут к выбранной исходной странице и временной заглушке.
 preview_aliases = {"polirovka.html", "training.html"}
 
