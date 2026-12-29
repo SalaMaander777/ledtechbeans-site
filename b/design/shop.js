@@ -1,7 +1,7 @@
 (() => {
   function showProduct() {
-    const item = document.querySelector('#catalog details:target')
-    if (!item) return
+    const item = document.getElementById(location.hash.slice(1))
+    if (!item?.matches('#catalog details')) return
     item.open = true
     item.querySelector('summary').focus({preventScroll: true})
   }
