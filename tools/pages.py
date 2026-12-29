@@ -32,13 +32,15 @@ for path, (name, _) in services.items():
 designs = {file.name: file for file in (site / 'design').glob('*.html')}
 
 
-approved = {"contacts.html", "articles.html", "shop.html", "regions.html", "studio.html"}
+revised = {"studio.html": site / "design/team/studio.html"}
+approved = {"contacts.html", "articles.html", "shop.html", "regions.html", "studio.html", "matrix.html"}
 # Прежние адреса ведут к выбранной исходной странице и временной заглушке.
 preview_aliases = {"polirovka.html", "training.html"}
 
 
 def page(path, title, content, parent=None, preview=False):
-    if not preview and path in designs and path not in approved:
+    proposal = revised.get(path)
+    if not preview and path in designs and (path not in approved or proposal):
         page(path, title, content, parent, preview=True)
     active = parent or path
     current = 'location' if parent else 'page'
@@ -48,6 +50,8 @@ def page(path, title, content, parent=None, preview=False):
     start = start.replace('<body>', '<body class="inner">').replace('<header>', '<header class="solid">')
     use_design = preview or path in approved
     feature = designs[path] if use_design else site / 'features' / path
+    if preview and proposal:
+        feature = proposal
     if content == '@page':
         content = feature.read_text().strip()
         if '@phone' in content:
@@ -71,7 +75,8 @@ def page(path, title, content, parent=None, preview=False):
             road = (site / 'zamena-linz/comparison.html').read_text().replace('src="../', 'src="')
             content = content.replace('@road', road)
         if path == 'studio.html':
-            content = content.replace('@team', library.studio_team())
+            if '@team' in content:
+                content = content.replace('@team', library.studio_team())
             content = content.replace('@reviews', library.review)
         if path == 'articles.html':
             reading = library.article_links(reversed(library.articles), photos=True)
@@ -123,7 +128,7 @@ def page(path, title, content, parent=None, preview=False):
 </head>''')
     if path == 'zamena-linz.html':
         start = start.replace('</head>', '<link rel="stylesheet" href="zamena-linz/lens.css">\n  <script defer src="zamena-linz/lens.js"></script>\n</head>')
-    content = library.local_links(content + library.supplements(path, services, preview=use_design))
+    content = library.local_links(content + library.supplements(path, services, preview=use_design, proposal=preview and bool(proposal)))
     start = start.replace('</head>', '  <link rel="stylesheet" href="library/library.css">\n  <script defer src="library/photos.js"></script>\n</head>')
     end = footer.replace('href="#top"', 'href="#page-start"').replace('</select>', options + '</select>')
     if 'class="project"' not in content:
@@ -143,7 +148,7 @@ def page(path, title, content, parent=None, preview=False):
             asset = feature.with_suffix(suffix)
             if not asset.exists():
                 continue
-            url = f'design/{asset.name}'
+            url = str(asset.relative_to(site))
             if slug in ('matrix', 'studio'):
                 url += f'?v={crc32(asset.read_bytes()):08x}'
             if suffix == '.css':
@@ -159,7 +164,7 @@ def page(path, title, content, parent=None, preview=False):
         path = f'{slug}-preview.html'
     document = re.sub(r'[ \t]+$', '', document, flags=re.M)
     (site / path).write_text(document)
-    if path in approved or path in preview_aliases:
+    if (path in approved or path in preview_aliases) and not proposal:
         # Сохраняем ссылки из согласования, включая якоря и параметры поиска.
         (site / f"{feature.stem}-preview.html").write_text(document)
 

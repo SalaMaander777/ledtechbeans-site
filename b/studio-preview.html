@@ -29,8 +29,8 @@
   <script defer src="features/features.js"></script>
   <link rel="stylesheet" href="library/library.css">
   <script defer src="library/photos.js"></script>
-  <link rel="stylesheet" href="design/studio.css?v=c229ce12">
-  <script defer src="design/studio.js?v=2257a524"></script>
+  <link rel="stylesheet" href="design/team/studio.css?v=8c944738">
+  <script defer src="design/team/studio.js?v=b39028e0"></script>
 </head>
 <body class="inner">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -59,66 +59,51 @@
   <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
 </div></header>
 <main id="page-start">
-<section id="feature" class="feature workshop visit">
-  <div class="visit-copy">
-    <small><svg aria-hidden="true"><use href="#pin"/></svg>Студия в Звенигороде</small>
-    <h1>Команда LEDTECHBEAMS</h1>
-    <p>Мы ремонтируем фары и разрабатываем модули MATRIX BI-LED. Если для автомобиля нет готовых креплений, проектируем и печатаем их в мастерской.</p>
-    <p>Мастер обсудит с вами варианты ремонта и сроки. Если понадобится больше времени, заранее согласуем новую дату.</p>
-    <div class="visit-controls">
-      <button type="button" aria-label="Предыдущее фото">←</button>
-      <output aria-live="polite">01 / 04</output>
-      <button type="button" aria-label="Следующее фото">→</button>
-    </div>
-    <div class="visit-thumbs" aria-label="Фотографии студии" role="group">
-      <button aria-pressed="true"><img src="../assets/team.webp" alt="Команда LEDTECHBEAMS"></button>
-      <button aria-pressed="false"><img src="../assets/light.webp" alt="Фара на верстаке"></button>
-      <button aria-pressed="false"><img src="../assets/modules.webp" alt="Модули MATRIX BI-LED"></button>
-      <button aria-pressed="false"><img src="../assets/studio.webp" alt="Вход в студию"></button>
-    </div>
+<section class="wrap crew" id="team">
+  <div class="crew-intro">
+    <small><svg aria-hidden="true"><use href="#pin"/></svg>Звенигород, Московская область</small>
+    <h1>Команда и разработки студии</h1>
+    <p>Мы в LEDTECHBEAMS ремонтируем фары и собираем собственные модули MATRIX&nbsp;BI-LED. Если готовое крепление не подходит, проектируем своё и печатаем его на 3D-принтере.</p>
+    <p>На Volvo&nbsp;XC60 и Volkswagen Touareg&nbsp;NF мы заменили штатный ксенон на MATRIX&nbsp;BI-LED и сохранили адаптивный дальний свет.</p>
+    <a href="#development">Как устроен наш модуль <span aria-hidden="true">↓</span></a>
   </div>
-  <figure class="visit-slider">
-    <div><img src="../assets/team.webp" width="835" height="715" fetchpriority="high" alt="Команда LEDTECHBEAMS в мастерской"></div>
-    <figcaption aria-live="polite">
-      <a href="#feedback">Отзывы о работе мастеров ↓</a>
-      <a hidden href="works.html">Посмотреть готовые работы ↗</a>
-      <a hidden href="matrix.html">Изучить устройство модуля ↗</a>
-      <a hidden href="contacts.html">Как добраться до студии ↗</a>
-    </figcaption>
+  <figure>
+    <img src="../assets/team.webp" width="835" height="715" alt="Команда LEDTECHBEAMS в мастерской" fetchpriority="high">
   </figure>
 </section>
-<section class="wrap process">
+<section class="wrap bench" id="development">
+  <div class="bench-copy">
+    <small>Собственная разработка</small>
+    <h2>MATRIX BI-LED изнутри</h2>
+    <div class="bench-parts" aria-label="Устройство модуля" role="group">
+      <button type="button" aria-pressed="true" data-image="archive/855267ee5814c2.webp" data-alt="Линза в чёрном корпусе с логотипом студии">Линза</button>
+      <button type="button" aria-pressed="false" data-image="archive/47c74cf2b27b84.webp" data-alt="Две платы со светодиодами MATRIX BI-LED">Матрица</button>
+      <button type="button" aria-pressed="false" data-image="archive/e0a51c7bc2b8cc.webp" data-alt="Вентилятор модуля с проводами питания">Вентилятор</button>
+    </div>
+    <div class="bench-info" aria-live="polite">
+      <p>Через трёхдюймовую линзу свет попадает на дорогу. За линзой стоит шторка, которая задаёт верхнюю границу ближнего света.</p>
+      <p hidden>Все 11 светодиодов загораются вместе. Перед каждым стоит оптика, которая направляет свет вперёд.</p>
+      <p hidden>За платой с диодами стоит радиатор. Вентилятор прогоняет воздух между его рёбрами и помогает отводить тепло.</p>
+    </div>
+    <a href="matrix.html#history">История разработки MATRIX BI-LED ↗</a>
+  </div>
+  <figure><img src="archive/855267ee5814c2.webp" alt="Линза в чёрном корпусе с логотипом студии"></figure>
+</section>
+<section class="wrap process fixture">
   <div>
     <h2>Как мы делаем крепления</h2>
-    <p>Когда готовое крепление не подходит, сканируем детали фары, строим 3D-модель и печатаем крепление на своём принтере. В адаптивных фарах оставляем место для движения штатного механизма.</p>
-    <a href="unique_projects.html">Разработки для Touareg, Volvo и Delica ↗</a>
+    <p>Сначала сканируем детали фары. По скану строим модель переходника и печатаем деталь в мастерской. На адаптивных фарах проверяем, хватает ли места для движения механизма.</p>
+    <a href="unique_projects.html">Проекты для Touareg, Volvo и Delica ↗</a>
   </div>
-  <img src="delica-design.webp" loading="lazy" alt="Проект оптики Mitsubishi Delica D5">
+  <img src="delica-design.webp" loading="lazy" alt="Модель крепления оптики Mitsubishi Delica D5">
 </section>
-<section class="wrap journal notes" id="team"><details><summary>Команда и разработки студии</summary><p>Привет!</p>
-<p>Мы команда Ledtechbeams.</p>
-<p>Команда настоящих профессионалов предоставляющая широкий спектр услуг по ремонту и улучшению (тюнингу) автомобильной оптики (еще называют как ретрофит) и детейлингу.</p>
-<div class="photo-strip"><a href="archive/26e3ecc6439998.webp"><img loading="lazy" decoding="async" src="archive/26e3ecc6439998.webp" alt="LEDTECHBEAMS · снимок 1"></a></div>
-<p>Мы специализируемся на установке собственных светодиодных модулей MATRIX BI-LED и любых других модулей, повышая качество света и безопасность на дороге.</p>
-<div class="photo-strip"><a href="archive/33b88f6b6ebafb.webp"><img loading="lazy" decoding="async" src="archive/33b88f6b6ebafb.webp" alt="LEDTECHBEAMS · снимок 1"></a></div>
-<p>Разработка и реализация сложных проектов Проектирование с нуля оптической системы с использованием 3D моделирования и печати для тех авто, для которых еще нет готового решения или вам нужен действительно уникальный проект.</p>
-<div class="photo-strip"><a href="archive/d077b160dca4ca.webp"><img loading="lazy" decoding="async" src="archive/d077b160dca4ca.webp" alt="LEDTECHBEAMS · снимок 1"></a><a href="archive/9f95757ff387a6.webp"><img loading="lazy" decoding="async" src="archive/9f95757ff387a6.webp" alt="LEDTECHBEAMS · снимок 2"></a><a href="archive/0b4d9840971047.webp"><img loading="lazy" decoding="async" src="archive/0b4d9840971047.webp" alt="LEDTECHBEAMS · снимок 3"></a></div>
-<p>Volvo XC60</p>
-<p>Замена штатного ксенона Hella Intellect DLA на наши модули MATRIX BI-LED DLA от ledtechbeams с полным сохранением всего функционала</p>
-<p>Volkswagen Touareg NF</p>
-<p>Замена штатного ксенона Hella Intellect DLA на наши модули MATRIX BI-LED DLA от ledtechbeams с полным сохранением всего функционала</p>
-<div class="photo-strip"><a href="archive/e93c3b0d6069bd.webp"><img loading="lazy" decoding="async" src="archive/e93c3b0d6069bd.webp" alt="LEDTECHBEAMS · снимок 1"></a><a href="archive/c424ab5053b0ab.webp"><img loading="lazy" decoding="async" src="archive/c424ab5053b0ab.webp" alt="LEDTECHBEAMS · снимок 2"></a></div>
-<div class="photo-strip"><a href="archive/424d5b6b8a1884.webp"><img loading="lazy" decoding="async" src="archive/424d5b6b8a1884.webp" alt="LEDTECHBEAMS · снимок 1"></a><a href="archive/0389bb3d5cd51a.webp"><img loading="lazy" decoding="async" src="archive/0389bb3d5cd51a.webp" alt="LEDTECHBEAMS · снимок 2"></a></div>
-<div class="photo-strip"><a href="archive/e18c1c8b17249b.webp"><img loading="lazy" decoding="async" src="archive/e18c1c8b17249b.webp" alt="LEDTECHBEAMS · снимок 1"></a><a href="archive/0fd6e766e7abef.webp"><img loading="lazy" decoding="async" src="archive/0fd6e766e7abef.webp" alt="LEDTECHBEAMS · снимок 2"></a><a href="archive/6305d4f385be39.webp"><img loading="lazy" decoding="async" src="archive/6305d4f385be39.webp" alt="LEDTECHBEAMS · снимок 3"></a><a href="archive/e0a51c7bc2b8cc.webp"><img loading="lazy" decoding="async" src="archive/e0a51c7bc2b8cc.webp" alt="LEDTECHBEAMS · снимок 4"></a><a href="archive/af9202c88e3cb9.webp"><img loading="lazy" decoding="async" src="archive/af9202c88e3cb9.webp" alt="LEDTECHBEAMS · снимок 5"></a><a href="archive/9dd0c665ec3f83.webp"><img loading="lazy" decoding="async" src="archive/9dd0c665ec3f83.webp" alt="LEDTECHBEAMS · снимок 6"></a><a href="archive/47c74cf2b27b84.webp"><img loading="lazy" decoding="async" src="archive/47c74cf2b27b84.webp" alt="LEDTECHBEAMS · снимок 7"></a><a href="archive/b3d9b82030badf.webp"><img loading="lazy" decoding="async" src="archive/b3d9b82030badf.webp" alt="LEDTECHBEAMS · снимок 8"></a><a href="archive/855267ee5814c2.webp"><img loading="lazy" decoding="async" src="archive/855267ee5814c2.webp" alt="LEDTECHBEAMS · снимок 9"></a></div>
-<div class="photo-strip"><a href="archive/e9c134dbd9ed23.webp"><img loading="lazy" decoding="async" src="archive/e9c134dbd9ed23.webp" alt="LEDTECHBEAMS · снимок 1"></a></div>
-<p>Наша команда профессионалов готова взяться за установку любой сложности и предоставить Вам максимально качественный результат. Мы не работаем на скорость, поэтому ЕСЛИ МЫ НЕ УСПЕВАЕМ СДЕЛАТЬ РАБОТУ В СРОК, ТО ОБЯЗАТЕЛЬНО СОГЛАСУЕМ ЭТО С КЛИЕНТОМ. ДЛЯ НАС ГЛАВНОЕ УРОВЕНЬ, КАЧЕСТВО И НАДЕЖНОСТЬ ВЫПОЛНЕННЫХ РАБОТ. Стараемся, чтобы Вам и нам не пришлось тратить время на рекламации и переработки. Хотя все бывает, мы тоже люди. Мы с радостью поможем вам с выбором наилучшего и самого эффективного решения всех необходимых задач. Ждем Вас!</p></details></section>
 <section id="feedback" class="wrap estimate">
   <h2>Отзывы и новости</h2>
   <div>
     <a class="text-link map-feedback" href="https://yandex.ru/maps/org/ledtechbeams/65308078556/reviews/" target="_blank" rel="noopener">Читать отзывы на Яндекс Картах ↗</a>
     <a href="https://t.me/ledtechbeams">Студия в Telegram ↗</a>
   </div>
-</section><section class="wrap journal"><h2>В мастерской</h2><div class="photo-strip"><a href="archive/c8b501b2987d0c.webp"><img loading="lazy" decoding="async" src="archive/c8b501b2987d0c.webp" alt="Студия LEDTECHBEAMS · снимок 1"></a><a href="archive/c71669771682c3.webp"><img loading="lazy" decoding="async" src="archive/c71669771682c3.webp" alt="Студия LEDTECHBEAMS · снимок 2"></a><a href="archive/c2d987428a51e0.webp"><img loading="lazy" decoding="async" src="archive/c2d987428a51e0.webp" alt="Студия LEDTECHBEAMS · снимок 3"></a><a href="archive/b6218dd4ef57f8.webp"><img loading="lazy" decoding="async" src="archive/b6218dd4ef57f8.webp" alt="Студия LEDTECHBEAMS · снимок 4"></a><a href="archive/03e084559b4e0d.webp"><img loading="lazy" decoding="async" src="archive/03e084559b4e0d.webp" alt="Студия LEDTECHBEAMS · снимок 5"></a><a href="archive/f2558d5984b1f3.webp"><img loading="lazy" decoding="async" src="archive/f2558d5984b1f3.webp" alt="Студия LEDTECHBEAMS · снимок 6"></a><a href="archive/7161674566d36b.webp"><img loading="lazy" decoding="async" src="archive/7161674566d36b.webp" alt="Студия LEDTECHBEAMS · снимок 7"></a><a href="archive/a33d72beb8887d.webp"><img loading="lazy" decoding="async" src="archive/a33d72beb8887d.webp" alt="Студия LEDTECHBEAMS · снимок 8"></a><a href="archive/d4f7d89fc171e8.webp"><img loading="lazy" decoding="async" src="archive/d4f7d89fc171e8.webp" alt="Студия LEDTECHBEAMS · снимок 9"></a><a href="archive/689aec476d28e1.webp"><img loading="lazy" decoding="async" src="archive/689aec476d28e1.webp" alt="Студия LEDTECHBEAMS · снимок 10"></a><a href="archive/f06cd944bbd678.webp"><img loading="lazy" decoding="async" src="archive/f06cd944bbd678.webp" alt="Студия LEDTECHBEAMS · снимок 11"></a><a href="archive/b635eb7aee0b7f.webp"><img loading="lazy" decoding="async" src="archive/b635eb7aee0b7f.webp" alt="Студия LEDTECHBEAMS · снимок 12"></a><a href="archive/c7515ce1b65971.webp"><img loading="lazy" decoding="async" src="archive/c7515ce1b65971.webp" alt="Студия LEDTECHBEAMS · снимок 13"></a><a href="archive/8878bd6a81f2d8.webp"><img loading="lazy" decoding="async" src="archive/8878bd6a81f2d8.webp" alt="Студия LEDTECHBEAMS · снимок 14"></a></div></section><section class="wrap journal notes"><details><summary>Чем занимается студия</summary><p>На нашем личном профиле популярного автомобильного портала Вы можете познакомиться историей проектирования наших BI-LED модулей, с некоторыми технологическими процессами их установки и найти много других интересных статей.</p>
+</section><section class="wrap journal"><h2>В мастерской</h2><div class="photo-strip"><a href="archive/c8b501b2987d0c.webp"><img loading="lazy" decoding="async" src="archive/c8b501b2987d0c.webp" alt="Студия LEDTECHBEAMS · снимок 1"></a><a href="archive/c71669771682c3.webp"><img loading="lazy" decoding="async" src="archive/c71669771682c3.webp" alt="Студия LEDTECHBEAMS · снимок 2"></a><a href="archive/c2d987428a51e0.webp"><img loading="lazy" decoding="async" src="archive/c2d987428a51e0.webp" alt="Студия LEDTECHBEAMS · снимок 3"></a><a href="archive/b6218dd4ef57f8.webp"><img loading="lazy" decoding="async" src="archive/b6218dd4ef57f8.webp" alt="Студия LEDTECHBEAMS · снимок 4"></a><a href="archive/03e084559b4e0d.webp"><img loading="lazy" decoding="async" src="archive/03e084559b4e0d.webp" alt="Студия LEDTECHBEAMS · снимок 5"></a><a href="archive/f2558d5984b1f3.webp"><img loading="lazy" decoding="async" src="archive/f2558d5984b1f3.webp" alt="Студия LEDTECHBEAMS · снимок 6"></a><a href="archive/7161674566d36b.webp"><img loading="lazy" decoding="async" src="archive/7161674566d36b.webp" alt="Студия LEDTECHBEAMS · снимок 7"></a><a href="archive/a33d72beb8887d.webp"><img loading="lazy" decoding="async" src="archive/a33d72beb8887d.webp" alt="Студия LEDTECHBEAMS · снимок 8"></a><a href="archive/d4f7d89fc171e8.webp"><img loading="lazy" decoding="async" src="archive/d4f7d89fc171e8.webp" alt="Студия LEDTECHBEAMS · снимок 9"></a><a href="archive/689aec476d28e1.webp"><img loading="lazy" decoding="async" src="archive/689aec476d28e1.webp" alt="Студия LEDTECHBEAMS · снимок 10"></a><a href="archive/f06cd944bbd678.webp"><img loading="lazy" decoding="async" src="archive/f06cd944bbd678.webp" alt="Студия LEDTECHBEAMS · снимок 11"></a><a href="archive/b635eb7aee0b7f.webp"><img loading="lazy" decoding="async" src="archive/b635eb7aee0b7f.webp" alt="Студия LEDTECHBEAMS · снимок 12"></a><a href="archive/c7515ce1b65971.webp"><img loading="lazy" decoding="async" src="archive/c7515ce1b65971.webp" alt="Студия LEDTECHBEAMS · снимок 13"></a><a href="archive/8878bd6a81f2d8.webp"><img loading="lazy" decoding="async" src="archive/8878bd6a81f2d8.webp" alt="Студия LEDTECHBEAMS · снимок 14"></a></div></section><section class="wrap journal notes"><details><summary>Архив разработок студии</summary><div class="photo-strip"><a href="archive/26e3ecc6439998.webp"><img loading="lazy" decoding="async" src="archive/26e3ecc6439998.webp" alt="Разработки LEDTECHBEAMS · снимок 1"></a><a href="archive/33b88f6b6ebafb.webp"><img loading="lazy" decoding="async" src="archive/33b88f6b6ebafb.webp" alt="Разработки LEDTECHBEAMS · снимок 2"></a><a href="archive/d077b160dca4ca.webp"><img loading="lazy" decoding="async" src="archive/d077b160dca4ca.webp" alt="Разработки LEDTECHBEAMS · снимок 3"></a><a href="archive/9f95757ff387a6.webp"><img loading="lazy" decoding="async" src="archive/9f95757ff387a6.webp" alt="Разработки LEDTECHBEAMS · снимок 4"></a><a href="archive/0b4d9840971047.webp"><img loading="lazy" decoding="async" src="archive/0b4d9840971047.webp" alt="Разработки LEDTECHBEAMS · снимок 5"></a><a href="archive/e93c3b0d6069bd.webp"><img loading="lazy" decoding="async" src="archive/e93c3b0d6069bd.webp" alt="Разработки LEDTECHBEAMS · снимок 6"></a><a href="archive/c424ab5053b0ab.webp"><img loading="lazy" decoding="async" src="archive/c424ab5053b0ab.webp" alt="Разработки LEDTECHBEAMS · снимок 7"></a><a href="archive/424d5b6b8a1884.webp"><img loading="lazy" decoding="async" src="archive/424d5b6b8a1884.webp" alt="Разработки LEDTECHBEAMS · снимок 8"></a><a href="archive/0389bb3d5cd51a.webp"><img loading="lazy" decoding="async" src="archive/0389bb3d5cd51a.webp" alt="Разработки LEDTECHBEAMS · снимок 9"></a><a href="archive/e18c1c8b17249b.webp"><img loading="lazy" decoding="async" src="archive/e18c1c8b17249b.webp" alt="Разработки LEDTECHBEAMS · снимок 10"></a><a href="archive/0fd6e766e7abef.webp"><img loading="lazy" decoding="async" src="archive/0fd6e766e7abef.webp" alt="Разработки LEDTECHBEAMS · снимок 11"></a><a href="archive/6305d4f385be39.webp"><img loading="lazy" decoding="async" src="archive/6305d4f385be39.webp" alt="Разработки LEDTECHBEAMS · снимок 12"></a><a href="archive/e0a51c7bc2b8cc.webp"><img loading="lazy" decoding="async" src="archive/e0a51c7bc2b8cc.webp" alt="Разработки LEDTECHBEAMS · снимок 13"></a><a href="archive/af9202c88e3cb9.webp"><img loading="lazy" decoding="async" src="archive/af9202c88e3cb9.webp" alt="Разработки LEDTECHBEAMS · снимок 14"></a><a href="archive/9dd0c665ec3f83.webp"><img loading="lazy" decoding="async" src="archive/9dd0c665ec3f83.webp" alt="Разработки LEDTECHBEAMS · снимок 15"></a><a href="archive/47c74cf2b27b84.webp"><img loading="lazy" decoding="async" src="archive/47c74cf2b27b84.webp" alt="Разработки LEDTECHBEAMS · снимок 16"></a><a href="archive/b3d9b82030badf.webp"><img loading="lazy" decoding="async" src="archive/b3d9b82030badf.webp" alt="Разработки LEDTECHBEAMS · снимок 17"></a><a href="archive/855267ee5814c2.webp"><img loading="lazy" decoding="async" src="archive/855267ee5814c2.webp" alt="Разработки LEDTECHBEAMS · снимок 18"></a><a href="archive/e9c134dbd9ed23.webp"><img loading="lazy" decoding="async" src="archive/e9c134dbd9ed23.webp" alt="Разработки LEDTECHBEAMS · снимок 19"></a></div></details></section><section class="wrap journal notes"><details><summary>Чем занимается студия</summary><p>На нашем личном профиле популярного автомобильного портала Вы можете познакомиться историей проектирования наших BI-LED модулей, с некоторыми технологическими процессами их установки и найти много других интересных статей.</p>
 <div class="photo-strip"><a href="archive/80ced4f4b640cf.webp"><img loading="lazy" decoding="async" src="archive/80ced4f4b640cf.webp" alt="LEDTECHBEAMS · снимок 1"></a></div>
 <p>Компания ledtechbeams – это профессиональная студия автосвета в Звенигороде, предоставляющая широкий спектр услуг по ремонту и улучшению - тюнингу фар автомобильной оптики (еще называют как ретрофит). Мы специализируемся на установке как собственных светодиодных модулей MATRIX BI-LED, так и любых других галогеновых/ксеноновых/светодиодных модулей. В разы повышая качество света и, следовательно, безопасность на дороге.</p>
 <p>Наша команда профессионалов готова взяться за установку любой сложности и предоставить Вам максимально качественный результат. Мы не работаем на скорость, поэтому ЕСЛИ МЫ НЕ УСПЕВАЕМ СДЕЛАТЬ РАБОТУ В СРОК, ТО ОБЯЗАТЕЛЬНО СОГЛАСУЕМ ЭТО С КЛИЕНТОМ. ДЛЯ НАС ГЛАВНОЕ УРОВЕНЬ, КАЧЕСТВО И НАДЕЖНОСТЬ ВЫПОЛНЕННЫХ РАБОТ. Стараемся, чтобы Вам и нам не пришлось тратить время на рекламации и переработки. Хотя все бывает, мы тоже люди.</p>

@@ -31,6 +31,8 @@
   <script defer src="zamena-linz/comparison.js"></script>
   <link rel="stylesheet" href="library/library.css">
   <script defer src="library/photos.js"></script>
+  <link rel="stylesheet" href="design/matrix.css?v=3535ad95">
+  <script defer src="design/matrix.js?v=ec4e17b9"></script>
 </head>
 <body class="inner">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -59,17 +61,23 @@
   <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
 </div></header>
 <main id="page-start">
-<section id="feature" class="wrap feature workshop module-view">
-  <div>
+<section id="feature" class="wrap feature workshop module-lab">
+  <div class="module-intro">
+    <small>Модуль ближнего и дальнего света</small>
     <h1>MATRIX BI-LED</h1>
-    <p>Модуль LEDTECHBEAMS для ближнего и дальнего света. Светодиоды дают свет, линза формирует пучок, а подвижная шторка переключает режимы.</p>
-    <label class="switch-line"><input type="checkbox" checked>Показать детали модуля</label>
+    <p>Разрабатываем и собираем модули в Подмосковье. Поверните модель или выберите деталь, чтобы разобрать модуль.</p>
     <a href="#road">Сравнить свет на дороге ↓</a>
   </div>
   <figure>
-    <img src="matrix-open.webp" alt="Модуль в разобранном виде">
-    <img src="matrix-closed.webp" alt="Собранный модуль">
-    <figcaption>Схема модуля. Радиатор в задней части отводит тепло от светодиодов.</figcaption>
+    <div class="model"><img src="matrix-closed.webp" alt="Модуль MATRIX BI-LED в сборе"></div>
+    <div class="parts" role="group" aria-label="Детали модуля" hidden>
+      <button type="button" aria-pressed="true" data-info="Линза, матрица и радиатор собраны в одном корпусе.">В сборе</button>
+      <button type="button" aria-pressed="false" data-info="Трёхдюймовая линза проецирует свет на дорогу. Шторка задаёт границу ближнего света.">Линза</button>
+      <button type="button" aria-pressed="false" data-info="Все 11 светодиодов работают вместе. Перед ними стоит оптика, которая направляет свет вперёд.">Матрица</button>
+      <button type="button" aria-pressed="false" data-info="За платой расположен ребристый радиатор. Между рёбрами вентилятор прогоняет воздух.">Радиатор</button>
+    </div>
+    <figcaption aria-live="polite">Модуль MATRIX BI-LED в сборе.</figcaption>
+    <a href="#history">История разработки MATRIX BI-LED ↓</a>
   </figure>
 </section>
 <section id="road" aria-labelledby="road-title">

@@ -21,7 +21,7 @@
   <button aria-label="Предыдущая страница">←</button>
   <select aria-label="Страница">
     <optgroup label="После замечаний">
-      <option value="matrix-preview.html">14 · MATRIX BI-LED · 3D</option>
+      <option value="studio-preview.html">16 · Команда и разработки студии</option>
     </optgroup>
     <optgroup label="Другие макеты">
       <option value="zapotevanie-preview.html">08 · Герметичность фар</option>
@@ -30,7 +30,7 @@
     <optgroup label="Текущие страницы">
     <option value="unique_projects.html">Уникальные решения · DLA и 3D</option>
     <option value="works.html">Работы · весь каталог</option>
-    <option value="matrix.html">MATRIX · оттенки света</option>
+    <option value="matrix.html">14 · MATRIX BI-LED · утверждено</option>
     <option value="ystanovka-linz.html">Установка линз · фара и шторка</option>
     <option value="bronirovanie.html">Защита · слои</option>
     <option value="pokraska.html">Покраска · цвет маски</option>
@@ -70,7 +70,7 @@
     document.querySelector('#direct').href = '../b/' + current
   }
   function restorePage() {
-    const selected = location.hash.slice(1).replace(/^(shop|articles|contacts|training|polirovka|regions|remont|studio)-preview\.html$/, '$1.html')
+    const selected = location.hash.slice(1).replace(/^(shop|articles|contacts|training|polirovka|regions|remont|matrix)-preview\.html$/, '$1.html')
     pages.value = choices.includes(selected) ? selected : choices[0]
     updateLinks()
     frame.contentWindow.location.replace(document.querySelector('#direct').href)

@@ -1,0 +1,68 @@
+.crew,.bench {
+  display:grid;
+  grid-template-columns:minmax(0, 41fr) minmax(0, 54fr);
+  align-items:center;
+  gap:5vw;
+}
+.crew small,.bench small {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:clamp(14px,1.1vw,20px);
+  color:var(--accent);
+}
+.crew small svg {width:18px;height:20px}
+.inner .crew h1 {
+  font-size:clamp(40px,4.65vw,84px);
+  letter-spacing:-.04em;
+  line-height:1.06;
+  margin-block:22px 26px;
+  text-wrap:initial;
+}
+.crew p,.bench-info p {
+  font-size:clamp(16px,1.35vw,24px);
+  line-height:1.58;
+  color:#c9cfd6;
+  max-width:45ch;
+  text-wrap:pretty;
+}
+.crew-intro p + p {margin-top:14px}
+.crew a,.bench a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  gap:12px;
+  color:var(--accent);
+  font-weight:650;
+  margin-top:20px;
+}
+.crew a:hover,.bench a:hover {color:white}
+.crew img,.bench img {display:block;width:100%;height:auto;border-radius:16px}
+.crew img {aspect-ratio:1.25;object-fit:cover;object-position:center 38%}
+.bench {
+  border-top:1px solid var(--line);
+  padding-block:clamp(38px,5vw,90px);
+  grid-template-columns:minmax(0,54fr) minmax(0,41fr);
+}
+.bench figure {grid-area:1/1}
+.bench img {aspect-ratio:1.55;object-fit:cover}
+.bench h2 {font-size:clamp(30px,3.2vw,62px);line-height:1.14;margin-block:14px 22px}
+.bench-parts {display:flex;flex-wrap:wrap;gap:clamp(14px,2vw,34px);border-bottom:1px solid var(--line)}
+.bench-parts button {background:transparent;padding:0;min-height:46px;color:var(--dim);border-bottom:2px solid transparent;font-weight:650}
+.bench-parts button[aria-pressed=true] {color:var(--accent);border-color:currentColor}
+.bench-parts button:hover {color:white}
+.bench-info {margin-top:20px;min-height:8em}
+.fixture img {margin:0;aspect-ratio:auto}
+@media(max-width:850px){
+  .crew,.bench {grid-template-columns:minmax(0,1fr);gap:18px}
+  .inner main>.crew:first-child {padding-block:26px 32px}
+  .crew-intro p + p {margin:0}
+  .crew-intro,.bench-copy {display:contents}
+  .crew figure,.bench figure {grid-area:3/1}
+  .inner .crew h1 {font-size:clamp(32px,8.6vw,56px);margin:0;text-wrap:balance}
+  .crew img {aspect-ratio:1.32}
+  .bench h2,.bench-info,.crew a,.bench a {margin:0}
+  .bench-info {min-height:0}
+  .bench-parts button {font-size:clamp(14px,3.7vw,18px)}
+  .crew p,.bench-info p {max-width:60ch}
+}

@@ -257,13 +257,16 @@ def studio_team():
     return f'<section class="wrap journal notes" id="team"><details><summary>{title}</summary>{story(source)}</details></section>'
 
 
-def supplements(path, services, *, preview=False):
+def supplements(path, services, *, preview=False, proposal=False):
     slug = path.split('.')[0]
     sources = source_sections.copy()
     if path in services:
         sources[slug] = (slug, 'Подробнее об услуге')
     html = extra(path, preview=preview)
     if path == 'studio.html':
+        if proposal:
+            images = [img for block in catalogue['pages']['about_us']['blocks'] for img in block['images']]
+            html += f'<section class="wrap journal notes"><details><summary>Архив разработок студии</summary>{photos(images, "Разработки LEDTECHBEAMS")}</details></section>'
         html += f'<section class="wrap journal notes"><details><summary>Чем занимается студия</summary>{story("home")}<a href="https://www.drive2.ru/users/shtirliznid/"><img class="drive-logo" loading="lazy" src="archive/80ced4f4b640cf.webp" alt=""> Блог на DRIVE2 ↗</a></details></section>'
         sources.pop(slug)  # Блок команды уже стоит перед отзывами.
     if preview and slug == 'regions':
