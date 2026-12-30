@@ -131,24 +131,30 @@ def article_links(names, *, photos=False):
     return '<ul class="reading-list">' + '\n'.join(rows) + '</ul>'
 
 
-def shop_cards():
-    template = (site / 'design/shop-item.html.partial').read_text()
+def shop_products():
     labels = {
         '178287128821': ('5500 К', 'Белый свет · 42 Вт', 0),
         '333977168771': ('4000 К', 'Тёплый свет · 49 Вт', 1),
         '622440954512': ('ПРЛ-1 · 5500 К', 'Прямоугольная линза', 0),
         '567076582012': ('Плата ДХО', 'Исп. 2.1/0.2.3', 0),
     }
-    cards = []
     for number, item in enumerate(catalogue['shop'], 1):
         product_id = item['url'].split('/')[-1].split('-')[1]
         name, light, photo = labels[product_id]
         price = f"{item['price']:,}".replace(',', '\u00a0')
-        cards.append(template.replace('@name', name).replace('@light', light)
-                     .replace('@title', escape(item['title'])).replace('@price', price)
-                     .replace('@url', escape(item['url'])).replace('@photo', item['gallery'][photo])
-                     .replace('@amount', str(item['price'])).replace('@sku', product_id).replace('@anchor', f'kit-{number}'))
-    return ''.join(cards)
+        yield {'name': name, 'light': light, 'title': escape(item['title']), 'price': price,
+               'url': escape(item['url']), 'photo': item['gallery'][photo], 'amount': str(item['price']),
+               'sku': product_id, 'anchor': f'kit-{number}'}
+
+
+def shop_cards():
+    template = (site / 'design/shop-item.html.partial').read_text()
+    return ''.join(re.sub(r'@(\w+)', lambda match: item[match[1]], template) for item in shop_products())
+
+
+def cart_products():
+    return ''.join(f'<img data-sku="{item["sku"]}" data-amount="{item["amount"]}" '
+                   f'src="{item["photo"]}" alt="{item["name"]}">' for item in shop_products())
 
 
 def examples(item):

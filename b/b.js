@@ -100,32 +100,103 @@ if ('IntersectionObserver' in window) {
   });
 }
 
+// История хранит только название панели и шаг. Ввод остаётся в самой форме.
+function setupDrawer(dialog, renderStep) {
+  const back = $('.drawer-back', dialog);
+  const title = $('h2', dialog);
+  const initialTitle = title.textContent;
+  let opener;
+
+  function sync() {
+    const state = history.state;
+    if (state?.drawer !== dialog.id) {
+      if (!dialog.open || dialog.classList.contains('closing')) return;
+      dialog.classList.add('closing');
+      const slide = dialog.getAnimations().find(animation => animation.transitionProperty === 'transform');
+      function finish() {
+        if (!dialog.classList.contains('closing')) return;
+        dialog.close();
+        dialog.classList.remove('closing');
+        opener?.focus({preventScroll:true});
+      }
+      if (slide) slide.finished.then(finish, finish);
+      else finish();
+      return;
+    }
+
+    dialog.classList.remove('closing');
+    const second = state.step === 2;
+    const nextTitle = renderStep(second) || initialTitle;
+    if (dialog.open && title.textContent === nextTitle) return;
+    title.textContent = nextTitle;
+    back.hidden = !second || dialog.dataset.complete === 'true';
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    title.focus({preventScroll:true});
+  }
+
+  function push(step) {
+    history.pushState({drawer: dialog.id, step}, '');
+    sync();
+  }
+  function dismiss() {
+    if (history.state?.drawer === dialog.id && !dialog.classList.contains('closing')) {
+      history.go(-history.state.step);
+    }
+  }
+  back.onclick = () => history.back();
+  $('.close', dialog).onclick = dismiss;
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    dismiss();
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog && event.clientX < dialog.getBoundingClientRect().left) dismiss();
+  });
+  window.addEventListener('popstate', sync);
+  window.addEventListener('pageshow', () => {
+    if (history.state?.drawer === dialog.id) sync();
+  });
+  return {
+    open(trigger) {
+      opener = trigger;
+      push(1);
+    },
+    next() { push(2); },
+    dismiss,
+    sync
+  };
+}
+
 const quote = $('#quote');
 const form = $('form', quote);
 const draft = $('#draft');
 const service = $('#service');
 const copy = $('.copy-text');
-function showForm(show) {
-  form.hidden = !show;
-  draft.hidden = show;
+const quoteDrawer = setupDrawer(quote, preview => {
+  // При перезагрузке страницы черновик отсутствует.
+  preview = preview && Boolean($('.message', draft).textContent);
+  form.hidden = preview;
+  draft.hidden = !preview;
   copy.textContent = 'Скопировать текст';
-  quote.scrollTop = 0;
-}
+  return preview ? 'Ваш запрос' : 'Запрос мастеру';
+});
 const example = $('#quote-example');
-function openQuote(selected, projectLink) {
+let quoteSource;
+function openQuote(selected, projectLink, trigger) {
   example.hidden = !projectLink;
   example.textContent = projectLink ? 'Пример работы: ' + projectLink.textContent.trim() : '';
   example.dataset.url = projectLink ? projectLink.href || location.href : '';
   cancelPreview();
-  service.value = selected;
-  showForm(true);
-  quote.showModal();
+  if (quoteSource !== selected) service.value = selected;
+  quoteSource = selected;
+  quoteDrawer.open(trigger);
 }
 $$('[data-quote]').forEach(button => {
   button.onclick = () => {
     const entry = button.closest('.service-entry');
     const selected = entry ? $('h3 span', entry).textContent : button.dataset.quote;
-    openQuote(selected || 'Нужна консультация', button.hasAttribute('data-car-example') ? $('h1') : null);
+    openQuote(selected || 'Нужна консультация', button.hasAttribute('data-car-example') ? $('h1') : null, button);
   };
 });
 form.onsubmit = event => {
@@ -137,12 +208,7 @@ form.onsubmit = event => {
   $('.message').textContent = text;
   $('.telegram').href = 'https://t.me/ledtechbeams?text=' + encodeURIComponent(text);
   $('.email').href = 'mailto:ledtechbeams@yandex.ru?subject=' + encodeURIComponent('Расчёт стоимости — ' + car) + '&body=' + encodeURIComponent(text);
-  showForm(false);
-  $('.telegram').focus();
-};
-$('.edit').onclick = () => {
-  showForm(true);
-  $('#auto').focus();
+  quoteDrawer.next();
 };
 copy.onclick = async () => {
   try {
@@ -248,7 +314,7 @@ function initGallery() {
     const projectLink = $('h3 a', project);
     const selected = project.dataset.quote || $('[data-replacement]', service).textContent;
     if (viewer.open) viewer.close();
-    openQuote(selected, projectLink);
+    openQuote(selected, projectLink, projectLink);
   }
   projects.forEach(project => {
     const request = $('[data-example]', project);
@@ -280,7 +346,7 @@ function initGallery() {
   };
 }
 
-$$('dialog').forEach(dialog => {
+$$('dialog:not(.drawer)').forEach(dialog => {
   const close = $('.close', dialog);
   if (!close) return;
   close.onclick = () => dialog.close();

@@ -7,6 +7,12 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 site = root / "b"
 home = (site / "index.html").read_text()
+# Внутри template снимки загружаются только при открытии корзины.
+updated = re.sub(r'(<template id="cart-products">).*?</template>',
+                 lambda match: match[1] + library.cart_products() + '</template>', home, flags=re.S)
+if updated != home:
+    (site / "index.html").write_text(updated)
+    home = updated
 head, body = home.split("<main>", 1)
 head = re.sub(r"^  <link [^>]+ data-home>\n", "", head, flags=re.M)
 footer = body.split("</main>", 1)[1]
@@ -107,8 +113,6 @@ def page(path, title, content, parent=None, preview=False):
 </head>''')
     if path == 'remont.html':
         start = start.replace('</head>', '  <link rel="preload" href="services/lamp.webp" as="image">\n  <link rel="stylesheet" href="features/repair.css">\n</head>')
-    if path == 'shop.html':
-        start = start.replace('</head>', '  <link rel="stylesheet" href="design/shop-cart.css">\n</head>')
     if path == 'works.html':
         start = start.replace('</head>', '''  <meta name="description" content="Работы студии LEDTECHBEAMS в Звенигороде. Сравните фары и свет до и после замены линз и восстановления стёкол.">
   <link rel="stylesheet" href="works/gallery.css">

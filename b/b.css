@@ -50,7 +50,6 @@ section:not(#top){scroll-margin-top:70px}
 .model canvas:active{cursor:grabbing}
 .lab small{color:#acb6c0}
 .lab small a{text-decoration:underline;text-underline-offset:3px}
-#quote{padding-block:24px}
 @media(max-width:740px){
 .brand{width:36vw}
 .lab h2{font-size:10vw}

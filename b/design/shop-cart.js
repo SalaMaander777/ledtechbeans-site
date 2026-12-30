@@ -29,13 +29,10 @@
   if (!count) return
   function restore() {
     if (storageAvailable) quantities = readCart()
-    if (cart) {
-      for (const sku of Object.keys(quantities)) {
-        if (!products.has(sku)) delete quantities[sku]
-      }
+    for (const sku of Object.keys(quantities)) {
+      if (!products.has(sku)) delete quantities[sku]
     }
-    if (cart) render()
-    else updateCount()
+    render()
   }
 
   window.addEventListener('pageshow', event => {
@@ -44,11 +41,6 @@
   window.addEventListener('storage', event => {
     if (event.key === key || event.key === null) restore()
   })
-  if (!cart) {
-    restore()
-    return
-  }
-
   const products = new Map()
   const form = document.getElementById('preorder')
   const checkout = document.getElementById('cart-checkout')
@@ -57,12 +49,16 @@
   const money = value => value.toLocaleString('ru-RU') + '\u00a0₽'
   const addButtons = document.querySelectorAll('[data-add-kit]')
 
-  for (const link of document.querySelectorAll('.kit-link[data-sku]')) {
-    const sku = link.dataset.sku
-    const name = link.querySelector('strong').textContent
-    const price = Number(link.dataset.amount)
+  const items = document.getElementById('cart-items')
+  const notice = document.getElementById('added')
+  let noticeTimer
+
+  for (const image of document.getElementById('cart-products').content.querySelectorAll('img')) {
+    const sku = image.dataset.sku
+    const name = image.alt
+    const price = Number(image.dataset.amount)
     const line = document.getElementById('cart-line').content.firstElementChild.cloneNode(true)
-    line.querySelector('img').src = link.querySelector('img').src
+    line.querySelector('img').dataset.src = image.getAttribute('src')
     line.querySelector('strong').textContent = name
     line.querySelector('.cart-product span').textContent = 'Цена ' + money(price)
     for (const button of line.querySelectorAll('[data-change]')) {
@@ -74,10 +70,10 @@
     remove.setAttribute('aria-label', 'Удалить — ' + name)
     remove.onclick = () => {
       setQuantity(sku, 0)
-      const next = cart.querySelector('li:not([hidden]) .cart-remove') || cart.querySelector('a')
+      const next = cart.querySelector('li:not([hidden]) .cart-remove') || cart.querySelector('#cart-empty a')
       next.focus()
     }
-    document.getElementById('cart-items').append(line)
+    items.append(line)
     products.set(sku, {name, price, line})
   }
 
@@ -96,11 +92,56 @@
     render()
   }
 
-  function toggleForm(open) {
-    checkout.setAttribute('aria-expanded', String(open))
-    checkout.textContent = open ? 'Свернуть форму' : 'Оформить предзаказ'
-    form.hidden = !open
-    if (open) form.querySelector('input').focus()
+  const drawer = setupDrawer(cart, ordering => {
+    const complete = !result.hidden
+    const showForm = ordering && Object.keys(quantities).length > 0
+    items.hidden = checkout.hidden = showForm
+    form.hidden = !showForm
+    cart.dataset.complete = String(complete)
+    for (const image of items.querySelectorAll('li:not([hidden]) img[data-src]')) {
+      image.src = image.dataset.src
+      delete image.dataset.src
+    }
+    if (complete) return 'Предзаказ проверен'
+    return showForm ? 'Предзаказ' : 'Корзина'
+  })
+
+  function hideNotice() {
+    clearTimeout(noticeTimer)
+    notice.hidden = true
+  }
+
+  function openCart(trigger) {
+    hideNotice()
+    result.hidden = true
+    render()
+    drawer.open(trigger)
+  }
+
+  const link = count.closest('a')
+  link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    openCart(link)
+  }
+  // В самом магазине возвращаемся к витрине без перезагрузки документа.
+  for (const anchor of cart.querySelectorAll('a[href="shop.html#feature"]')) {
+    if (anchor.pathname !== location.pathname) continue
+    anchor.onclick = event => {
+      event.preventDefault()
+      cart.addEventListener('close', () => document.getElementById('feature').scrollIntoView(), {once:true})
+      drawer.dismiss()
+    }
+  }
+  notice.querySelector('[aria-label]').onclick = hideNotice
+  function showNotice(button, name) {
+    clearTimeout(noticeTimer)
+    notice.querySelector('span').textContent = 'Добавлено · ' + name
+    notice.querySelector('[aria-controls]').onclick = () => openCart(button)
+    notice.hidden = false
+    noticeTimer = setTimeout(() => {
+      if (!notice.matches(':focus-within, :hover')) hideNotice()
+    }, 7000)
   }
 
   function render() {
@@ -126,11 +167,10 @@
     document.getElementById('cart-order').hidden = !total
     document.getElementById('cart-empty').hidden = Boolean(total) || !result.hidden
     if (total) result.hidden = true
-    else {
-      toggleForm(false)
-      resetForm()
-    }
+    else resetForm()
     if (!storageAvailable) status.textContent = 'Браузер запретил сохранение. Корзина доступна до ухода со страницы.'
+    if (!total) hideNotice()
+    if (cart.open) drawer.sync()
     updateCount()
   }
 
@@ -138,9 +178,10 @@
     button.onclick = () => {
       const sku = button.dataset.addKit
       setQuantity(sku, (quantities[sku] || 0) + 1)
+      showNotice(button, products.get(sku).name)
     }
   }
-  checkout.onclick = () => toggleForm(form.hidden)
+  checkout.onclick = () => drawer.next()
 
   const fields = Array.from(form.querySelectorAll('input'))
   function check(field) {
@@ -186,9 +227,15 @@
     quantities = {}
     result.hidden = false
     saveCart()
+    history.back()
     result.focus()
   }
-  cart.hidden = false
   restore()
-  if (location.hash === '#cart') cart.scrollIntoView({behavior:'instant'})
+  function openCartLink() {
+    if (location.hash !== '#cart' || cart.open) return
+    history.replaceState(null, '', location.pathname + location.search)
+    openCart(link)
+  }
+  window.addEventListener('hashchange', openCartLink)
+  openCartLink()
 })()
