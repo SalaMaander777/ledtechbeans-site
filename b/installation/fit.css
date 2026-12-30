@@ -22,13 +22,10 @@
 .unit img {position:absolute;width:600%;max-width:none;transform:translate(-83.33333%,-83.33333%)}
 .ignition {width:37%;background:radial-gradient(circle,#fff 0 7%,#e1f6ff 10%,#95cdff 15%,#559cfc66 21%,#247adb33 34%,transparent 69%);mix-blend-mode:screen}
 .ignition:after {content:"";position:absolute;inset:46% -55%;background:radial-gradient(ellipse,#fff 6%,#a8ddff99 14%,#4387ff40 39%,transparent 70%)}
-.fitment figcaption,.positions {display:flex;align-items:center}
-.fitment figcaption {width:88%;gap:5%;margin:3% auto 0}
-.positions {flex:1;gap:4px}
+.positions {display:flex;align-items:center;gap:4px}
+.fitment figcaption {width:88%;margin:3% auto 0}
 .positions button {background:transparent;transition:color .15s,border-color .15s;flex:1;position:relative;min-height:52px;color:#b4c0d0;font-size:clamp(14px,1.04vw,19px);border-top:2px solid #304052}
 .positions button[aria-pressed=true],.positions button:hover {background:transparent;color:#fff;border-color:var(--accent)}
-.replay {width:46px;height:46px;border-radius:50%;border:1px solid #485765;display:grid;place-items:center}
-.replay:hover {color:var(--accent)}
 @media(max-width:900px){
  .inner main>.fitment:first-child {grid-template-columns:100%;min-height:0;padding-block:16px 44px}
  .fit-copy {display:contents}
@@ -36,12 +33,11 @@
  .inner .fitment h1 {font-size:clamp(28px,8.65vw,58px);text-wrap:balance}
  .fitment figure {grid-row:3;margin:26px auto 0;width:min(100%,620px)}
  .fitting {width:110%;margin-left:-5%}
- .fitment figcaption {width:100%;gap:8px;margin-top:8px}
+ .fitment figcaption {width:100%;margin-top:8px}
  .positions button {font-size:clamp(12px,3.25vw,16px);padding:0 2px}
  .positions button:first-child,.positions button:nth-child(2) {flex:1.4}
- .replay {width:44px;height:44px}
  .fit-copy p {margin:18px 0 22px;max-width:52ch}
  .fit-copy .cta {width:100%;justify-content:center}
 }
-@media(max-width:355px){.positions button{font-size:11px}.fitment figcaption{gap:4px}}
+@media(max-width:355px){.positions button{font-size:11px}}
 @media(scripting:none){.fitment figcaption,.fit-copy .cta{display:none}}

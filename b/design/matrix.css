@@ -9,11 +9,7 @@
 .module-lab figure a { justify-content:center; font-weight:600 }
 .module-lab figure a:hover { text-decoration:underline }
 .module-lab figure { display:grid; justify-items:center; text-align:center }
-.module-lab .model { min-height:clamp(330px,33vw,630px) }
-.module-lab .parts[hidden] { display:none }
-.module-lab .parts { flex-wrap:wrap; border-radius:26px }
-.module-lab .parts button { font-size:clamp(14px,1.15vw,21px); padding:12px 1.35vw }
-.module-lab figcaption { min-height:3.3em; max-width:47ch; text-wrap:balance }
+.module-lab .model { height:clamp(350px,34vw,630px) }
 @media (max-width:950px) {
   .inner main > .module-lab:first-child {
     grid-template-columns:minmax(0,1fr);
@@ -22,7 +18,139 @@
   }
   .inner .module-lab h1 { font-size:clamp(32px,9vw,55px); margin-block:8px 12px }
   .module-intro p { max-width:52ch; margin-block:6px }
-  .module-lab .model { min-height:clamp(215px,68vw,420px) }
-  .module-lab .parts button { padding:12px 2.25vw; font-size:clamp(12px,3.28vw,16px) }
-  .module-lab figcaption { font-size:15px }
+  .module-lab .model { height:clamp(360px,110vw,460px) }
+}
+
+/* Одна система выносок для главной и подробной схемы. По умолчанию
+   точки заданы в координатах статичной иллюстрации 1400 × 650. */
+.model {
+  container-type:size;
+  --length:min(100cqw,215.38cqh);
+}
+.model > img {
+  max-width:none;
+  width:var(--length);
+  height:auto;
+  margin:auto;
+}
+.model > span {
+  --line:clamp(42px,17cqh,110px);
+  position:absolute;
+  pointer-events:none;
+  width:max-content;
+  max-width:min(22cqw,18ch);
+  color:#fff;
+  font-size:clamp(14px,2.25cqw,23px);
+  font-weight:650;
+  line-height:1.27;
+  text-align:center;
+  text-shadow:0 1px 4px #070d13;
+  transform:translate(-50%,var(--line));
+  opacity:0;
+}
+.model > span small {
+  overflow-wrap:normal;
+  display:block;
+  font-size:clamp(13px,1.7cqw,18px);
+  font-weight:450;
+  color:#cbd6e1;
+  margin-top:4px;
+  text-wrap:balance;
+}
+.model > span::before, .model > span::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:100%;
+  width:1px;
+  height:calc(var(--line) - 6px);
+  transform:translate(-50%,-6px);
+  background:#d4e8f8bd;
+}
+.model > span::after {
+  height:7px;
+  width:7px;
+  border-radius:50%;
+  transform:translate(-50%,calc(50% - var(--line)));
+  background:var(--accent);
+  box-shadow:0 0 0 4px #fda63d33,0 0 8px #070b10;
+}
+.model .optic-sink {
+  --line:clamp(48px,23cqh,150px);
+  left:calc(50% - .314 * var(--length));
+  top:calc(50% - .068 * var(--length));
+}
+.model .optic-board {
+  --line:clamp(40px,14cqh,98px);
+  left:calc(50% - .134 * var(--length));
+  top:calc(50% - .022 * var(--length));
+  transform:translate(-50%,calc(-100% - var(--line)));
+}
+.model .optic-board::before, .model .optic-board::after {
+  bottom:auto;
+  top:100%;
+  transform:translate(-50%,6px);
+}
+.model .optic-board::after { transform:translate(-50%,calc(var(--line) - 50%)) }
+.model .optic-lens {
+  left:calc(50% + .372 * var(--length));
+  top:calc(50% + .062 * var(--length));
+}
+.model:not(.optics-ready).reveal-optics > span, .model.optics-open > span { opacity:1 }
+@media (prefers-reduced-motion:no-preference) {
+  .model.optics-ready > span { transition:opacity 240ms ease-out }
+  .model.optics-loading:not(.optics-ready) > :is(img,span) { visibility:hidden }
+  .model.optics-loading:not(.optics-ready) {
+    background:url(../matrix-closed.webp) center / contain no-repeat;
+  }
+}
+
+@container (aspect-ratio < 1) {
+  .model > img, .model > span { --length:min(100cqh,116cqw) }
+  .model img { left:50%; right:auto; transform:translateX(-50%) rotate(65deg) }
+  .model > span, .model .optic-board {
+    --line:clamp(16px,8cqw,40px);
+    max-width:30cqw;
+    transform:translate(calc(-100% - var(--line)),-50%);
+    text-align:right;
+    font-size:clamp(15px,4.5cqw,21px);
+  }
+  .model .optic-sink {
+    --line:18cqw;
+    left:calc(50% - .071 * var(--length));
+    top:calc(50% - .313 * var(--length));
+    transform:translate(var(--line),-50%);
+    text-align:left;
+  }
+  .model .optic-lens {
+    --line:22cqw;
+    left:calc(50% + .101 * var(--length));
+    top:calc(50% + .364 * var(--length));
+  }
+  .model .optic-board {
+    --line:clamp(34px,14cqw,72px);
+    max-width:28cqw;
+    left:calc(50% - .037 * var(--length));
+    top:calc(50% - .131 * var(--length));
+  }
+  .model > span::before, .model > span::after,
+  .model .optic-board::before, .model .optic-board::after {
+    left:100%;
+    top:50%;
+    bottom:auto;
+    width:calc(var(--line) - 6px);
+    height:1px;
+    transform:translate(6px,-50%);
+  }
+  .model > span::after, .model .optic-board::after {
+    width:7px;
+    height:7px;
+    transform:translate(calc(var(--line) - 50%),-50%);
+  }
+  .model .optic-sink::before, .model .optic-sink::after {
+    left:auto;
+    right:100%;
+    transform:translate(-6px,-50%);
+  }
+  .model .optic-sink::after { transform:translate(calc(50% - var(--line)),-50%) }
 }

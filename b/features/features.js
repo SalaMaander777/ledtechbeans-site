@@ -71,14 +71,6 @@
     search.oninput()
   }
 
-  const damage = document.querySelector('.repair-photos select')
-  if (damage) {
-    const tips = feature.querySelectorAll('.photo-guide p')
-    const showTip = () => tips.forEach((tip, i) => tip.hidden = i !== damage.selectedIndex)
-    damage.onchange = showTip
-    showTip()
-  }
-
   const photo = feature.querySelector('.magnifier')
   if (photo) {
     const lens = photo.querySelector('div')
@@ -111,6 +103,12 @@
   let previous = ''
   let changed = false
   field.addEventListener('change', () => { changed = true })
+  // Серебро отмечено при загрузке. Клик по этому же образцу не вызывает change.
+  if (field.closest('.paint-preview')) {
+    field.addEventListener('click', event => {
+      if (event.target.matches('input[type=radio]')) changed = true
+    })
+  }
   for (const button of document.querySelectorAll('main [data-quote]')) {
     button.addEventListener('click', () => {
       if (!changed) return

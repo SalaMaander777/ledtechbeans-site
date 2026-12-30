@@ -1,7 +1,6 @@
 (() => {
   const root = document.querySelector('.fitment')
   const buttons = [...root.querySelectorAll('.positions button')]
-  const replay = root.querySelector('.replay')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const tracks = []
   const length = 4800
@@ -52,10 +51,7 @@
   }
   let manual = false
   buttons.forEach((button,i) => button.onclick = () => { manual = true; select(i) })
-  replay.onclick = () => { manual = true; play() }
   function configure() {
-    replay.hidden = reduced.matches
-    replay.style.display = reduced.matches ? 'none' : ''
     select(reduced.matches ? 3 : 0)
     if (!reduced.matches) Promise.all([...root.querySelectorAll('img')].map(img => img.decode()))
       .then(() => { if (!manual && !reduced.matches) play() })

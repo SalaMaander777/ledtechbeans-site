@@ -5,6 +5,35 @@ const header = $('header');
 const menu = $('.burger');
 const navigation = $('#menu');
 
+// Навигацию ведёт браузер. Эмблема видна лишь пока документ действительно ждёт ответа.
+const loading = document.createElement('div');
+loading.className = 'page-wait';
+loading.setAttribute('aria-hidden', 'true');
+document.body.append(loading);
+let waitTimer, waitLimit;
+function clearWait() {
+  clearTimeout(waitTimer);
+  clearTimeout(waitLimit);
+  loading.classList.remove('visible');
+}
+window.addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
+      event.shiftKey || event.altKey || link.download || (link.target && link.target !== '_self')) return;
+  const url = new URL(link.href);
+  if (url.origin !== location.origin || !url.pathname.endsWith('.html') ||
+      (url.pathname === location.pathname && url.search === location.search)) return;
+  clearWait();
+  waitTimer = setTimeout(() => loading.classList.add('visible'), 350);
+  // Escape и отменённые браузером переходы не должны оставлять экран перекрытым.
+  waitLimit = setTimeout(clearWait, 15000);
+});
+window.addEventListener('pagehide', clearWait);
+window.addEventListener('pageshow', clearWait);
+window.addEventListener('keydown', event => {
+  if (event.key === 'Escape') clearWait();
+});
+
 // На сенсорном экране :active может появиться только при отпускании.
 navigation.addEventListener('pointerdown', event => {
   const link = event.target.closest('a');
@@ -148,11 +177,12 @@ function selectService(entry) {
 
 for (const entry of entries) {
   const button = $('h3 button', entry);
-  const option = new Option($('span', button).textContent);
+  const option = new Option($('h3 span', entry).textContent);
   if (button.getAttribute('aria-controls') === 'panel-zamena-linz') option.dataset.replacement = '';
   service.add(option);
   // Scrolling a row under a stationary cursor also fires pointerenter.
-  button.onpointermove = event => {
+  const row = $('h3', entry);
+  row.onpointermove = event => {
     if (pinned || previewTimer || quote.open || mobileServices.matches || event.pointerType !== 'mouse') return;
     if (button.getAttribute('aria-expanded') === 'true') return;
     previewTimer = setTimeout(() => {
@@ -160,7 +190,7 @@ for (const entry of entries) {
       selectService(entry);
     }, 150);
   };
-  button.onpointerleave = cancelPreview;
+  row.onpointerleave = cancelPreview;
   button.onclick = () => {
     cancelPreview();
     pinned = true;
@@ -199,6 +229,11 @@ function initGallery() {
     before.alt = caption + ' до работы';
     after.alt = caption + ' после работы';
     $('#project-title').textContent = name;
+    const slider = $('input[type="range"]', viewer);
+    if (slider) {
+      slider.value = 50;
+      slider.dispatchEvent(new Event('input'));
+    }
     detailButton.textContent = detail ? 'К исходной паре' : photo.dataset.caption;
     detailButton.onclick = () => showProject(project, !detail);
     if (!viewer.open) viewer.showModal();
@@ -228,11 +263,14 @@ function initGallery() {
   $('.prev', viewer).onclick = () => moveProject(-1);
   $('.next', viewer).onclick = () => moveProject(1);
   viewer.onkeydown = event => {
+    if (event.target.matches('input[type="range"]')) return;
     if (event.key === 'ArrowLeft') moveProject(-1);
     if (event.key === 'ArrowRight') moveProject(1);
   };
   let startTouch;
-  viewer.ontouchstart = event => startTouch = event.touches.length === 1 ? event.touches[0] : null;
+  viewer.ontouchstart = event => startTouch = event.touches.length === 1
+    && !event.target.closest('.comparison-pair input') ? event.touches[0] : null;
+  viewer.ontouchcancel = () => startTouch = null;
   viewer.ontouchend = event => {
     if (!startTouch || event.touches.length) return;
     const touch = event.changedTouches[0];
@@ -243,7 +281,9 @@ function initGallery() {
 }
 
 $$('dialog').forEach(dialog => {
-  $('.close', dialog).onclick = () => dialog.close();
+  const close = $('.close', dialog);
+  if (!close) return;
+  close.onclick = () => dialog.close();
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const {left, right, top, bottom} = dialog.getBoundingClientRect();
@@ -254,36 +294,11 @@ $$('dialog').forEach(dialog => {
 if ($('.scene')) initScene();
 function initScene() {
   const scene=$('.scene'), night=$('#night'), lab=$('.lab'), screenBox=$('.screen');
-  function select(group,index){
-   $$(group+' button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(index===i)));
-  }
-  let ignition;
-  $$('.modes button').forEach((btn,i)=>btn.onclick=()=>{
-   clearTimeout(ignition);
-   scene.dataset.mode=i;
-   select('.modes',i);
-  });
-  if(!reduced.matches){
-   scene.dataset.mode=0;
-   ignition=setTimeout(()=>{scene.dataset.mode=1},550);
-  }
-  let model, part=0;
-  const detailsText=[
-   'Выберите деталь, чтобы разобрать модуль.',
-   'Трёхдюймовая линза проецирует свет на дорогу. Механическая шторка задаёт границу ближнего света.',
-   'Все 11 светодиодов работают вместе. Первичная оптика направляет свет вперёд без отражателя.',
-   'Рёбра радиатора увеличивают площадь теплоотдачи. Вентилятор прогоняет воздух между ними.'
-  ];
-  select('.parts',0);
-  $$('.parts button').forEach((btn,i)=>btn.onclick=()=>{
-   part=i;
-   select('.parts',i);
-   $('.description').textContent=detailsText[i];
-   model?.choose(i);
-  });
+  let model;
   const clamp=x=>Math.min(1,Math.max(0,x));
   // Smooth the camera only. The document and anchor links scroll natively.
   const title=$('.title'), dock=$('.dock'), moduleBox=$('.model');
+  moduleBox.classList.add('optics-loading');
   const compact=matchMedia('(pointer:coarse), (max-width: 800px)');
   const smooth=x=>{const v=clamp(x); return v*v*(3-2*v)};
   let distance, shift, rise, end, position, target, frame=0, lastTime=0, active, solid;
@@ -297,6 +312,7 @@ function initScene() {
     lab.inert=!active;
    }
    // Reuse the existing WebGL frame. Only direct interactions need a new render.
+   if(p>=.9) moduleBox.classList.add('reveal-optics');
    if(enter>0){
     const approach=reduced.matches?0:1-smooth((p-.37)/.63);
     moduleBox.style.transform=approach
@@ -366,21 +382,10 @@ function initScene() {
   measure();
   function loadOptics(){
    opticsLoading = true;
-   import('./optics.js?v=4').then(({build})=>{
-   model=build($('.model'),reduced);
-   model.choose(part);
-
-  }).catch(()=>{
-   const img=$('.model img');
-   const renderView=()=>{
-    img.src=part?'matrix-open.webp':'matrix-closed.webp';
-    img.alt=part?'Схема деталей модуля':'Модуль в сборе';
-   };
-   model={choose:renderView};
-   renderView();
-   $('.lab small').firstChild.textContent='Схема модуля · ';
-   $('.description').textContent=detailsText[part];
-  });
-
+   import('./optics.js?v=5').then(({build})=>{
+     model=build(moduleBox,reduced);
+   }).catch(()=>{
+     $('.lab small').firstChild.textContent='Схема модуля · ';
+   }).finally(()=>moduleBox.classList.remove('optics-loading'));
   }
 }

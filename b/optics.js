@@ -1,6 +1,9 @@
 import * as T from './three.js';
 export function build(container,reduced){
- const renderer=new T.WebGLRenderer({alpha:true,antialias:true});
+ const canvas=document.createElement('canvas');
+ const context=canvas.getContext('webgl2',{alpha:true,antialias:true});
+ if(!context)throw new Error('Для модели требуется WebGL 2');
+ const renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true});
  
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(29,1,.05,100);
  camera.position.set(0,0,10);
@@ -240,50 +243,60 @@ export function build(container,reduced){
    mesh(group,combined,material,0,0,0);
   }
  }
- let selected=0,spread=0,angle=.655,frame=0,drag=0,start,previous=0;
+ // Привязываем указатели к точкам на деталях, в том числе при повороте.
+ const anchors=[
+  [sink, new T.Vector3(0,.34,-.92), container.querySelector('.optic-sink')],
+  [pcb, new T.Vector3(0,0,-.28), container.querySelector('.optic-board')],
+  [lens, new T.Vector3(0,0,1.47), container.querySelector('.optic-lens')]
+ ];
+ const point=new T.Vector3();
+ let frame=0,drag=0,start,openedAt;
  function draw(now){
- frame=0;
- if(!w||!h)return;
- const dt=previous ? Math.min(50,now-previous) : 16;
- previous=now;
- const delta=Number(selected>0)-spread;
- spread+=reduced.matches?delta:delta*(1-Math.exp(-dt/125));
- const dest=.655+.45*spread+drag;
- angle+=reduced.matches?dest-angle:(dest-angle)*(1-Math.exp(-dt/70));
- all.rotation.set(.34-.19*spread,angle,-.08,"YXZ");
- const portrait=h>w;
- const tilt=portrait ? Math.min(1.3,Math.atan(h/w)+.16)*spread : 0;
- all.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-tilt));
- camera.aspect=w/h;
- const assembled=Math.max(6.7,7.8/camera.aspect);
- const exploded=Math.max(10.2+9*tilt, (21.2-10.5*tilt)/camera.aspect);
- camera.position.z=assembled+(exploded-assembled)*spread;
- camera.updateProjectionMatrix();
- groups.forEach((g,i)=>{
-  g.position.z=[-3.24,-1.47,-.19,1.14,2.78][i]*spread;
-  const active=[-1,4,1,0][selected]===i;
-  g.children.forEach(o=>{
-   if(o.material.emissive) o.material.emissive.setHex(active?0x331b05:0);
+  frame=0;
+  if(!w||!h)return;
+  if(openedAt===undefined && container.classList.contains('reveal-optics')){
+   openedAt=now;
+   observer.disconnect();
+  }
+  const progress=openedAt===undefined ? 0 : reduced.matches ? 1 : Math.min(1,(now-openedAt)/950);
+  const spread=progress*progress*(3-2*progress);
+  const tilt=h>w ? 1.14*spread : 0;
+  all.rotation.set(.34-.19*spread,.655+.45*spread+drag,-.08,"YXZ");
+  all.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-tilt));
+  camera.aspect=w/h;
+  const assembled=Math.max(6.7,7.8/camera.aspect);
+  const exploded=tilt ? Math.max(20.6,11.8/camera.aspect) : Math.max(11.8,22/camera.aspect);
+  camera.position.z=assembled+(exploded-assembled)*spread;
+  camera.updateProjectionMatrix();
+  groups.forEach((group,index)=>{
+   group.position.z=[-3.24,-1.47,-.19,1.14,2.78][index]*spread;
   });
-  g.scale.setScalar(active?1+.12*spread:1);
- });
 
- renderer.render(scene,camera);
- if(Math.abs(delta)>.001||Math.abs(dest-angle)>.001)request();
- else previous=0;
+  renderer.render(scene,camera);
+  if(progress===1){
+   for(const [part,local,label] of anchors){
+    point.copy(local).applyMatrix4(part.matrixWorld).project(camera);
+    label.style.left=(point.x+1)*50+'%';
+    label.style.top=(1-point.y)*50+'%';
+   }
+   container.classList.add('optics-open');
+  }else if(openedAt!==undefined)request();
  }
  function request(){if(!frame)frame=requestAnimationFrame(draw)}
- const canvas=renderer.domElement;
  canvas.setAttribute('aria-label','Модель MATRIX BI-LED. Потяните в сторону или поверните стрелками. Home вернёт исходный ракурс.');
  canvas.tabIndex=0;
+ // Сохраняем порядок деталей и обращённые к зрителю указатели.
+ function rotate(value){
+  drag=Math.max(-.27,Math.min(.38,value));
+  request();
+ }
  canvas.onkeydown=e=>{
   if(!['ArrowLeft','ArrowRight','Home'].includes(e.key))return;
   e.preventDefault();
-  drag=e.key==='Home'?0:drag+(e.key==='ArrowLeft'?-.18:.18);
-  request();
+  rotate(e.key==='Home'?0:drag+(e.key==='ArrowLeft'?-.18:.18));
  };
  canvas.onpointerdown=e=>{start=[e.clientX,drag];canvas.setPointerCapture(e.pointerId)};
- canvas.onpointermove=e=>{if(start){drag=start[1]+(e.clientX-start[0])*.011;request()}};
+ canvas.onpointermove=e=>{if(start)rotate(start[1]+(e.clientX-start[0])*.011)};
  canvas.onlostpointercapture=()=>start=null;
  let w=0,h=0;
  function resize(){
@@ -295,7 +308,11 @@ export function build(container,reduced){
   request();
  }
  new ResizeObserver(resize).observe(container);
- container.replaceChildren(canvas);
+ const observer=new MutationObserver(request);
+ observer.observe(container,{attributes:true,attributeFilter:['class']});
+ reduced.addEventListener('change',request);
+ container.querySelector('img').replaceWith(canvas);
+ container.classList.add('optics-ready');
  resize();
- return {choose(i){selected=i;drag=0;request()}};
+ return canvas;
 }

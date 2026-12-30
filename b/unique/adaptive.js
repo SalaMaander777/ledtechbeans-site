@@ -22,7 +22,8 @@
   function stop() {
     cancelAnimationFrame(frame)
     frame = null
-    play.textContent = Number(position.value) === 100 ? 'Повторить' : 'Продолжить'
+    play.hidden = reduceMotion.matches || position.valueAsNumber === 100
+    play.textContent = 'Продолжить'
   }
 
   function drive(from = 0) {
@@ -32,6 +33,7 @@
       return
     }
     const start = performance.now() - from * 4600
+    play.hidden = false
     play.textContent = 'Пауза'
     function tick(now) {
       const progress = Math.max(0, Math.min(1, (now - start) / 4600))
@@ -56,12 +58,11 @@
   }
   play.onclick = () => {
     if (frame !== null) stop()
-    else drive(position.valueAsNumber === 100 ? 0 : position.valueAsNumber / 100)
+    else drive(position.valueAsNumber / 100)
   }
   function applyPreference() {
-    stop()
-    play.hidden = reduceMotion.matches
     draw(0.5)
+    stop()
   }
   reduceMotion.addEventListener('change', applyPreference)
   simulator.querySelector('.simulation-controls').hidden = false

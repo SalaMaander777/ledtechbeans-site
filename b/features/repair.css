@@ -1,0 +1,41 @@
+.inner main > .repair:first-child {
+  grid-template-columns:minmax(0, .9fr) minmax(0, 1.35fr);
+  padding-block:clamp(32px, 5vw, 110px);
+  background:radial-gradient(ellipse at 74% 38%, #112236, transparent 53%), linear-gradient(#04080d, #020407 76%, var(--bg));
+}
+.repair figure { margin:0 }
+.repair svg[role=img] { display:block; width:100%; height:auto; stroke:none; mix-blend-mode:screen; mask-image:linear-gradient(black 84%,transparent) }
+.repair figcaption { display:flex; gap:12px; justify-content:space-evenly; font-size:clamp(13px,1.1vw,19px) }
+.repair figcaption span { border-top:2px solid var(--accent); padding-top:10px; color:white; text-align:center; flex:1 }
+.repair-gap { fill:black; opacity:0 }
+.repair-seam { opacity:0; stroke-dasharray:1 }
+.repair-running,.repair-main { mix-blend-mode:screen }
+
+@media(prefers-reduced-motion:no-preference) {
+  .repair-camera { transform-origin:center; transform-box:view-box; animation:repair-wide 1.2s 2.1s var(--curve) backwards }
+  .repair-gap { animation:repair-join .12s 1.16s backwards }
+  .repair-tab { transform-origin:302px 44px; animation:repair-align .85s .35s var(--curve) backwards }
+  .repair-seam { animation:repair-seal 1s 1.1s both }
+  .repair-running { animation:repair-light .85s 3s both }
+  .repair-main { animation:repair-light .85s 4s both }
+  .repair figcaption span { animation:repair-step .35s backwards }
+  .repair figcaption span:nth-child(2) { animation-delay:3s }
+  .repair figcaption span:nth-child(3) { animation-delay:4s }
+}
+@keyframes repair-wide { from { transform:scale(4.8) translate(397px,345px) } }
+@keyframes repair-join { from { opacity:1 } }
+@keyframes repair-align { from { transform:translate(-36px,-40px) rotate(-12deg) } }
+@keyframes repair-seal {
+  0% { stroke-dashoffset:1; opacity:1 }
+  68% { stroke-dashoffset:0; opacity:1 }
+  100% { stroke-dashoffset:0; opacity:0 }
+}
+@keyframes repair-light { from { opacity:0 } }
+@keyframes repair-step { from { border-color:#304052; color:#b4c5d5 } }
+
+@media(max-width:800px) {
+  .inner main > .repair:first-child { grid-template-columns:minmax(0,1fr); gap:12px; padding-block:16px 34px }
+  .repair>div { display:contents }
+  .repair figure { grid-row:3; margin:0 auto; width:min(100%,580px) }
+  .repair figcaption { gap:6px; font-size:clamp(11px,3.36vw,16px) }
+}

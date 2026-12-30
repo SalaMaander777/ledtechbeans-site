@@ -59,11 +59,11 @@
   background:#e6f5ff;
   box-shadow:0 0 12px #99d3ffc4;
 }
-.kit-link:nth-child(2) .kit-description span::before {
+.kit-card:nth-child(2) .kit-description span::before {
   background:#ffe2a8;
   box-shadow:0 0 12px #ffc467b5;
 }
-.kit-link:nth-child(3) .kit-description span::before {width:15px;border-radius:2px}
+.kit-card:nth-child(3) .kit-description span::before {width:15px;border-radius:2px}
 .kit-price {font-size:clamp(25px,2.25vw,44px);font-weight:700}
 .kit-info {
   display:flex;
@@ -75,19 +75,26 @@
   min-height:44px;
 }
 .kit-info svg {width:18px;height:18px}
-.kit-link:last-child {
+.kit-card {min-width:0}
+.kit-card:last-child {
   grid-column:1/-1;
-  grid-template-columns:auto 1fr auto auto;
-  column-gap:clamp(22px,2.3vw,50px);
+  display:flex;
+  align-items:center;
+  gap:clamp(14px,2vw,36px);
   border-block:1px solid var(--line);
   margin-top:clamp(20px,2.2vw,44px);
   padding-block:clamp(14px,1.25vw,26px);
 }
-.kit-link:last-child .kit-image {width:clamp(100px,9vw,180px);border-radius:8px}
-.kit-link:last-child :is(.kit-image,.kit-description) {grid-column:auto}
-.kit-link:last-child .kit-description {padding:0}
-.kit-link:last-child .kit-description span::before {display:none}
-.kit-link:last-child :is(.kit-description strong,.kit-price) {font-size:clamp(22px,1.8vw,36px)}
+.kit-card:last-child .kit-link {
+  flex:1;
+  grid-template-columns:auto 1fr auto auto;
+  column-gap:clamp(22px,2.3vw,50px);
+}
+.kit-card:last-child .kit-link .kit-image {width:clamp(100px,9vw,180px);border-radius:8px}
+.kit-card:last-child .kit-link :is(.kit-image,.kit-description) {grid-column:auto}
+.kit-card:last-child .kit-link .kit-description {padding:0}
+.kit-card:last-child .kit-link .kit-description span::before {display:none}
+.kit-card:last-child .kit-link :is(.kit-description strong,.kit-price) {font-size:clamp(22px,1.8vw,36px)}
 .kit-terms {color:var(--dim);font-size:clamp(14px,1.08vw,18px);margin-top:16px}
 .kit-terms a {color:var(--accent);display:inline-block;margin-left:.35em}
 .kit-link:hover .kit-info,.kit-terms a:hover {color:white}
@@ -123,8 +130,8 @@
 @media(max-width:1000px) {
   .kit-heading {display:block}
   .kit-heading .text-link {margin-top:4px}
-  .kit-link:not(:last-child) .kit-info {font-size:0;gap:0}
-  .kit-link:not(:last-child) .kit-info svg {width:22px;height:22px}
+  .kit-card:not(:last-child) .kit-info {font-size:0;gap:0}
+  .kit-card:not(:last-child) .kit-info svg {width:22px;height:22px}
 }
 @media(max-width:800px) {
   .inner .kit-order {grid-template-columns:minmax(0,1fr)}
@@ -141,29 +148,31 @@
   .kit-heading p {font-size:15px;line-height:1.45;margin-top:10px;text-wrap:balance}
   .kit-heading .text-link {font-size:15px;gap:8px}
   .kit-grid {display:block}
-  .kit-grid .kit-link {
+  .kit-grid .kit-card {display:block}
+  .kit-grid .kit-link,.kit-grid .kit-card:last-child .kit-link {
     grid-template-columns:32% minmax(0,1fr) auto;
     gap:7px 3.4vw;
     border-top:1px solid var(--line);
     padding-block:14px;
   }
-  .kit-grid .kit-image,.kit-grid .kit-link:last-child .kit-image {
+  .kit-grid .kit-image,.kit-grid .kit-card:last-child .kit-link .kit-image {
     grid-column:1;
     grid-row:1/3;
     width:100%;
     aspect-ratio:1.14;
     border-radius:8px;
   }
-  .kit-grid .kit-description,.kit-grid .kit-link:last-child .kit-description {grid-column:2;padding:0}
-  .kit-grid .kit-description strong,.kit-grid .kit-link:last-child .kit-description strong {font-size:clamp(17px,4.8vw,23px)}
+  .kit-grid .kit-description,.kit-grid .kit-card:last-child .kit-link .kit-description {grid-column:2;padding:0}
+  .kit-grid .kit-description strong,.kit-grid .kit-card:last-child .kit-link .kit-description strong {font-size:clamp(17px,4.8vw,23px)}
   .kit-description span {font-size:clamp(12px,3.4vw,15px);margin-top:5px;gap:6px}
   .kit-description span::before {width:7px;height:7px}
-  .kit-link:nth-child(3) .kit-description span::before {width:10px}
-  .kit-grid .kit-price,.kit-grid .kit-link:last-child .kit-price {grid-column:2;font-size:clamp(20px,5.55vw,26px)}
+  .kit-card:nth-child(3) .kit-description span::before {width:10px}
+  .kit-grid .kit-price,.kit-grid .kit-card:last-child .kit-link .kit-price {grid-column:2;font-size:clamp(20px,5.55vw,26px)}
   .kit-grid .kit-info {grid-column:3;grid-row:1/3;font-size:0;gap:0}
   .kit-grid .kit-info svg {width:19px;height:19px}
-  .kit-grid .kit-link:last-child {margin:0;border-top:3px double #53606c}
-  .kit-grid .kit-link:last-child .kit-image {aspect-ratio:1.6}
+  .kit-grid .kit-card:last-child {margin:0;padding:0;border:0}
+  .kit-grid .kit-card:last-child .kit-link {margin:0;border-top:3px double #53606c}
+  .kit-grid .kit-card:last-child .kit-link .kit-image {aspect-ratio:1.6}
   .kit-terms a {margin:0;padding-block:10px}
   .inner #catalog dl {grid-template-columns:minmax(0,1fr);gap:0}
   .inner #catalog dd {margin-bottom:12px}

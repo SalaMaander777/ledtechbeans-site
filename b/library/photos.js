@@ -1,14 +1,23 @@
 (() => {
-  const links = [...document.querySelectorAll('.journal a[href^="archive/"]')]
-  if (!links.length) return
   for (const pair of document.querySelectorAll('.comparison-pair')) {
     if (pair.children.length !== 2) continue
     const slider = document.createElement('input')
     slider.type = 'range'
     slider.setAttribute('aria-label', 'Сравнить два снимка')
-    slider.oninput = () => pair.style.setProperty('--cut', slider.value + '%')
+    const viewer = pair.closest('#viewer')
+    slider.oninput = () => {
+      pair.style.setProperty('--cut', slider.value + '%')
+      if (viewer) {
+        slider.setAttribute('aria-valuetext', 'До ' + slider.value + '%, после ' + (100 - slider.value) + '%')
+        pair.querySelector('figure:first-child figcaption').hidden = slider.valueAsNumber === 0
+        pair.querySelector('figure + figure figcaption').hidden = slider.valueAsNumber === 100
+      }
+    }
     pair.append(slider)
+    slider.oninput()
   }
+  const links = [...document.querySelectorAll('.journal a[href^="archive/"]')]
+  if (!links.length) return
   const modal = document.createElement('dialog')
   if (!modal.showModal) return
   modal.className = 'photo-view'

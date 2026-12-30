@@ -8,6 +8,7 @@ root = Path(__file__).resolve().parents[1]
 site = root / "b"
 home = (site / "index.html").read_text()
 head, body = home.split("<main>", 1)
+head = re.sub(r"^  <link [^>]+ data-home>\n", "", head, flags=re.M)
 footer = body.split("</main>", 1)[1]
 sections = {key: html for html, key in re.findall(r'(<section[^>]*? id="([^"]+)".*?</section>)', body, re.S)}
 nav = head.split('<nav id="menu"', 1)[1].split('</nav>', 1)[0]
@@ -33,11 +34,11 @@ designs = {file.name: file for file in (site / 'design').glob('*.html')}
 designs["studio.html"] = site / "design/emblem/studio.html"
 approved = {"zapotevanie.html", "contacts.html", "articles.html", "shop.html", "regions.html", "studio.html", "matrix.html"}
 # Прежние адреса ведут к выбранной исходной странице и временной заглушке.
-preview_aliases = {"polirovka.html", "training.html"}
+preview_aliases = {"polirovka.html", "training.html", "remont.html"}
 
 
 def page(path, title, content, parent=None, preview=False):
-    if not preview and path in designs and path not in approved:
+    if not preview and path in designs and path not in approved and path not in preview_aliases:
         page(path, title, content, parent, preview=True)
     active = parent or path
     current = 'location' if parent else 'page'
@@ -104,6 +105,10 @@ def page(path, title, content, parent=None, preview=False):
   <script defer src="installation/fit.js"></script>
   <link rel="stylesheet" href="installation/estimate.css">
 </head>''')
+    if path == 'remont.html':
+        start = start.replace('</head>', '  <link rel="preload" href="services/lamp.webp" as="image">\n  <link rel="stylesheet" href="features/repair.css">\n</head>')
+    if path == 'shop.html':
+        start = start.replace('</head>', '  <link rel="stylesheet" href="design/shop-cart.css">\n</head>')
     if path == 'works.html':
         start = start.replace('</head>', '''  <meta name="description" content="Работы студии LEDTECHBEAMS в Звенигороде. Сравните фары и свет до и после замены линз и восстановления стёкол.">
   <link rel="stylesheet" href="works/gallery.css">

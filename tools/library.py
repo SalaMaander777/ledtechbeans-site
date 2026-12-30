@@ -147,7 +147,7 @@ def shop_cards():
         cards.append(template.replace('@name', name).replace('@light', light)
                      .replace('@title', escape(item['title'])).replace('@price', price)
                      .replace('@url', escape(item['url'])).replace('@photo', item['gallery'][photo])
-                     .replace('@anchor', f'kit-{number}'))
+                     .replace('@amount', str(item['price'])).replace('@sku', product_id).replace('@anchor', f'kit-{number}'))
     return ''.join(cards)
 
 
@@ -239,13 +239,14 @@ def extra(path, *, preview=False):
         html = '<section class="wrap journal" id="catalog"><h2>Каталог студии</h2><p>Цены из каталога LEDTECHBEAMS. Перед заказом уточните стоимость и срок сборки у студии.</p>'
         html += '<details><summary>Условия предзаказа модулей</summary>' + paragraphs(catalogue['notice']) + '</details>'
         for number, item in enumerate(catalogue['shop'], 1):
+            product_id = item['url'].split('/')[-1].split('-')[1]
             anchor = f' id="kit-{number}"' if preview else ''
             title = escape(item['title'])
             price = f"{item['price']:,}".replace(',', ' ')
             specs = ''.join(f'<dt>{escape(a["title"])}</dt><dd>{escape(a["value"])}</dd>' for a in item['details'])
             html += f'''<details{anchor}><summary>{title} · {price} ₽</summary>{photos(item["gallery"], title)}
                 <p><strong>{escape(item['short'])}</strong></p>{paragraphs(item["text"])}<dl>{specs}</dl>
-                <a href="{escape(item["url"])}">Наличие и заказ у студии ↗</a></details>'''
+                <button type="button" data-add-kit="{product_id}" hidden>В корзину</button></details>'''
         return html + '</section>'
     return ''
 
@@ -274,7 +275,9 @@ def supplements(path, services, *, preview=False):
         projects = [item for item in works if slug in examples(item)]
         if projects:
             html += f'<section class="wrap journal"><h2>Работы студии</h2><div class="case-grid">'
-            for item in projects[:3]:
+            # Отказ от примера на странице услуги не меняет полный архив работ.
+            featured = [item for item in projects if not (slug == 'remont' and 'Pajero' in item['title'])]
+            for item in featured[:3]:
                 html += f'<a href="{work_url(item)}"><img src="{item["gallery"][0]}" loading="lazy" alt="">{escape(item["title"])} ↗</a>'
             html += f'</div><a class="text-link" href="works.html?service={slug}">Все работы по услуге · {len(projects)} ↗</a></section>'
     return html

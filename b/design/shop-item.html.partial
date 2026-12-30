@@ -1,4 +1,5 @@
-<a class="kit-link" href="#@anchor" aria-label="@title, @price ₽. Фото и характеристики">
+<article class="kit-card">
+<a class="kit-link" data-sku="@sku" data-amount="@amount" href="#@anchor" aria-label="@title, @price ₽. Фото и характеристики">
   <span class="kit-image"><img src="@photo" alt=""></span>
   <span class="kit-description">
     <strong>@name</strong>
@@ -7,3 +8,5 @@
   <span class="kit-price">@price ₽</span>
   <span class="kit-info">Подробнее <svg aria-hidden="true"><use href="#down"/></svg></span>
 </a>
+<button type="button" data-add-kit="@sku" hidden>В корзину</button>
+</article>

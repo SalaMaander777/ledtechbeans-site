@@ -11,7 +11,6 @@
 .paint-sample input[value=black] { background: linear-gradient(155deg,#252931,#000) }
 .paint-sample input:checked { outline: 2px solid var(--accent); outline-offset: 3px }
 .paint-sample label:has(:focus-visible) { outline: 2px solid #94cbff; outline-offset: 6px }
-.paint-sample p { margin: 8px 0 0; color: #abbaca; font-size: 14px }
 @media(prefers-reduced-motion:no-preference) {
   .paint-sample svg { transition: color .32s ease-out }
 }

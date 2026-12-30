@@ -58,16 +58,6 @@
  .running .lamp-sketch { grid-row:4 }
  .inner .running { gap:8px }
 }
-.repair-photos label { display:block; margin:20px 0 }
-.repair-photos .photo-guide p { font-size:clamp(18px,1.5vw,30px); margin-bottom:0 }
-.repair-photos .sample { margin:0 }
-@media(max-width:800px){
- .repair-photos>div:first-child,.repair-photos .photo-guide {display:contents}
- .inner .repair-photos {gap:10px}
- .repair-photos label,.repair-photos .photo-guide p {margin:0}
- .repair-photos .sample {grid-row:7}
- .repair-photos .cta {grid-row:6}
-}
 .clarity label { display:block; margin-top:24px }
 .clarity .magnifier img { aspect-ratio:auto }
 @media(max-width:800px){

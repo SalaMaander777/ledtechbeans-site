@@ -33,7 +33,54 @@
 .comparison-pair { display:block; position:relative; --cut:50% }
 .comparison-pair a + a { position:absolute; inset:0; clip-path:inset(0 0 0 var(--cut)) }
 .comparison-pair input { position:absolute; inset:auto 5% 4px; width:90%; padding:0; height:44px; margin:0; accent-color:var(--accent); cursor:ew-resize }
-.comparison-pair::after { content:''; position:absolute; inset:0 auto 0 var(--cut); width:2px; background:white; pointer-events:none }
+.comparison-pair::after { content:''; position:absolute; inset:0 auto 0 var(--cut); width:2px; translate:-50%; background:white; pointer-events:none }
+#viewer .comparison-pair {
+  --grip:clamp(22px,var(--cut),100% - 22px);
+  display:grid;
+  grid-template-columns:1fr;
+  max-width:calc(56dvh * 16 / 9);
+  margin:0 auto;
+  overflow:hidden;
+  border-radius:8px;
+}
+#viewer .comparison-pair figure { grid-area:1/1 }
+#viewer .comparison-pair figcaption { position:absolute; top:10px; left:10px; padding:3px 10px; border-radius:16px; background:#050a12cc; color:white; font-size:14px; z-index:1 }
+#viewer .comparison-pair figure + figure figcaption { left:auto; right:10px }
+#viewer .comparison-pair img { max-height:none; height:auto; object-fit:contain; background:#050a12 }
+#viewer .comparison-pair figure + figure img { clip-path:inset(0 0 0 var(--cut)) }
+#viewer .comparison-pair::before {
+  content:'‹ ›';
+  position:absolute;
+  top:50%;
+  left:var(--grip);
+  translate:-50% -50%;
+  z-index:1;
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:var(--accent);
+  color:var(--bg);
+  font:28px/1 Arial,sans-serif;
+  box-shadow:0 2px 12px #0006;
+  pointer-events:none;
+}
+#viewer .comparison-pair::after { box-shadow:0 0 5px #0009 }
+/* Касание у разделителя двигает границу. По остальной части снимка можно листать работы. */
+#viewer .comparison-pair input {
+  inset:0;
+  width:100%;
+  height:100%;
+  touch-action:pan-y pinch-zoom;
+  opacity:0;
+  border:none;
+  appearance:none;
+}
+#viewer .comparison-pair input:not(:active) { clip-path:inset(0 calc(100% - var(--grip) - 24px) 0 calc(var(--grip) - 24px)) }
+#viewer .comparison-pair input::-webkit-slider-thumb { appearance:none; width:0 }
+#viewer .comparison-pair input::-moz-range-thumb { width:0; border:none }
+#viewer .comparison-pair:has(:focus-visible) { outline:2px solid var(--accent) }
 .case-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:48px 2.4vw; margin-block:36px }
 .case-grid img { width:100%; aspect-ratio:1.5; object-fit:cover; border-radius:12px; margin:0 0 16px; display:block }
 .case-grid h3 { margin:0 0 8px; font-size:clamp(21px,1.85vw,32px) }

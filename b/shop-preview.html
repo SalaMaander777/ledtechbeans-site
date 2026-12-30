@@ -9,13 +9,15 @@
   <title>Магазин | LEDTECHBEAMS</title>
   <link rel="icon" href="../assets/icon.webp">
   <link rel="preload" href="../assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="prefetch" href="design/ltb.webp" as="image">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="b.css?v=21">
-  <script src="b.js?v=20" defer></script>
+  <link rel="stylesheet" href="b.css?v=22">
+  <script src="b.js?v=21" defer></script>
+  <script defer src="design/shop-cart.js"></script>
   <noscript><style>
     .hero-actions button,.dock,.burger,.lab,.service-actions button{display:none}
     #top{height:auto}
-    .service-entry h3{display:none}
+    .service-entry h3 button,.cart-link{display:none}
     .service-panel{min-height:330px}
     @media(max-width:1100px){
       header{position:relative}
@@ -27,6 +29,7 @@
   <link rel="stylesheet" href="features/features.css">
   <link rel="stylesheet" href="features/pages.css">
   <script defer src="features/features.js"></script>
+  <link rel="stylesheet" href="design/shop-cart.css">
   <link rel="stylesheet" href="library/library.css">
   <script defer src="library/photos.js"></script>
   <link rel="stylesheet" href="design/shop.css">
@@ -56,6 +59,10 @@
     <a href="contacts.html"><span>Контакты</span></a>
   </nav>
   <a class="call" href="tel:+79300352075" aria-label="Позвонить +7 (930) 035-20-75"><svg aria-hidden="true"><use href="#phone"/></svg><span>+7 (930) 035-20-75</span></a>
+  <a class="cart-link" href="shop.html#cart" aria-label="Корзина">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h3l3 13h12l2-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/></svg>
+    <span data-cart-count>0</span>
+  </a>
   <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
 </div></header>
 <main id="page-start">
@@ -67,7 +74,8 @@
     </div>
     <a href="matrix.html#road" class="text-link">Сравнить свет на дороге <svg aria-hidden="true"><use href="#ne"/></svg></a>
   </div>
-  <div class="kit-grid"><a class="kit-link" href="#kit-1" aria-label="Комплект модулей MATRIX BI-LED ledtechbeams 5500K, 29 000 ₽. Фото и характеристики">
+  <div class="kit-grid"><article class="kit-card">
+<a class="kit-link" data-sku="178287128821" data-amount="29000" href="#kit-1" aria-label="Комплект модулей MATRIX BI-LED ledtechbeams 5500K, 29 000 ₽. Фото и характеристики">
   <span class="kit-image"><img src="archive/a3eb946d3b6758.webp" alt=""></span>
   <span class="kit-description">
     <strong>5500 К</strong>
@@ -76,7 +84,10 @@
   <span class="kit-price">29 000 ₽</span>
   <span class="kit-info">Подробнее <svg aria-hidden="true"><use href="#down"/></svg></span>
 </a>
-<a class="kit-link" href="#kit-2" aria-label="Комплект модулей MATRIX BI-LED ledtechbeams 4000K, 31 000 ₽. Фото и характеристики">
+<button type="button" data-add-kit="178287128821" hidden>В корзину</button>
+</article>
+<article class="kit-card">
+<a class="kit-link" data-sku="333977168771" data-amount="31000" href="#kit-2" aria-label="Комплект модулей MATRIX BI-LED ledtechbeams 4000K, 31 000 ₽. Фото и характеристики">
   <span class="kit-image"><img src="archive/a7ccc309af6f0a.webp" alt=""></span>
   <span class="kit-description">
     <strong>4000 К</strong>
@@ -85,7 +96,10 @@
   <span class="kit-price">31 000 ₽</span>
   <span class="kit-info">Подробнее <svg aria-hidden="true"><use href="#down"/></svg></span>
 </a>
-<a class="kit-link" href="#kit-3" aria-label="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K, 33 000 ₽. Фото и характеристики">
+<button type="button" data-add-kit="333977168771" hidden>В корзину</button>
+</article>
+<article class="kit-card">
+<a class="kit-link" data-sku="622440954512" data-amount="33000" href="#kit-3" aria-label="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K, 33 000 ₽. Фото и характеристики">
   <span class="kit-image"><img src="archive/c162ee06637f8f.webp" alt=""></span>
   <span class="kit-description">
     <strong>ПРЛ-1 · 5500 К</strong>
@@ -94,7 +108,10 @@
   <span class="kit-price">33 000 ₽</span>
   <span class="kit-info">Подробнее <svg aria-hidden="true"><use href="#down"/></svg></span>
 </a>
-<a class="kit-link" href="#kit-4" aria-label="Плата ДХО исп.2.1/0.2.3, 5 000 ₽. Фото и характеристики">
+<button type="button" data-add-kit="622440954512" hidden>В корзину</button>
+</article>
+<article class="kit-card">
+<a class="kit-link" data-sku="567076582012" data-amount="5000" href="#kit-4" aria-label="Плата ДХО исп.2.1/0.2.3, 5 000 ₽. Фото и характеристики">
   <span class="kit-image"><img src="archive/e3f106c766c6c2.webp" alt=""></span>
   <span class="kit-description">
     <strong>Плата ДХО</strong>
@@ -103,8 +120,65 @@
   <span class="kit-price">5 000 ₽</span>
   <span class="kit-info">Подробнее <svg aria-hidden="true"><use href="#down"/></svg></span>
 </a>
+<button type="button" data-add-kit="567076582012" hidden>В корзину</button>
+</article>
 </div>
   <p class="kit-terms">Перед заказом уточните у студии цену, наличие и срок сборки. <a href="#catalog">Условия предзаказа ↓</a></p>
+  <noscript>Для корзины и демонстрационного предзаказа включите JavaScript.</noscript>
+</section>
+<section class="wrap shop-cart" id="cart" aria-labelledby="cart-heading" tabindex="-1" hidden>
+  <div class="cart-heading">
+    <h2 id="cart-heading">Корзина</h2>
+    <a class="text-link" href="#feature">К товарам ↑</a>
+  </div>
+  <p id="cart-status" role="status"></p>
+  <p id="cart-empty">Корзина пока пуста. Выберите комплект или плату ДХО.</p>
+  <div id="cart-order" hidden>
+    <ul id="cart-items"></ul>
+    <div class="cart-total" aria-live="polite">Итого <strong id="cart-total"></strong></div>
+    <p>Установка оплачивается отдельно.</p>
+    <button class="cta" id="cart-checkout" type="button" aria-expanded="false" aria-controls="preorder">Оформить предзаказ</button>
+    <form id="preorder" method="dialog" autocomplete="off" novalidate hidden>
+      <h3>Демонстрационный предзаказ</h3>
+      <p>Используйте тестовые данные. Они останутся на этой странице. Оплата не требуется.</p>
+      <label>ФИО
+        <input id="cart-name" type="text" maxlength="120" required aria-describedby="cart-name-error">
+        <span id="cart-name-error"></span>
+      </label>
+      <label>Электронная почта
+        <input id="cart-email" type="email" maxlength="254" required aria-describedby="cart-email-error">
+        <span id="cart-email-error"></span>
+      </label>
+      <label>Телефон
+        <input id="cart-phone" type="tel" maxlength="26" required aria-describedby="cart-phone-error">
+        <span id="cart-phone-error"></span>
+      </label>
+      <label class="cart-agreement">
+        <input id="cart-agree" type="checkbox" required aria-describedby="cart-agree-error">
+        <span>Я согласен с условиями <a href="https://ledtechbeams.ru/oferta" target="_blank" rel="noopener noreferrer">оферты студии ↗</a></span>
+        <span id="cart-agree-error"></span>
+      </label>
+      <button class="cta" type="submit">Подтвердить предзаказ</button>
+    </form>
+  </div>
+  <div id="cart-result" tabindex="-1" hidden>
+    <h3>Демонстрационный предзаказ</h3>
+    <p>Заказ не отправлен. Данные остались в браузере, оплата не проводилась.</p>
+    <a class="text-link" href="#feature">Вернуться к товарам ↑</a>
+  </div>
+  <template id="cart-line">
+    <li>
+      <img alt="" width="96" height="72">
+      <div class="cart-product"><strong></strong><span></span></div>
+      <div class="cart-controls">
+        <button type="button" data-change="-1">−</button>
+        <span></span>
+        <button type="button" data-change="1">+</button>
+      </div>
+      <strong class="cart-cost"></strong>
+      <button type="button" class="cart-remove">Удалить</button>
+    </li>
+  </template>
 </section>
 <section class="wrap feature workshop kit-order" id="fitting">
   <div class="kit-copy">
@@ -151,14 +225,14 @@
 <p>Цветовая температура близка к 5500К. Блоки управления выносные - установка через хвостовик в отверстие в корпусе. Основная часть блока находится снаружи для улучшения охлаждения.</p>
 <p>Отсутствует эфирный шум на радио. Активная термозащита.</p>
 <p>С подробным описанием можно ознакомиться тут <a href="matrix.html">Открыть материал ↗</a>.</p><dl><dt>Оптическая структура</dt><dd>матричная</dd><dt>Линза</dt><dd>3”с шагренью</dd><dt>Блок упарвления</dt><dd>выносной, без шума на радио</dd><dt>Светодиоды</dt><dd>OSRAM OSLON Compact PL</dd><dt>Цветовая температура</dt><dd>5500К</dd><dt>Питание</dt><dd>8-28В (возможно установить на грузовые авто*)</dd><dt>Потребляемая мощность</dt><dd>42Вт</dd><dt>Крепеж</dt><dd>Hella 3R, Hella 2 Classic, AL Bosch, VISTEON (без адаптива), Valeo 2 (в том числе с адаптивом), ZKW Audi Q3, Honda Civic X, Nissan X-Trail T31 и не только)</dd><dt>Гарантия</dt><dd>24 мес.</dd></dl>
-                <a href="https://ledtechbeams.ru/shop/tproduct/2379813481-178287128821-komplekt-modulei-matrix-bi-led-ledtechbe">Наличие и заказ у студии ↗</a></details><details id="kit-2"><summary>Комплект модулей MATRIX BI-LED ledtechbeams 4000K · 31 000 ₽</summary><div class="photo-strip"><a href="archive/a3eb946d3b6758.webp"><img loading="lazy" decoding="async" src="archive/a3eb946d3b6758.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 1"></a><a href="archive/a7ccc309af6f0a.webp"><img loading="lazy" decoding="async" src="archive/a7ccc309af6f0a.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 2"></a><a href="archive/237a10744bb809.webp"><img loading="lazy" decoding="async" src="archive/237a10744bb809.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 3"></a><a href="archive/e60d513e467dff.webp"><img loading="lazy" decoding="async" src="archive/e60d513e467dff.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 4"></a><a href="archive/c898c9aad65599.webp"><img loading="lazy" decoding="async" src="archive/c898c9aad65599.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 5"></a><a href="archive/bce1c72e1fe86a.webp"><img loading="lazy" decoding="async" src="archive/bce1c72e1fe86a.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 6"></a><a href="archive/faf3b4629e2354.webp"><img loading="lazy" decoding="async" src="archive/faf3b4629e2354.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 7"></a><a href="archive/557607bd50db79.webp"><img loading="lazy" decoding="async" src="archive/557607bd50db79.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 8"></a><a href="archive/bea17bb6e2d122.webp"><img loading="lazy" decoding="async" src="archive/bea17bb6e2d122.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 9"></a><a href="archive/35174248833ea6.webp"><img loading="lazy" decoding="async" src="archive/35174248833ea6.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 10"></a><a href="archive/60ce9ee6283f75.webp"><img loading="lazy" decoding="async" src="archive/60ce9ee6283f75.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 11"></a><a href="archive/173243b0205414.webp"><img loading="lazy" decoding="async" src="archive/173243b0205414.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 12"></a><a href="archive/abf2d2167c3909.webp"><img loading="lazy" decoding="async" src="archive/abf2d2167c3909.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 13"></a><a href="archive/68b76c529ab031.webp"><img loading="lazy" decoding="async" src="archive/68b76c529ab031.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 14"></a></div>
+                <button type="button" data-add-kit="178287128821" hidden>В корзину</button></details><details id="kit-2"><summary>Комплект модулей MATRIX BI-LED ledtechbeams 4000K · 31 000 ₽</summary><div class="photo-strip"><a href="archive/a3eb946d3b6758.webp"><img loading="lazy" decoding="async" src="archive/a3eb946d3b6758.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 1"></a><a href="archive/a7ccc309af6f0a.webp"><img loading="lazy" decoding="async" src="archive/a7ccc309af6f0a.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 2"></a><a href="archive/237a10744bb809.webp"><img loading="lazy" decoding="async" src="archive/237a10744bb809.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 3"></a><a href="archive/e60d513e467dff.webp"><img loading="lazy" decoding="async" src="archive/e60d513e467dff.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 4"></a><a href="archive/c898c9aad65599.webp"><img loading="lazy" decoding="async" src="archive/c898c9aad65599.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 5"></a><a href="archive/bce1c72e1fe86a.webp"><img loading="lazy" decoding="async" src="archive/bce1c72e1fe86a.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 6"></a><a href="archive/faf3b4629e2354.webp"><img loading="lazy" decoding="async" src="archive/faf3b4629e2354.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 7"></a><a href="archive/557607bd50db79.webp"><img loading="lazy" decoding="async" src="archive/557607bd50db79.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 8"></a><a href="archive/bea17bb6e2d122.webp"><img loading="lazy" decoding="async" src="archive/bea17bb6e2d122.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 9"></a><a href="archive/35174248833ea6.webp"><img loading="lazy" decoding="async" src="archive/35174248833ea6.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 10"></a><a href="archive/60ce9ee6283f75.webp"><img loading="lazy" decoding="async" src="archive/60ce9ee6283f75.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 11"></a><a href="archive/173243b0205414.webp"><img loading="lazy" decoding="async" src="archive/173243b0205414.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 12"></a><a href="archive/abf2d2167c3909.webp"><img loading="lazy" decoding="async" src="archive/abf2d2167c3909.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 13"></a><a href="archive/68b76c529ab031.webp"><img loading="lazy" decoding="async" src="archive/68b76c529ab031.webp" alt="Комплект модулей MATRIX BI-LED ledtechbeams 4000K · снимок 14"></a></div>
                 <p><strong>Желтый свет (LUXEON Z ES LXZ2-4070 4000К)</strong></p><p>Модули используют распределенную структуру расположения светодиодов (СИД) и оптическую систему из нескольких линз. Все СИДы работают постоянно и не управляются по отдельности, поэтому полноценно матричными назвать наши модули пока нельзя.</p>
 <p>Конструктивно представляют собой оптическую систему из вертикально расположенной на радиаторе с активным охлаждением алюминиевой платы со светодиодами, шестисекционной первичной пластиковой линзы прожекторного типа, механической шторки ближнего света с экраном и рабочей 3” линзы с шагренью. Никаких отражателей! Блок управления модулем является отдельным устройством (поставляется в комплекте).</p>
 <p>Свет излучается одиннадцатью отдельными светодиодами LUXEON Z ES LXZ2-4070 от компании LUMILEDS.</p>
 <p>Цветовая температура близка к 4000К и очень сильно похожа на галоген. Блоки управления выносные - установка через хвостовик в отверстие в корпусе. Основная часть блока находится снаружи для улучшения охлаждения.</p>
 <p>Отсутствует эфирный шум на радио. Активная термозащита.</p>
 <p>С подробным описанием можно ознакомиться тут <a href="matrix.html">Открыть материал ↗</a>.</p><dl><dt>Оптическая структура</dt><dd>матричная</dd><dt>Линза</dt><dd>3”с шагренью</dd><dt>Блок упарвления</dt><dd>выносной, без шума на радио</dd><dt>Светодиоды</dt><dd>LUXEON Z ES LXZ2-4070</dd><dt>Цветовая температура</dt><dd>4000К</dd><dt>Питание</dt><dd>8-28В (возможно установить на грузовые авто*)</dd><dt>Потребляемая мощность</dt><dd>49Вт</dd><dt>Крепеж</dt><dd>Hella 3R, Hella 2 Classic, AL Bosch, VISTEON (без адаптива), Valeo 2 (в том числе с адаптивом), ZKW Audi Q3, Honda Civic X, Nissan X-Trail T31 и не только)</dd><dt>Гарантия</dt><dd>24 мес.</dd></dl>
-                <a href="https://ledtechbeams.ru/shop/tproduct/2379813481-333977168771-komplekt-modulei-matrix-bi-led-ledtechbe">Наличие и заказ у студии ↗</a></details><details id="kit-3"><summary>Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · 33 000 ₽</summary><div class="photo-strip"><a href="archive/c162ee06637f8f.webp"><img loading="lazy" decoding="async" src="archive/c162ee06637f8f.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 1"></a><a href="archive/578fd24a1705b5.webp"><img loading="lazy" decoding="async" src="archive/578fd24a1705b5.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 2"></a><a href="archive/3b77b301cb2430.webp"><img loading="lazy" decoding="async" src="archive/3b77b301cb2430.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 3"></a><a href="archive/658c933cd722fd.webp"><img loading="lazy" decoding="async" src="archive/658c933cd722fd.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 4"></a><a href="archive/0be31f7ad2f077.webp"><img loading="lazy" decoding="async" src="archive/0be31f7ad2f077.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 5"></a><a href="archive/bce1c72e1fe86a.webp"><img loading="lazy" decoding="async" src="archive/bce1c72e1fe86a.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 6"></a><a href="archive/faf3b4629e2354.webp"><img loading="lazy" decoding="async" src="archive/faf3b4629e2354.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 7"></a><a href="archive/bea17bb6e2d122.webp"><img loading="lazy" decoding="async" src="archive/bea17bb6e2d122.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 8"></a><a href="archive/35174248833ea6.webp"><img loading="lazy" decoding="async" src="archive/35174248833ea6.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 9"></a><a href="archive/60ce9ee6283f75.webp"><img loading="lazy" decoding="async" src="archive/60ce9ee6283f75.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 10"></a><a href="archive/173243b0205414.webp"><img loading="lazy" decoding="async" src="archive/173243b0205414.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 11"></a><a href="archive/bbf2ee20098960.webp"><img loading="lazy" decoding="async" src="archive/bbf2ee20098960.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 12"></a><a href="archive/abf2d2167c3909.webp"><img loading="lazy" decoding="async" src="archive/abf2d2167c3909.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 13"></a></div>
+                <button type="button" data-add-kit="333977168771" hidden>В корзину</button></details><details id="kit-3"><summary>Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · 33 000 ₽</summary><div class="photo-strip"><a href="archive/c162ee06637f8f.webp"><img loading="lazy" decoding="async" src="archive/c162ee06637f8f.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 1"></a><a href="archive/578fd24a1705b5.webp"><img loading="lazy" decoding="async" src="archive/578fd24a1705b5.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 2"></a><a href="archive/3b77b301cb2430.webp"><img loading="lazy" decoding="async" src="archive/3b77b301cb2430.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 3"></a><a href="archive/658c933cd722fd.webp"><img loading="lazy" decoding="async" src="archive/658c933cd722fd.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 4"></a><a href="archive/0be31f7ad2f077.webp"><img loading="lazy" decoding="async" src="archive/0be31f7ad2f077.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 5"></a><a href="archive/bce1c72e1fe86a.webp"><img loading="lazy" decoding="async" src="archive/bce1c72e1fe86a.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 6"></a><a href="archive/faf3b4629e2354.webp"><img loading="lazy" decoding="async" src="archive/faf3b4629e2354.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 7"></a><a href="archive/bea17bb6e2d122.webp"><img loading="lazy" decoding="async" src="archive/bea17bb6e2d122.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 8"></a><a href="archive/35174248833ea6.webp"><img loading="lazy" decoding="async" src="archive/35174248833ea6.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 9"></a><a href="archive/60ce9ee6283f75.webp"><img loading="lazy" decoding="async" src="archive/60ce9ee6283f75.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 10"></a><a href="archive/173243b0205414.webp"><img loading="lazy" decoding="async" src="archive/173243b0205414.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 11"></a><a href="archive/bbf2ee20098960.webp"><img loading="lazy" decoding="async" src="archive/bbf2ee20098960.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 12"></a><a href="archive/abf2d2167c3909.webp"><img loading="lazy" decoding="async" src="archive/abf2d2167c3909.webp" alt="Комплект модулей MATRIX BI-LED ПРЛ-1 ledtechbeams 5500K · снимок 13"></a></div>
                 <p><strong>Белый свет (OSRAM OSLON Compact PL 5500К)</strong></p><p>Модули с прямоугольной линзой используют распределенную структуру расположения светодиодов (СИД) и оптическую систему из нескольких линз. Все СИДы работают постоянно и не управляются по отдельности, поэтому полноценно матричными назвать наши модули пока нельзя.</p>
 <p>Конструктивно представляют собой оптическую систему из вертикально расположенной на радиаторе с активным охлаждением алюминиевой платы со светодиодами, шестисекционной первичной пластиковой линзы прожекторного типа, механической шторки ближнего света с экраном и рабочей прямоугольной линзой с шагренью. Никаких отражателей! Блок управления модулем является отдельным устройством (поставляется в комплекте).</p>
 <p>Свет излучается шестью светодиодными заводскими сборками семейства керамических OSLON Compact PL  от компании OSRAM:</p>
@@ -167,9 +241,9 @@
 <p>Цветовая температура близка к 5500К. Блоки управления выносные - установка через хвостовик в отверстие в корпусе. Основная часть блока находится снаружи для улучшения охлаждения.</p>
 <p>Отсутствует эфирный шум на радио. Активная термозащита.</p>
 <p>С подробным описанием можно ознакомиться тут <a href="matrix.html">Открыть материал ↗</a>.</p><dl><dt>Оптическая структура</dt><dd>матричная</dd><dt>Линза</dt><dd>3”с шагренью</dd><dt>Блок упарвления</dt><dd>выносной, без шума на радио</dd><dt>Светодиоды</dt><dd>OSRAM OSLON Compact PL</dd><dt>Цветовая температура</dt><dd>5500К</dd><dt>Питание</dt><dd>8-28В (возможно установить на грузовые авто*)</dd><dt>Потребляемая мощность</dt><dd>42Вт</dd><dt>Крепеж</dt><dd>Hella 3R, Hella 2 Classic, AL Bosch, VISTEON (без адаптива), Valeo 2 (в том числе с адаптивом), ZKW Audi Q3, Honda Civic X, Nissan X-Trail T31 и не только)</dd><dt>Гарантия</dt><dd>24 мес.</dd></dl>
-                <a href="https://ledtechbeams.ru/shop/tproduct/2379813481-622440954512-komplekt-modulei-matrix-bi-led-prl-1-led">Наличие и заказ у студии ↗</a></details><details id="kit-4"><summary>Плата ДХО исп.2.1/0.2.3 · 5 000 ₽</summary><div class="photo-strip"><a href="archive/e3f106c766c6c2.webp"><img loading="lazy" decoding="async" src="archive/e3f106c766c6c2.webp" alt="Плата ДХО исп.2.1/0.2.3 · снимок 1"></a><a href="archive/7387e47d5f3338.webp"><img loading="lazy" decoding="async" src="archive/7387e47d5f3338.webp" alt="Плата ДХО исп.2.1/0.2.3 · снимок 2"></a><a href="archive/971102238835ef.webp"><img loading="lazy" decoding="async" src="archive/971102238835ef.webp" alt="Плата ДХО исп.2.1/0.2.3 · снимок 3"></a></div>
+                <button type="button" data-add-kit="622440954512" hidden>В корзину</button></details><details id="kit-4"><summary>Плата ДХО исп.2.1/0.2.3 · 5 000 ₽</summary><div class="photo-strip"><a href="archive/e3f106c766c6c2.webp"><img loading="lazy" decoding="async" src="archive/e3f106c766c6c2.webp" alt="Плата ДХО исп.2.1/0.2.3 · снимок 1"></a><a href="archive/7387e47d5f3338.webp"><img loading="lazy" decoding="async" src="archive/7387e47d5f3338.webp" alt="Плата ДХО исп.2.1/0.2.3 · снимок 2"></a><a href="archive/971102238835ef.webp"><img loading="lazy" decoding="async" src="archive/971102238835ef.webp" alt="Плата ДХО исп.2.1/0.2.3 · снимок 3"></a></div>
                 <p><strong>Драйвер питания и управления последовательной цепочкой светодиодов</strong></p><p>Изделие представляет собой плату с компонентами заводской сборки размером 70мм на 50мм. Драйвер построен на основе микросхемы MAX16883 по топологии buck-boost, что позволяет обеспечивать стабильное питание необходимому количеству светодиодов в последовательной цепочке от 1 до 30 штук (примерная величина, зависит от параметров самих светодиодов). Блок автоматически настраивает выходное напряжение на светодиоды в соответствии с необходимым для конкретной ситуации и поддерживает заданный ток. Входное напряжение питания 9-15 В. Подключение к блоку осуществляется путем распайки проводов на контактах.</p><dl></dl>
-                <a href="https://ledtechbeams.ru/shop/tproduct/2379813481-567076582012-plata-dho-isp21023">Наличие и заказ у студии ↗</a></details></section>
+                <button type="button" data-add-kit="567076582012" hidden>В корзину</button></details></section>
 </main>
 <footer class="wrap"><span>© LEDTECHBEAMS</span><a href="https://ledtechbeams.ru/politika">Политика конфиденциальности</a><a href="https://ledtechbeams.ru/oferta">Оферта</a><a href="#page-start" class="back">Наверх<svg><use href="#down"/></svg></a></footer>
 

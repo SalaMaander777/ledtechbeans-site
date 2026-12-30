@@ -9,13 +9,15 @@
   <title>Lexus IS | LEDTECHBEAMS</title>
   <link rel="icon" href="../assets/icon.webp">
   <link rel="preload" href="../assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="prefetch" href="design/ltb.webp" as="image">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="b.css?v=21">
-  <script src="b.js?v=20" defer></script>
+  <link rel="stylesheet" href="b.css?v=22">
+  <script src="b.js?v=21" defer></script>
+  <script defer src="design/shop-cart.js"></script>
   <noscript><style>
     .hero-actions button,.dock,.burger,.lab,.service-actions button{display:none}
     #top{height:auto}
-    .service-entry h3{display:none}
+    .service-entry h3 button,.cart-link{display:none}
     .service-panel{min-height:330px}
     @media(max-width:1100px){
       header{position:relative}
@@ -51,6 +53,10 @@
     <a href="contacts.html"><span>Контакты</span></a>
   </nav>
   <a class="call" href="tel:+79300352075" aria-label="Позвонить +7 (930) 035-20-75"><svg aria-hidden="true"><use href="#phone"/></svg><span>+7 (930) 035-20-75</span></a>
+  <a class="cart-link" href="shop.html#cart" aria-label="Корзина">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h3l3 13h12l2-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/></svg>
+    <span data-cart-count>0</span>
+  </a>
   <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
 </div></header>
 <main id="page-start">

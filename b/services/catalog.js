@@ -188,7 +188,6 @@
   }
   const step=delta=>selectService((current+delta+items.length)%items.length)
   stage.querySelectorAll('[data-step]').forEach(btn=>btn.onclick=()=>step(+btn.dataset.step))
-  stage.querySelector('.again').onclick=()=>play(current)
   reduce.addEventListener('change',()=>play(current))
 
   let start

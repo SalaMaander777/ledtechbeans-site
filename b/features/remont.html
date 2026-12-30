@@ -1,40 +1,65 @@
-<section id="feature" class="wrap feature workshop repair-photos">
+<section id="feature" class="wrap feature workshop repair">
   <div>
     <a class="return" href="services.html">← Все услуги</a>
     <h1>@service</h1>
-    <p>Выберите повреждение. К общему виду фары добавьте снимки по подсказке. Тип повреждения попадёт в запрос, а фотографии можно прикрепить в переписке.</p>
-    <label>Повреждение
-      <select data-preference="Повреждение — ">
-        <option>Корпус или крепление</option>
-        <option>Стекло</option>
-        <option>Ходовые огни</option>
-      </select>
-    </label>
+    <p>Восстанавливаем крепления и корпус фары, меняем перегоревшие светодиоды. После ремонта проверяем, как фара встаёт на место и как светит.</p>
     @quote
   </div>
-  <div class="photo-guide" aria-live="polite">
-    <img class="sample" src="../assets/repair.webp" alt="Мастер осматривает переднюю фару автомобиля">
-    <p>Снимите место излома с двух сторон и сохранившийся фрагмент крепления.</p>
-    <p>Покажите края трещины и стык стекла с корпусом рядом с повреждением.</p>
-    <p>Снимите обе фары с включёнными ДХО, затем крупно участок, который не светится.</p>
-  </div>
+  <figure>
+    <svg viewBox="0 -104 1400 810" role="img" aria-label="Сломанное крепление соединяется с корпусом фары. Загораются ходовые огни, затем основной свет.">
+      <defs>
+        <image id="repair-housing" href="services/lamp.webp" width="1400" height="700"/>
+        <clipPath id="broken-tab">
+          <path d="M230 0H375V57L353 52 337 63 321 54 303 65 285 56 269 67 251 59 230 64Z"/>
+        </clipPath>
+        <path id="repair-strip" d="M122 307L229 468Q240 480 273 481L603 494C661 495 666 471 718 466L1021 447Q1060 446 1151 355"/>
+        <radialGradient id="repair-flare">
+          <stop stop-color="white"/>
+          <stop offset=".28" stop-color="white"/>
+          <stop offset=".42" stop-color="#c8f5ff"/>
+          <stop offset=".54" stop-color="#5dbeff" stop-opacity=".85"/>
+          <stop offset=".72" stop-color="#207dff" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#2475ff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g class="repair-camera">
+        <use href="#repair-housing"/>
+        <path class="repair-gap" d="M230 0H375V57L353 52 337 63 321 54 303 65 285 56 269 67 251 59 230 64Z"/>
+        <g class="repair-tab">
+          <use href="#repair-housing" clip-path="url(#broken-tab)"/>
+        </g>
+        <path class="repair-seam" d="M251 59L269 67 285 56 303 65 321 54 337 63 353 52" pathLength="1" fill="none" stroke="#ffbf66" stroke-width="2"/>
+        <g class="repair-running" stroke="#caf3ff" fill="none">
+          <use href="#repair-strip" stroke-width="40" filter="blur(28px)"/>
+          <use href="#repair-strip" stroke-width="29" filter="blur(6px)"/>
+          <use href="#repair-strip" stroke-width="17" stroke="white"/>
+        </g>
+        <g class="repair-main" fill="url(#repair-flare)">
+          <circle cx="458" cy="306" r="186"/>
+          <ellipse cx="458" cy="306" rx="432" ry="13" opacity=".55"/>
+          <circle cx="458" cy="306" r="375" opacity=".15"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption><span>Крепление</span><span>Ходовые огни</span><span>Основной свет</span></figcaption>
+  </figure>
 </section>
 <section class="wrap process">
   <div>
     <h2>Ремонт или замена детали</h2>
-    <p>Сохраните отколовшиеся фрагменты. По ним мастер сможет оценить форму повреждённой детали.</p>
+    <p>Сохраните отколовшиеся фрагменты крепления. По ним мастер сможет восстановить форму детали.</p>
     <a href="zapotevanie.html">Если в фару попадает вода ↗</a>
   </div>
   <ol>
-    <li><h3>Оцениваем повреждение</h3><p>По фото смотрим, какие части корпуса и креплений сохранились. Если погасла световая линия, уточняем, целиком или частично.</p></li>
-    <li><h3>Проверяем фару</h3><p>На месте мастер проверяет геометрию корпуса или ищет причину отказа ходовых огней. После осмотра можно выбрать между восстановлением и заменой детали.</p></li>
-    <li><h3>Проверяем результат</h3><p>Для корпуса важны посадка фары и состояние швов. Для ходовых огней — работа светодиодов и равномерность линии.</p></li>
+    <li><h3>Осматриваем фару</h3><p>Проверяем корпус, швы и крепления. Если ходовые огни погасли полностью или частично, ищем причину неисправности.</p></li>
+    <li><h3>Согласуем ремонт</h3><p>Объясняем, какие детали можно восстановить, а какие придётся заменить. До начала работ уточняем стоимость и срок.</p></li>
+    <li><h3>Проверяем результат</h3><p>Проверяем посадку фары, состояние швов и равномерность свечения ходовых огней.</p></li>
   </ol>
 </section>
 <section class="wrap estimate">
   <h2>Стоимость и срок</h2>
   <div>
-    <p>Стоимость зависит от объёма повреждений и необходимых деталей. На срок влияют доступность запчастей и необходимость вскрывать фару. Укажите сторону автомобиля и когда появилась проблема.</p>
+    <p>Стоимость зависит от объёма повреждений и необходимых деталей. На срок влияют доступность запчастей и необходимость вскрывать фару.</p>
     @quote
   </div>
 </section>
