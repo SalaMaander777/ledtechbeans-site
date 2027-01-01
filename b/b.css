@@ -151,6 +151,8 @@ header.solid{backdrop-filter:none;background:#080d14}
 }
 @media(max-aspect-ratio:11/10){
   #night{--axis:50%;--floor:max(3.8svh,env(safe-area-inset-bottom))}
+  /* Keep the masked headlights at a stable raster scale during the zoom. */
+  @media(prefers-reduced-motion:no-preference){.scene{will-change:transform}}
   .scene{width:min(211vw,111svh);top:57%}
   #night:after{background:linear-gradient(#060a10,transparent 48%,transparent 73%,#060a10)}
   .title{inset:0;translate:none;width:auto;padding-top:max(92px,13svh);text-align:center;pointer-events:none}

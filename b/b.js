@@ -475,6 +475,15 @@ function initScene() {
   new ResizeObserver(measure).observe(screenBox);
   reduced.addEventListener('change',measure);
   measure();
+  // Warm the first GPU frame while the hero is stationary. Scrolling still
+  // takes priority if the browser never offers idle time.
+  if (compact.matches && window.requestIdleCallback && window.Worker &&
+      'transferControlToOffscreen' in HTMLCanvasElement.prototype &&
+      !navigator.connection?.saveData && !reduced.matches) {
+    window.addEventListener('load', () => requestIdleCallback(() => {
+      if (!opticsLoading && !document.hidden && scrollY === 0) loadOptics();
+    }), {once:true});
+  }
   function loadOptics(){
    opticsLoading = true;
    import('./optics-view.js').then(({build})=>build(moduleBox,reduced)).catch(()=>{
