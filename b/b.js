@@ -395,7 +395,7 @@ function initScene() {
   const compact=matchMedia('(pointer:coarse), (max-width: 800px)');
   const smooth=x=>{const v=clamp(x); return v*v*(3-2*v)};
   let distance, shift, rise, end, position, target, frame=0, lastTime=0, active, solid;
-  let spread=0, updateModel;
+  let spread=0, updateModel, velocity=0;
   function draw(p){
    const enter=reduced.matches?Number(p>.5):smooth((p-.37)/.30);
    const showLab=enter>.55;
@@ -435,8 +435,21 @@ function initScene() {
    // Time-based smoothing behaves consistently on 60 Hz and 120 Hz displays.
    if(reduced.matches || Math.abs(delta)<.0006 || scrollY>end){
     position=target;
+    velocity=0;
    }else{
-    position+=delta*(1-Math.exp(-elapsed/(compact.matches?52:78)));
+    if(!compact.matches && Math.max(position,target)>.5){
+     // Critically damped response to wheel steps, in milliseconds. Discard
+     // momentum pointing away from a new target when scrolling reverses.
+     const rate=1/80, decay=Math.exp(-elapsed*rate);
+     if(velocity*delta<0)velocity=0;
+     const slope=velocity-rate*delta;
+     position=target+(-delta+slope*elapsed)*decay;
+     velocity=(velocity-slope*rate*elapsed)*decay;
+     if((target-position)*delta<=0){position=target;velocity=0}
+    }else{
+     velocity=0;
+     position+=delta*(1-Math.exp(-elapsed/(compact.matches?52:78)));
+    }
     frame=requestAnimationFrame(tick);
    }
    draw(position);
@@ -472,6 +485,7 @@ function initScene() {
    rise=scene.offsetTop-height/2;
    if(frame)cancelAnimationFrame(frame);
    frame=0;
+   velocity=0;
    position=clamp(scrollY/distance);
    track();
    draw(position);
@@ -490,7 +504,7 @@ function initScene() {
   }
   function loadOptics(){
    opticsLoading = true;
-   import('./optics-view.js?v=2').then(async ({build})=>{
+   import('./optics-view.js?v=3').then(async ({build})=>{
      updateModel = await build(moduleBox,reduced,spread);
      updateModel(spread);
    }).catch(()=>{

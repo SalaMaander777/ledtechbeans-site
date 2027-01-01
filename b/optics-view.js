@@ -99,6 +99,9 @@ export async function build(container,reduced,scrollProgress){
  if(controlled)return value=>{
   if(failed || scrollProgress===value)return;
   scrollProgress=value;
-  request();
+  // The camera already runs inside requestAnimationFrame. Scheduling another
+  // callback here used to send only every other camera position to the worker.
+  if(!busy && !frame)draw(performance.now());
+  else request();
  };
 }

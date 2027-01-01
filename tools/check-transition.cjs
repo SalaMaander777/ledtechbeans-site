@@ -2,6 +2,36 @@
 const {chromium, webkit} = require('playwright')
 const assert = require('node:assert/strict')
 
+// Сравниваем расстояния между положениями деталей после шага колеса.
+// Формула раздвижения повторяет b/optics.js. Измеряем команды, а не вывод GPU.
+async function checkWheel(browser) {
+  const page = await browser.newPage({viewport:{width:1440,height:900}})
+  await page.addInitScript(() => {
+    window.positions = []
+    const post = Worker.prototype.postMessage
+    Worker.prototype.postMessage = function(message, ...rest) {
+      const x = message?.frame?.progress
+      if (x !== undefined) window.positions.push(x*x*(3-2*x))
+      return post.call(this, message, ...rest)
+    }
+  })
+  await page.goto('http://127.0.0.1:8000/b/')
+  await page.evaluate(() => scrollTo({top:910,behavior:'instant'}))
+  await page.waitForSelector('.optics-ready')
+  await page.waitForTimeout(1100)
+  for (const dy of [120,-120]) {
+    await page.evaluate(() => { window.positions = window.positions.slice(-1) })
+    await page.mouse.wheel(0,dy)
+    await page.waitForTimeout(1000)
+    const values = await page.evaluate(() => window.positions)
+    const steps = values.slice(1).map((x,i) => (x-values[i])*Math.sign(dy))
+    assert.ok(steps.length && steps.every(step => step >= 0))
+    assert.ok(Math.abs(values.at(-1)-values[0]) > .35)
+    console.log({dy, commands:steps.length, maxStep:Math.max(...steps)})
+  }
+  await page.close()
+}
+
 async function measure(mode) {
   const safari = mode === 'webkit'
   assert(['metal','swiftshader','webkit','default'].includes(mode))
@@ -74,6 +104,8 @@ async function measure(mode) {
     assert.equal(results.y, 0)
     assert.equal(typeof results.approach.open, 'number')
     assert.deepEqual(errors, [])
+    await page.close()
+    if (safari || mode === "metal") await checkWheel(browser)
   } finally {
     await browser.close()
   }
