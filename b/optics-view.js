@@ -1,5 +1,7 @@
 // The main thread owns input and labels. Keep at most one frame in flight.
-export async function build(container,reduced){
+export async function build(container,reduced,scrollProgress){
+ const controlled=scrollProgress!==undefined;
+ let failed=false;
  const canvas=document.createElement('canvas');
  const labels=['.optic-sink','.optic-board','.optic-lens'].map(key=>container.querySelector(key));
  const diagram=container.querySelector('img');
@@ -22,9 +24,9 @@ export async function build(container,reduced){
   frame=0;
   if(!w||!h)return;
   dirty=false;
-  const reveal=container.classList.contains('reveal-optics');
+  const reveal=!controlled && container.classList.contains('reveal-optics');
   if(ready && reveal && openedAt===undefined)openedAt=now;
-  const progress=reduced.matches && reveal ? 1 : openedAt===undefined ? 0 : Math.min(1,(now-openedAt)/950);
+  const progress=scrollProgress ?? (reduced.matches && reveal ? 1 : openedAt===undefined ? 0 : Math.min(1,(now-openedAt)/950));
   const state={w,h,pixelRatio,drag,progress};
   if(worker){
    busy=true;
@@ -42,15 +44,15 @@ export async function build(container,reduced){
    container.classList.add('optics-ready');
    container.classList.remove('optics-loading');
   }
+  container.classList.toggle('optics-open',!!points);
   if(points){
    points.forEach(([x,y],i)=>{
     labels[i].style.left=x+'%';
     labels[i].style.top=y+'%';
    });
-   container.classList.add('optics-open');
    observer.disconnect();
   }
-  if(dirty || (!points && container.classList.contains('reveal-optics')))request();
+  if(dirty || (!controlled && !points && container.classList.contains('reveal-optics')))request();
  }
  canvas.setAttribute('aria-label','Модель MATRIX BI-LED. Потяните в сторону или поверните стрелками. Home вернёт исходный ракурс.');
  canvas.tabIndex=0;
@@ -79,6 +81,7 @@ export async function build(container,reduced){
  if(worker){
   worker.onmessage=event=>complete(event.data);
   worker.onerror=()=>{
+   failed=true;
    worker.terminate();
    sizes.disconnect();
    observer.disconnect();
@@ -90,7 +93,12 @@ export async function build(container,reduced){
   };
  }
  sizes.observe(container);
- observer.observe(container,{attributes:true,attributeFilter:['class']});
+ if(!controlled)observer.observe(container,{attributes:true,attributeFilter:['class']});
  reduced.addEventListener('change',request);
  resize();
+ if(controlled)return value=>{
+  if(failed || scrollProgress===value)return;
+  scrollProgress=value;
+  request();
+ };
 }

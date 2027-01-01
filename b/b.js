@@ -395,6 +395,7 @@ function initScene() {
   const compact=matchMedia('(pointer:coarse), (max-width: 800px)');
   const smooth=x=>{const v=clamp(x); return v*v*(3-2*v)};
   let distance, shift, rise, end, position, target, frame=0, lastTime=0, active, solid;
+  let spread=0, updateModel;
   function draw(p){
    const enter=reduced.matches?Number(p>.5):smooth((p-.37)/.30);
    const showLab=enter>.55;
@@ -407,7 +408,10 @@ function initScene() {
    // A transparent hero must stop accepting taps before the lab takes over.
    const hideActions=!reduced.matches && p>=.32;
    if(title.inert!==hideActions)title.inert=dock.inert=hideActions;
-   if(p>=.9) moduleBox.classList.add('reveal-optics');
+   // The renderer eases the separation. Keep its input reversible at every stop.
+   spread=reduced.matches?enter:clamp((p-.58)/.38);
+   moduleBox.classList.toggle('reveal-optics',spread===1);
+   updateModel?.(spread);
    if(enter>0){
     const approach=reduced.matches?0:1-smooth((p-.37)/.63);
     moduleBox.style.transform=approach
@@ -438,11 +442,12 @@ function initScene() {
    draw(position);
   }
   // Prepare the worker during the approach. Defer synchronous WebGL until scrolling stops.
+  const canRenderInWorker = window.Worker && 'transferControlToOffscreen' in HTMLCanvasElement.prototype;
   let opticsTimer, opticsLoading = false;
   function scheduleOptics(y) {
     clearTimeout(opticsTimer);
     if (target < .25 || y >= end - screenBox.offsetHeight * .12) return;
-    if (compact.matches && 'transferControlToOffscreen' in HTMLCanvasElement.prototype) loadOptics();
+    if (canRenderInWorker) loadOptics();
     else opticsTimer = setTimeout(loadOptics, 180);
   }
   function track(){
@@ -477,8 +482,7 @@ function initScene() {
   measure();
   // Warm the first GPU frame while the hero is stationary. Scrolling still
   // takes priority if the browser never offers idle time.
-  if (compact.matches && window.requestIdleCallback && window.Worker &&
-      'transferControlToOffscreen' in HTMLCanvasElement.prototype &&
+  if (canRenderInWorker && window.requestIdleCallback &&
       !navigator.connection?.saveData && !reduced.matches) {
     window.addEventListener('load', () => requestIdleCallback(() => {
       if (!opticsLoading && !document.hidden && scrollY === 0) loadOptics();
@@ -486,7 +490,10 @@ function initScene() {
   }
   function loadOptics(){
    opticsLoading = true;
-   import('./optics-view.js').then(({build})=>build(moduleBox,reduced)).catch(()=>{
+   import('./optics-view.js?v=2').then(async ({build})=>{
+     updateModel = await build(moduleBox,reduced,spread);
+     updateModel(spread);
+   }).catch(()=>{
      $('.lab small').firstChild.textContent='Схема модуля · ';
      moduleBox.classList.remove('optics-loading');
    });
