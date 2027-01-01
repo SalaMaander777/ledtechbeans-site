@@ -100,6 +100,40 @@ async function review(browser, width) {
   assert.match(await find('#cart-result').innerText(), /не отправлен/)
   await page.waitForTimeout(300)
   assert.deepEqual(browserRequests, [])
+  if (mobile) {
+    await page.emulateMedia({reducedMotion:'no-preference'})
+    await visit('index.html')
+    await page.evaluate(() => scrollTo({top:400,behavior:'instant'}))
+    await page.waitForFunction(() => document.querySelector('.title').style.opacity === '0')
+    await page.touchscreen.tap(100, 780)
+    await page.touchscreen.tap(300, 780)
+    assert.equal(page.url(), base + 'index.html')
+    assert.equal(await find('dialog[open]').count(), 0)
+    await page.evaluate(() => scrollTo({top:1182,behavior:'instant'}))
+    await find('.model.optics-open canvas').waitFor()
+    await page.evaluate(() => scrollTo({top:0,behavior:'instant'}))
+    await page.waitForFunction(() => !document.querySelector('.title').inert)
+
+    await visit('services.html')
+    await page.evaluate(() => scrollTo({top:50,behavior:'instant'}))
+    await find('.quote-slot:not(.docked) .lamp-quote').waitFor()
+    await page.touchscreen.tap(180, 820)
+    await page.waitForURL(base + 'ystanovka-linz.html')
+
+    await visit('pokraska.html')
+    await page.evaluate(() => document.fonts.ready)
+    await find('.paint-drawing.waiting-for-paint').waitFor()
+    await find('.paint-drawing').evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}))
+    await find('.paint-drawing:not(.waiting-for-paint)').waitFor()
+
+    await page.setViewportSize({width:844,height:390})
+    for (const [file,selector] of [['matrix.html','.module-lab .model'],['ystanovka-linz.html','.fitment figure']]) {
+      await visit(file)
+      await page.evaluate(() => document.fonts.ready)
+      const box = await find(selector).boundingBox()
+      assert(box.y >= (await find('header').boundingBox()).height && box.y + box.height <= 390, file)
+    }
+  }
   assert.deepEqual(errors, [])
   console.log(width, documents.length, 'страниц, переходы, сравнения и предзаказ проверены')
   await page.close()

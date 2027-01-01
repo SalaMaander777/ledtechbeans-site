@@ -50,15 +50,20 @@
     timers = [700,1600,3890].map((time,i) => setTimeout(() => mark(i+1),time))
   }
   let manual = false
+  let visible = false
   buttons.forEach((button,i) => button.onclick = () => { manual = true; select(i) })
   function configure() {
     select(reduced.matches ? 3 : 0)
-    if (!reduced.matches) Promise.all([...root.querySelectorAll('img')].map(img => img.decode()))
+    if (visible && !reduced.matches) Promise.all([...root.querySelectorAll('img')].map(img => img.decode()))
       .then(() => { if (!manual && !reduced.matches) play() })
       .catch(() => select(3))
   }
   reduced.onchange = () => { manual = false; configure() }
   configure()
+  whenSceneVisible(root.querySelector('figure'), () => {
+    visible = true
+    if (!manual && !reduced.matches) configure()
+  })
 
   const diagram = document.querySelector('.ray-path')
   const observer = new IntersectionObserver(([entry]) => {

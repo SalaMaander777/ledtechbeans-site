@@ -21,6 +21,29 @@
   .module-lab .model { height:clamp(360px,110vw,460px) }
 }
 
+/* В альбомной ориентации заголовок и разборка помещаются рядом. */
+@media (min-width:560px) and (max-height:500px) {
+  .inner main > .module-lab:first-child {
+    grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+    gap:12px;
+    padding-block:10px 24px;
+  }
+  .inner .module-lab h1 { font-size:clamp(26px,4.3vw,40px) }
+  .module-intro p { font-size:14px }
+  .module-lab .model { height:clamp(220px,100svh - 132px,350px) }
+  .module-lab figure a { font-size:14px }
+  .module-lab .model > span { --line:42px; max-width:28cqw }
+  .module-lab .model .optic-lens { max-width:24cqw }
+  .module-lab .model .optic-board { --line:40px;max-width:35cqw }
+  .module-lab .model .optic-sink { --line:56px }
+}
+@media (min-width:560px) and (max-height:350px) {
+  .module-lab .model > span { --line:30px; font-size:13px; line-height:1.18 }
+  .module-lab .model .optic-board { --line:38px }
+  .module-lab .model .optic-sink { --line:48px }
+  .module-lab .model > span small { font-size:12px }
+}
+
 /* Одна система выносок для главной и подробной схемы. По умолчанию
    точки заданы в координатах статичной иллюстрации 1400 × 650. */
 .model {

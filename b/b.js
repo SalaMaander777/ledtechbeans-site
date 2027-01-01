@@ -357,10 +357,37 @@ $$('dialog:not(.drawer)').forEach(dialog => {
   });
 });
 
+// Запуск однократной демонстрации, когда видна основная часть сцены.
+// На низком экране учитываем доступную высоту под фиксированной шапкой.
+function whenSceneVisible(element, play) {
+  if (!('IntersectionObserver' in window)) {
+    play();
+    return;
+  }
+  let observer;
+  const sizes = new ResizeObserver(measure);
+  function measure() {
+    observer?.disconnect();
+    const top = header.offsetHeight;
+    const height = element.getBoundingClientRect().height;
+    if (!height) return;
+    const threshold = .85 * Math.min(1, Math.max(1, innerHeight - top) / height);
+    observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < threshold || !entry.isIntersecting) return;
+      observer.disconnect();
+      sizes.disconnect();
+      play();
+    }, {rootMargin:'-'+top+'px 0px 0px', threshold});
+    observer.observe(element);
+  }
+  sizes.observe(element);
+  sizes.observe(header);
+  sizes.observe(document.documentElement);
+}
+
 if ($('.scene')) initScene();
 function initScene() {
   const scene=$('.scene'), night=$('#night'), lab=$('.lab'), screenBox=$('.screen');
-  let model;
   const clamp=x=>Math.min(1,Math.max(0,x));
   // Smooth the camera only. The document and anchor links scroll natively.
   const title=$('.title'), dock=$('.dock'), moduleBox=$('.model');
@@ -377,7 +404,9 @@ function initScene() {
     night.inert=active;
     lab.inert=!active;
    }
-   // Reuse the existing WebGL frame. Only direct interactions need a new render.
+   // A transparent hero must stop accepting taps before the lab takes over.
+   const hideActions=!reduced.matches && p>=.32;
+   if(title.inert!==hideActions)title.inert=dock.inert=hideActions;
    if(p>=.9) moduleBox.classList.add('reveal-optics');
    if(enter>0){
     const approach=reduced.matches?0:1-smooth((p-.37)/.63);
@@ -408,13 +437,13 @@ function initScene() {
    }
    draw(position);
   }
-  // The static diagram covers the approach. Building WebGL during a scroll
-  // blocks the main thread even when the visitor is passing through the lab.
+  // Prepare the worker during the approach. Defer synchronous WebGL until scrolling stops.
   let opticsTimer, opticsLoading = false;
   function scheduleOptics(y) {
     clearTimeout(opticsTimer);
     if (target < .25 || y >= end - screenBox.offsetHeight * .12) return;
-    opticsTimer = setTimeout(loadOptics, 180);
+    if (compact.matches && 'transferControlToOffscreen' in HTMLCanvasElement.prototype) loadOptics();
+    else opticsTimer = setTimeout(loadOptics, 180);
   }
   function track(){
    const y=scrollY;
@@ -423,7 +452,7 @@ function initScene() {
     header.classList.toggle('solid',solid);
    }
    target=clamp(y/distance);
-   if(!model && !opticsLoading) scheduleOptics(y);
+   if(!opticsLoading) scheduleOptics(y);
    if(!frame && target!==position){
     lastTime=0;
     frame=requestAnimationFrame(tick);
@@ -448,10 +477,9 @@ function initScene() {
   measure();
   function loadOptics(){
    opticsLoading = true;
-   import('./optics.js?v=5').then(({build})=>{
-     model=build(moduleBox,reduced);
-   }).catch(()=>{
+   import('./optics-view.js').then(({build})=>build(moduleBox,reduced)).catch(()=>{
      $('.lab small').firstChild.textContent='Схема модуля · ';
-   }).finally(()=>moduleBox.classList.remove('optics-loading'));
+     moduleBox.classList.remove('optics-loading');
+   });
   }
 }

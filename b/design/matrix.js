@@ -11,11 +11,11 @@
 
   stage.classList.add('optics-loading')
   try {
-    const {build} = await import('../optics.js?v=5')
-    build(stage, matchMedia('(prefers-reduced-motion: reduce)'))
+    const {build} = await import('../optics-view.js')
+    await build(stage, matchMedia('(prefers-reduced-motion: reduce)'))
   } catch {
     // При открытии с диска или без WebGL остаётся подписанная схема из HTML.
-  } finally {
     stage.classList.remove('optics-loading')
   }
+  whenSceneVisible(stage, () => stage.classList.add('reveal-optics'))
 })()

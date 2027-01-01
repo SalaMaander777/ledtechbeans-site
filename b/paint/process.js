@@ -12,10 +12,5 @@
   // Без наблюдателя и при уменьшенном движении сразу видна готовая маска.
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
   drawing.classList.add('waiting-for-paint')
-  const observer = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return
-    drawing.classList.remove('waiting-for-paint')
-    observer.disconnect()
-  }, {threshold:0.25})
-  observer.observe(drawing)
+  whenSceneVisible(drawing, () => drawing.classList.remove('waiting-for-paint'))
 })()

@@ -167,12 +167,18 @@
     quoteButton.textContent = 'Запросить расчёт ↗'
   }
 
-  // Наблюдаем за местом кнопки в потоке, чтобы закрепление не смещало цель.
+  // Закрепляем только при полном выходе места кнопки за шапку или экран.
+  // Дробные размеры и замена шрифта не должны переносить кнопку поверх списка.
   const header = document.querySelector('header')
-  const observer = new IntersectionObserver(([entry]) => {
-    quoteSlot.classList.toggle('docked', entry.intersectionRatio < 0.99)
-  }, {rootMargin: `-${header.offsetHeight}px 0px 0px`, threshold: 0.99})
-  observer.observe(quoteSlot)
+  let observer
+  function observeQuote() {
+    observer?.disconnect()
+    observer = new IntersectionObserver(([entry]) => {
+      quoteSlot.classList.toggle('docked', !entry.isIntersecting)
+    }, {rootMargin: `-${header.offsetHeight}px 0px 0px`})
+    observer.observe(quoteSlot)
+  }
+  new ResizeObserver(observeQuote).observe(header)
 
   points.forEach(([x,y],n)=>{
     const pin=document.createElement('button')

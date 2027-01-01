@@ -1,6 +1,6 @@
 import * as T from './three.js';
-export function build(container,reduced){
- const canvas=document.createElement('canvas');
+export function createRenderer(canvas){
+ const makeCanvas=()=>typeof document==='undefined' ? new OffscreenCanvas(1,1) : document.createElement('canvas');
  const context=canvas.getContext('webgl2',{alpha:true,antialias:true});
  if(!context)throw new Error('Для модели требуется WebGL 2');
  const renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true});
@@ -10,7 +10,7 @@ export function build(container,reduced){
  const all=new T.Group();
  scene.add(all);
  // Studio strips reflected in the machined parts and glass.
- const panel=document.createElement('canvas');
+ const panel=makeCanvas();
  panel.width=1024;panel.height=512;
  const ctx=panel.getContext('2d');
  ctx.fillStyle='#080c11';ctx.fillRect(0,0,1024,512);
@@ -159,7 +159,7 @@ export function build(container,reduced){
  box(cage,steel,.85,.06,.025,-.425,-.021,.248);
  for(const x of [-.64,.64])screw(cage,x,-.39,.32);
  // Metallic LTB monogram wrapped onto the curved surface.
- const label=document.createElement('canvas');
+ const label=makeCanvas();
  label.width=512;label.height=320;
  const ink=label.getContext('2d');
  ink.fillStyle='white';
@@ -245,20 +245,17 @@ export function build(container,reduced){
  }
  // Привязываем указатели к точкам на деталях, в том числе при повороте.
  const anchors=[
-  [sink, new T.Vector3(0,.34,-.92), container.querySelector('.optic-sink')],
-  [pcb, new T.Vector3(0,0,-.28), container.querySelector('.optic-board')],
-  [lens, new T.Vector3(0,0,1.47), container.querySelector('.optic-lens')]
+  [sink, new T.Vector3(0,.34,-.92)],
+  [pcb, new T.Vector3(0,0,-.28)],
+  [lens, new T.Vector3(0,0,1.47)]
  ];
  const point=new T.Vector3();
- let frame=0,drag=0,start,openedAt;
- function draw(now){
-  frame=0;
-  if(!w||!h)return;
-  if(openedAt===undefined && container.classList.contains('reveal-optics')){
-   openedAt=now;
-   observer.disconnect();
+ let width,height,ratio;
+ return function render({w,h,pixelRatio,drag,progress}){
+  if(w!==width || h!==height || ratio!==pixelRatio){
+   renderer.setDrawingBufferSize(w,h,pixelRatio);
+   width=w; height=h; ratio=pixelRatio;
   }
-  const progress=openedAt===undefined ? 0 : reduced.matches ? 1 : Math.min(1,(now-openedAt)/950);
   const spread=progress*progress*(3-2*progress);
   const tilt=h>w ? 1.14*spread : 0;
   all.rotation.set(.34-.19*spread,.655+.45*spread+drag,-.08,"YXZ");
@@ -274,45 +271,10 @@ export function build(container,reduced){
 
   renderer.render(scene,camera);
   if(progress===1){
-   for(const [part,local,label] of anchors){
+   return anchors.map(([part,local])=>{
     point.copy(local).applyMatrix4(part.matrixWorld).project(camera);
-    label.style.left=(point.x+1)*50+'%';
-    label.style.top=(1-point.y)*50+'%';
-   }
-   container.classList.add('optics-open');
-  }else if(openedAt!==undefined)request();
- }
- function request(){if(!frame)frame=requestAnimationFrame(draw)}
- canvas.setAttribute('aria-label','Модель MATRIX BI-LED. Потяните в сторону или поверните стрелками. Home вернёт исходный ракурс.');
- canvas.tabIndex=0;
- // Сохраняем порядок деталей и обращённые к зрителю указатели.
- function rotate(value){
-  drag=Math.max(-.27,Math.min(.38,value));
-  request();
- }
- canvas.onkeydown=e=>{
-  if(!['ArrowLeft','ArrowRight','Home'].includes(e.key))return;
-  e.preventDefault();
-  rotate(e.key==='Home'?0:drag+(e.key==='ArrowLeft'?-.18:.18));
+    return [(point.x+1)*50,(1-point.y)*50];
+   });
+  }
  };
- canvas.onpointerdown=e=>{start=[e.clientX,drag];canvas.setPointerCapture(e.pointerId)};
- canvas.onpointermove=e=>{if(start)rotate(start[1]+(e.clientX-start[0])*.011)};
- canvas.onlostpointercapture=()=>start=null;
- let w=0,h=0;
- function resize(){
-  const width=container.clientWidth,height=container.clientHeight;
-  if(!width||!height||(w===width&&h===height))return;
-  w=width;h=height;
-  const ratio=Math.min(devicePixelRatio,matchMedia('(pointer:coarse)').matches?1.5:2,Math.sqrt(1450000/(w*h)));
-  renderer.setDrawingBufferSize(w,h,ratio);
-  request();
- }
- new ResizeObserver(resize).observe(container);
- const observer=new MutationObserver(request);
- observer.observe(container,{attributes:true,attributeFilter:['class']});
- reduced.addEventListener('change',request);
- container.querySelector('img').replaceWith(canvas);
- container.classList.add('optics-ready');
- resize();
- return canvas;
 }
